@@ -7,6 +7,8 @@ Xelto Express — Driver Expense Manager. React/TypeScript coded web app for dri
 
 See the **[main README](../README.md)** for the full hackathon solution overview, setup, and end-to-end demo instructions.
 
+**OAuth / redirect URIs:** [External Application (OAuth) Setup](../README.md#external-application-oauth-setup) in the main README.
+
 ## Quick start
 
 ```powershell

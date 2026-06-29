@@ -7,6 +7,8 @@ DPD Fleet Manager — React/TypeScript coded web app for fleet managers to revie
 
 See the **[main README](../README.md)** for the full hackathon solution overview, setup, and end-to-end demo instructions.
 
+**OAuth / redirect URIs:** [External Application (OAuth) Setup](../README.md#external-application-oauth-setup) in the main README. Fleet Manager–specific detail: [docs/OAUTH-AND-REDIRECT.md](./docs/OAUTH-AND-REDIRECT.md).
+
 ## Quick start
 
 ```powershell

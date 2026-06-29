@@ -189,38 +189,24 @@ uip login status --output plain
 
 ### Step 3 — Configure OAuth / External Application
 
-Both coded apps use OAuth 2.0 PKCE with a **Non-Confidential External Application**.
+Both coded apps authenticate via **OAuth 2.0 Authorization Code + PKCE** using a **Non-Confidential External Application** (no client secret).
 
-**Required user scopes:**
-
-```
-DataFabric.Schema.Read DataFabric.Data.Read DataFabric.Data.Write PIMS OR.Execution OR.Jobs OR.Folders.Read
-```
-
-(Driver App does not require `PIMS`; Fleet Manager does.)
-
-**Redirect URIs to register:**
-
-| App | Redirect URI |
-|-----|--------------|
-| Driver App | `https://mzpocevylrxu.staging.uipath.host/dpddriver/` |
-| Driver App (local) | `http://localhost:5173` |
-| Fleet Manager | `https://mzpocevylrxu.staging.uipath.host/dpdmonitoring` |
-| Fleet Manager (local) | `http://localhost:5173` |
-
-Copy `.env.example` → `.env` in each app folder and set `VITE_UIPATH_CLIENT_ID` to your External Application client ID:
+1. Create or reuse an External Application in UiPath Admin (see **[External Application (OAuth) Setup](#external-application-oauth-setup)** below for full steps, scopes, and redirect URIs).
+2. Copy `.env.example` → `.env` in each app folder and set `VITE_UIPATH_CLIENT_ID` to your Application ID:
 
 ```powershell
 cd driver-app
 copy .env.example .env
-# Edit .env — set VITE_UIPATH_CLIENT_ID
+# Edit .env — set VITE_UIPATH_CLIENT_ID (and other VITE_UIPATH_* if using another org)
 
 cd ..\fleet-manager
 copy .env.example .env
 # Edit .env — set VITE_UIPATH_CLIENT_ID
 ```
 
-> **Note:** This repo includes `.env.example` files only. No secrets, tokens, or `.env` files are committed.
+3. Rebuild after any OAuth env change: `npm run build` (Vite embeds `VITE_*` at build time).
+
+> **Note:** This repo ships `.env.example` only. The sample `client_id` is a **public PKCE identifier** (safe to commit). No client secrets, tokens, or `.env` files are in the repository.
 
 ### Step 4 — Data Fabric entities (staging)
 
@@ -341,6 +327,202 @@ Expected: `validationStatus=failed`, decision `AUTO-REJECT` for the fraud record
 5. Find the new record, click **Start Analysis** (or wait for auto-trigger after driver correction)
 6. Observe Maestro instance progress; after completion, review AI decision, fraud flag, and vehicle flags
 7. Optionally: edit the expense in Driver App (correction save) → Maestro re-analysis triggers automatically → Fleet Manager polls and displays updated results
+
+---
+
+## External Application (OAuth) Setup
+
+Reference for judges and anyone standing up the coded web apps in a new UiPath lab. Values below match `uipath.json`, `.env.example`, and `src/utils/oauthRedirect.ts` in each app.
+
+### Authentication model
+
+| Element | Value |
+|---------|-------|
+| Application type | **Non-Confidential** (public client — no client secret) |
+| Flow | **Authorization Code + PKCE** (`code_challenge_method=S256`) |
+| SDK | `@uipath/uipath-typescript` (`UiPath` + `setMultiLogin()` on Fleet Manager) |
+| Token use | End-user access token for Data Fabric and Orchestrator/Maestro APIs |
+
+**Identity endpoints (staging org `mzpocevylrxu`):**
+
+| Step | URL |
+|------|-----|
+| Authorize | `https://staging.api.uipath.com/mzpocevylrxu/identity_/connect/authorize` |
+| Token | `https://staging.api.uipath.com/mzpocevylrxu/identity_/connect/token` |
+
+For production, replace the API host with `https://cloud.uipath.com` and use your production org name.
+
+### Create External Application in UiPath Admin
+
+1. Open **Admin → External Applications**:
+   - **Staging (this repo):** [staging External Apps portal](https://staging.uipath.com/mzpocevylrxu/portal_/admin/external-apps/oauth)
+   - **Another org (staging):** `https://staging.uipath.com/<org-name>/portal_/admin/external-apps/oauth`
+   - **Production:** `https://cloud.uipath.com/<org-name>/portal_/admin/external-apps/oauth`
+2. **Add Application** → type **Non-Confidential**.
+3. Enable **Authorization Code** and **PKCE** (no client secret).
+4. Copy the **Application ID** — this is `VITE_UIPATH_CLIENT_ID` in each app's `.env` (staging sample: `98aa3ef7-06e0-431b-9997-1963d708bd45`).
+5. Under **User scopes**, enable the scopes listed in the table below.
+6. Under **Redirect URL**, register every URI from the [Redirect URIs](#redirect-uris) section (exact match required).
+7. Ensure test users belong to the target org and tenant (`DefaultTenant` on staging).
+
+You may use **one External Application for both coded apps** (same `client_id` in both `.env.example` files) or separate apps per coded web app — either way, register redirect URIs for **both** app paths.
+
+### Required OAuth scopes (User scopes)
+
+| Scope | Driver App | Fleet Manager | Purpose |
+|-------|:----------:|:-------------:|---------|
+| `DataFabric.Schema.Read` | ✓ | ✓ | Read entity schemas |
+| `DataFabric.Data.Read` | ✓ | ✓ | Read `DPDPOC` / `DPDVehicleFlags` |
+| `DataFabric.Data.Write` | ✓ | ✓ | Create/update expense records |
+| `OR.Execution` | ✓ | ✓ | Start Maestro / Orchestrator processes |
+| `OR.Jobs` | ✓ | ✓ | Poll job status |
+| `OR.Folders.Read` | ✓ | ✓ | Resolve folder context |
+| `PIMS` | — | ✓ | Process inventory (Fleet Manager only) |
+
+**Scope strings in `.env` / `uipath.json`:**
+
+| App | `VITE_UIPATH_SCOPE` |
+|-----|---------------------|
+| Driver App | `DataFabric.Schema.Read DataFabric.Data.Read DataFabric.Data.Write OR.Execution OR.Jobs OR.Folders.Read` |
+| Fleet Manager | `DataFabric.Schema.Read DataFabric.Data.Read DataFabric.Data.Write PIMS OR.Execution OR.Jobs OR.Folders.Read` |
+
+Fleet Manager must use the **build-time** `VITE_UIPATH_SCOPE` only — do not rely on the broader scope list injected via hosted meta tags (Identity rejects unknown scopes).
+
+### PKCE flow (how login works)
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant App as Coded Web App
+  participant IdP as UiPath Identity
+  participant API as Data Fabric / Orchestrator
+
+  User->>App: Open hosted or localhost URL
+  App->>App: resolveRedirectUri()
+  User->>App: Sign in
+  App->>IdP: GET /authorize (client_id, redirect_uri, scope, PKCE challenge)
+  IdP->>User: Login form
+  User->>IdP: Authenticate
+  IdP->>App: Redirect to redirect_uri ?code=...
+  App->>IdP: POST /token (code, code_verifier, same redirect_uri)
+  IdP->>App: access_token (+ refresh)
+  App->>API: API calls with Bearer token
+```
+
+- **No client secret** — PKCE `code_verifier` / `code_challenge` protects the public client.
+- The **`redirect_uri` sent to `/authorize` must be identical** to the one sent to `/token` and to every Redirect URL registered in Admin (character-for-character; trailing slash matters).
+- Query strings and hash fragments are **not** part of `redirect_uri` (e.g. `?origin=orchestratorFolder` is stripped).
+- On OAuth failure, open a **clean** app URL without `?errorCode=` parameters.
+
+### Redirect URIs
+
+Apps resolve `redirect_uri` in this order (`src/utils/oauthRedirect.ts`):
+
+1. Hosted meta tag `<meta name="uipath:redirect-uri" content="...">` (injected after `uip codedapp` deploy)
+2. Build-time `VITE_UIPATH_REDIRECT_URI` (optional; usually empty on hosted)
+3. `window.location.origin` + normalized pathname (typical for `npm run dev`)
+
+Path normalization removes trailing `/` (except root) and `/index.html` suffixes.
+
+#### Hosted staging (`mzpocevylrxu`)
+
+Register **both** org-name and org-GUID hosts, **with and without** trailing slash (and optionally `/index.html`):
+
+| App | Primary path | Example URIs |
+|-----|--------------|--------------|
+| Driver App | `/dpddriver/` | `https://mzpocevylrxu.staging.uipath.host/dpddriver`<br>`https://mzpocevylrxu.staging.uipath.host/dpddriver/`<br>`https://c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2.staging.uipath.host/dpddriver`<br>`https://c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2.staging.uipath.host/dpddriver/` |
+| Fleet Manager | `/dpdmonitoring` | `https://mzpocevylrxu.staging.uipath.host/dpdmonitoring`<br>`https://mzpocevylrxu.staging.uipath.host/dpdmonitoring/`<br>`https://c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2.staging.uipath.host/dpdmonitoring`<br>`https://c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2.staging.uipath.host/dpdmonitoring/` |
+
+Hosted URLs for demo:
+
+- Driver App: https://mzpocevylrxu.staging.uipath.host/dpddriver/
+- Fleet Manager: https://mzpocevylrxu.staging.uipath.host/dpdmonitoring/
+
+Each app's login error screen lists the full candidate list from `getHostedRedirectUriCandidates()` — copy those URIs into External Application if unsure.
+
+#### Local development (Vite)
+
+```
+http://localhost:5173
+http://localhost:5173/
+```
+
+Optional `.env` override (both apps use port `5173` by default; run only one at a time, or change Vite port and register that URI):
+
+```env
+VITE_UIPATH_REDIRECT_URI=http://localhost:5173
+```
+
+For UI-only work without OAuth, set `VITE_BYPASS_AUTH=true` in `.env`.
+
+#### Studio Web designer preview (optional)
+
+Designer URLs differ from hosted Orchestrator URLs. If you test inside Studio Web, add the designer URL (origin + pathname, no query) to Redirect URLs, e.g.:
+
+```
+https://staging.uipath.com/mzpocevylrxu/studio_/designer/<UIPATH_PROJECT_ID>
+```
+
+Project IDs: Driver App `d4ce6c5b-1d51-4b4f-b26d-b039fa98b260`, Fleet Manager `28ac09c2-3a5c-4ba8-a78c-80883f38e6b5`. For end-to-end judging, prefer the **hosted** URLs above.
+
+### Where `client_id` and OAuth settings go
+
+| Location | Purpose |
+|----------|---------|
+| `driver-app/.env` → `VITE_UIPATH_CLIENT_ID` | Application ID for Driver App build |
+| `fleet-manager/.env` → `VITE_UIPATH_CLIENT_ID` | Application ID for Fleet Manager build |
+| `driver-app/uipath.json` → `clientId` | Package metadata (deploy) |
+| `fleet-manager/uipath.json` → `clientId` | Package metadata (deploy) |
+| `driver-app/.env.example` / `fleet-manager/.env.example` | Committed template (staging public `client_id`) |
+
+Also set in `.env` (see `.env.example` in each app):
+
+| Variable | Staging example |
+|----------|-----------------|
+| `VITE_UIPATH_ORG_NAME` | `mzpocevylrxu` |
+| `VITE_UIPATH_TENANT_NAME` | `DefaultTenant` |
+| `VITE_UIPATH_BASE_URL` | `https://staging.api.uipath.com` |
+| `VITE_UIPATH_SCOPE` | Per-app scope string (table above) |
+| `VITE_UIPATH_REDIRECT_URI` | Optional; leave empty for hosted deploy |
+
+After changing any `VITE_UIPATH_*` value: `npm run build` and redeploy (`npm run deploy:staging` or `uip codedapp push`).
+
+### Deploying to another UiPath lab
+
+When moving beyond org `mzpocevylrxu`, treat OAuth as **org-specific** — create a **new** External Application in the target org; do not reuse staging `client_id` unless that app is registered in the target org.
+
+1. **External Application** in the target org's Admin portal with PKCE + scopes from the table above.
+2. **Redirect URIs** following the hosted pattern:
+
+   ```
+   https://<org-name>.staging.uipath.host/<app-path>
+   https://<org-name>.staging.uipath.host/<app-path>/
+   https://<org-guid>.staging.uipath.host/<app-path>
+   https://<org-guid>.staging.uipath.host/<app-path>/
+   ```
+
+   | Coded app | `<app-path>` |
+   |-----------|----------------|
+   | Driver App | `dpddriver` |
+   | Fleet Manager | `dpdmonitoring` |
+
+   On **production** Automation Cloud, use `https://<org-name>.uipath.host/...` (no `.staging` segment).
+
+3. **Update `.env`** in both apps: `VITE_UIPATH_CLIENT_ID`, `VITE_UIPATH_ORG_NAME`, `VITE_UIPATH_TENANT_NAME`, `VITE_UIPATH_BASE_URL`, scopes, and optionally `VITE_UIPATH_REDIRECT_URI`.
+4. **Rebuild and deploy** both coded apps; verify meta `uipath:redirect-uri` in hosted page source matches a registered Redirect URL.
+5. **Data Fabric entities** and **Orchestrator folder 29** must exist in the target org (or update entity IDs / folder keys in app config — see [Step 4](#step-4--data-fabric-entities-staging) and `dpd-agent/README.md`).
+
+Fleet Manager-specific troubleshooting and production migration: [fleet-manager/docs/OAUTH-AND-REDIRECT.md](./fleet-manager/docs/OAUTH-AND-REDIRECT.md).
+
+### OAuth checklist
+
+- [ ] Non-Confidential External Application with Authorization Code + PKCE
+- [ ] User scopes match app (Driver vs Fleet Manager `PIMS`)
+- [ ] All redirect URIs registered (org name + org GUID hosts; slash variants)
+- [ ] `VITE_UIPATH_CLIENT_ID` in `.env` matches Application ID
+- [ ] `npm run build` with current `.env`, then deploy
+- [ ] Test user is member of org and tenant
+- [ ] Test in incognito on hosted URL (no stale `?errorCode=` query params)
 
 ---
 

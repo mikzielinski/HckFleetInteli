@@ -38,7 +38,7 @@ Driver App ──create──▶ DPDPOC (Data Fabric)
 | Maestro orchestration | BPMN (Agentic Process), Agent Builder |
 | Coded agent | Python 3.11, LangGraph, UiPath SDK (`uipath.platform`) |
 | Data | UiPath Data Fabric entities |
-| Auth | OAuth 2.0 PKCE (External Application) |
+| Auth | OAuth 2.0 PKCE (External Application) — see [External Application (OAuth) Setup](../README.md#external-application-oauth-setup) |
 | Deploy | UiPath CLI (`uip`) — solution pack/publish, codedapp deploy, `update-version` |
 
 ## Canonical deployment targets
