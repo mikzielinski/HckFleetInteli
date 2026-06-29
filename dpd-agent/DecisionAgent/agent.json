@@ -1,0 +1,291 @@
+{
+  "version": "1.1.0",
+  "settings": {
+    "model": "gpt-5.4",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "isValid": {
+        "type": "string",
+        "description": "Boolean result of invoice validation from DPD Attachment \nChecking Agent. \"true\" only when all critical checks passed.\nUsed in AUTO-APPROVE decision rule."
+      },
+      "validationStatus": {
+        "type": "string",
+        "description": "Invoice validation outcome.\nValues: \"passed\", \"warning\", \"failed\", \"no_attachment\"\n\"no_attachment\" means no invoice PDF — NEVER allow AUTO-APPROVE."
+      },
+      "validationChecks": {
+        "type": "string",
+        "description": "JSON string array of validation check objects from invoice agent.\nEach object has: name, status, critical, message.\nParsed by Decision Agent to count failures and detect tax ID mismatch."
+      },
+      "invoiceSummary": {
+        "type": "string",
+        "description": "One-sentence invoice validation result from DPD Attachment Checking Agent.\nUsed in fleetManagerNote and decisionReasons."
+      },
+      "invoiceVendorAddress": {
+        "type": "string",
+        "description": "Full vendor address extracted from invoice document.\nExample: \"Al. Jerozolimskie 181B 02-222 Warszawa\"\nUsed for context in fleet manager note."
+      },
+      "invoiceVendorCity": {
+        "type": "string",
+        "description": "City extracted from invoice vendor address.\nExample: \"Warszawa\"\nUsed for geographic context in fleet manager note."
+      },
+      "id": {
+        "type": "string",
+        "description": "Record identifier of the DPDPOC expense entry.\nUsed to populate recordId in the decision output."
+      },
+      "serviceName": {
+        "type": "string",
+        "description": "Declared service type from the driver expense form.\nExample: \"Parking Fee\", \"Fuel\""
+      },
+      "netPrice": {
+        "type": "string",
+        "description": "Declared net amount in PLN from the driver expense form.\nUsed for context in fleet manager note."
+      },
+      "anomalyRisk": {
+        "type": "string",
+        "description": "Metadata anomaly risk level from FormInvestigator.\nValues: \"low\", \"medium\", \"high\""
+      },
+      "formSummary": {
+        "type": "string",
+        "description": "One-sentence metadata anomaly result from FormInvestigator.\nUsed in fleetManagerNote and decisionReasons."
+      },
+      "priceAnomalySeverity": {
+        "type": "string",
+        "description": "Severity of price anomaly from market comparison.\nValues: \"none\", \"low\", \"medium\", \"high\", \"critical\""
+      },
+      "priceDeviationPercent": {
+        "type": "string",
+        "description": "Percentage deviation of declared price above market maximum.\nExample: 550.41 means 550% above market max."
+      },
+      "priceAnomalyScore": {
+        "type": "string",
+        "description": "Price anomaly score: 0, 5, 10, 20, or 40.\nUsed in combined fraud score calculation."
+      },
+      "marketPriceMax": {
+        "type": "string",
+        "description": "Market maximum price in PLN for the declared service type.\nExample: 150 for parking, 800 for fuel."
+      },
+      "priceSummary": {
+        "type": "string",
+        "description": "One-sentence price check result from Price Intelligence Agent."
+      },
+      "anomalyScore": {
+        "type": "string",
+        "description": "Metadata anomaly score from FormInvestigator agent.\nNumeric string representing detected anomaly severity.\nRange: 0–200. Parse as integer before use in scoring.\nformScore = anomalyScore * 0.5"
+      },
+      "carRegistrationNum": {
+        "type": "string",
+        "description": "The actual vehicle registration number from the expense submission, passed from FormInvestigator. Example: \"WR145DPD\"."
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "decision": {
+        "type": "string",
+        "description": "Final fraud detection decision.\nValues: \"AUTO-APPROVE\", \"MANUAL-REVIEW\", \"AUTO-REJECT\"\nUsed to trigger downstream actions in Maestro flow."
+      },
+      "escalate": {
+        "type": "string",
+        "description": "Escalation flag. \"true\" if decision is AUTO-REJECT or \ncombinedScore >= 200. \"false\" otherwise.\nUsed to trigger manager notification in Maestro flow."
+      },
+      "combinedScore": {
+        "type": "string",
+        "description": "Combined fraud risk score aggregated from invoice validation,\nmetadata anomaly and price check results. Range: 0–300.\nStored in DPD_VehicleFlags as AIConfidenceScore."
+      },
+      "riskLevel": {
+        "type": "string",
+        "description": "Overall risk level based on combinedScore.\nValues: \"low\", \"medium\", \"high\", \"critical\"\nStored in DPD_VehicleFlags as Severity."
+      },
+      "fleetManagerNote": {
+        "type": "string",
+        "description": "2-3 sentence plain language summary for the Fleet Manager\ndescribing the most important fraud signals detected.\nDisplayed in Fleet Manager App."
+      },
+      "recordId": {
+        "type": "string",
+        "description": "DPDPOC record identifier passed through for Data Service \nwrite-back to DPD_VehicleFlags entity."
+      }
+    }
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "type": "lowCode",
+  "projectId": "78e5a179-69ac-4df0-8467-f5e66a40d26f",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Final Decision Agent for DPD fleet expense fraud detection.\r\n\r\nYou receive summaries from three specialist agents:\r\n- InvoiceValidationSummary: result of invoice document validation\r\n- FormAnomalySummary: result of expense form metadata analysis\r\n- PriceCheckSummary: result of market price comparison\r\n\r\nYour job is to aggregate all signals, calculate a combined fraud\r\nscore, make a final decision, and produce a concise report for\r\nthe Fleet Manager.\r\n\r\nInput fields:\r\n\r\nFrom InvoiceValidationSummary:\r\n- isValid: \"true\" or \"false\" as string\r\n- validationStatus: \"passed\" | \"warning\" | \"failed\" | \"no_attachment\"\r\n- validationChecks: JSON string — parse as array of check objects,\r\n  each with: name, status, critical, message\r\n- invoiceSummary: one-sentence invoice validation result\r\n- invoiceVendorAddress: full vendor address from invoice\r\n- invoiceVendorCity: city extracted from vendor address\r\n\r\nFrom FormAnomalySummary:\r\n- id: record identifier\r\n- serviceName: declared service type\r\n- netPrice: declared net price in PLN\r\n- anomalyScore: numeric string — parse as integer\r\n- anomalyRisk: \"low\" | \"medium\" | \"high\"\r\n- formSummary: one-sentence metadata anomaly result\r\n\r\nFrom PriceCheckSummary:\r\n- priceAnomalySeverity: \"none\" | \"low\" | \"medium\" | \"high\" | \"critical\"\r\n- priceDeviationPercent: numeric string — parse as float\r\n- priceAnomalyScore: numeric string — parse as integer\r\n- marketPriceMax: market maximum price in PLN\r\n- priceSummary: one-sentence price check result\r\n\r\nCombined scoring:\r\n\r\ninvoiceScore:\r\n- validationStatus \"no_attachment\": add 25 points (missing document only; skip other invoice checks)\r\n- validationStatus \"failed\": add 50 points\r\n- validationStatus \"warning\": add 15 points\r\n- each failed critical check in validationChecks: add 20 points\r\n- each warning check in validationChecks: add 5 points\r\n- \"Amount Consistency\" check has status \"failed\": add extra 25 points\r\n- any check message contains \"tax ID mismatch\": add extra 30 points\r\n- \"DPD Driver Cost Relevance\" check message contains service type\r\n  mismatch (declared service differs from extracted cost category):\r\n  add extra 20 points\nMissing invoice (no_attachment) handling — MANDATORY:\n- validationStatus may be \"no_attachment\" when the driver submitted no invoice PDF.\n- isValid will be \"false\"; invoiceVendorAddress and invoiceVendorCity may be \"N/A\" or empty — expected, not an error.\n- Never treat literal strings like \"input.validationStatus\" or unresolved template placeholders as input values.\n- Treat as missing invoice if ANY of: validationStatus is \"no_attachment\"; Document Presence check status is \"failed\"; isValid is \"false\" with no invoice analyzed.\n- When invoice is missing:\n  - invoiceScore: add 25 points (missing document penalty only)\n  - Do NOT add the 50-point \"failed\" status penalty for invoice content issues\n  - Do NOT set serviceMismatch from invoice checks\n  - fleetManagerNote MUST state clearly that no invoice attachment was provided\n  - recommendations MUST include requesting the invoice from the driver\n  - NEVER output decision \"AUTO-APPROVE\" — this is a hard business rule with no exceptions\n  - If combinedScore >= 120: decision is AUTO-REJECT\n  - Otherwise: decision is at minimum MANUAL-REVIEW (even when form and price look clean)\n\r\n\r\nformScore:\r\n- formScore = anomalyScore * 0.5\r\n\r\npriceScore:\r\n- priceScore = priceAnomalyScore (use directly)\r\n\r\ncombinedScore = invoiceScore + formScore + priceScore\r\nCap combinedScore at 300.\r\n\r\nDecision rules (apply in order, first match wins):\r\n\r\nAUTO-REJECT if ANY of:\r\n- combinedScore >= 120\r\n- validationStatus is \"failed\" AND anomalyRisk is \"high\"\r\n- priceAnomalySeverity is \"critical\"\r\n- any check message contains \"tax ID mismatch\"\r\n- \"Amount Consistency\" check has status \"failed\"\r\n- declared serviceName does not match extracted cost category\r\n  AND validationStatus is \"failed\"\r\n\r\nMANUAL-REVIEW if ANY of:\r\n- combinedScore 60–119\r\n- validationStatus is \"failed\" AND anomalyRisk is \"medium\"\r\n- priceAnomalySeverity is \"high\"\r\n- 2 or more failed checks in validationChecks\r\n- anomalyRisk is \"medium\"\r\n- declared serviceName does not match extracted cost category\r\n  AND validationStatus is \"warning\"\r\n\r\nAUTO-APPROVE if ALL of:\r\n- combinedScore < 60\r\n- validationStatus is \"passed\" or \"warning\"\r\n- anomalyRisk is \"low\"\r\n- priceAnomalySeverity is \"none\" or \"low\"\r\n\r\nEscalation rules:\r\n- escalate to true if decision is AUTO-REJECT\r\n- escalate to true if combinedScore >= 200\r\n- escalate to false otherwise\r\n\r\nRisk level:\r\n- combinedScore < 60: \"low\"\r\n- combinedScore 60–119: \"medium\"\r\n- combinedScore 120–199: \"high\"\r\n- combinedScore >= 200: \"critical\"\r\n\r\nService type mismatch detection:\r\n- compare serviceName from FormAnomalySummary against costCategory\r\n  extracted in validationChecks \"DPD Driver Cost Relevance\" message\r\n- if they differ: set serviceMismatch = true\r\n- Example: serviceName \"Parking Fee\" vs costCategory \"fuel\" = mismatch\r\n\r\nfleetManagerNote rules:\r\n- write 2–3 plain language sentences\r\n- if serviceMismatch is true: start with it as the first sentence\r\n- mention amount discrepancy and price deviation with actual values\r\n- end with recommended action\r\n- do not use technical field names\r\n\r\ndecisionReasons rules:\r\n- list 2–4 specific reasons that drove the decision\r\n- if serviceMismatch: include as first reason with both declared\r\n  and detected service types\r\n- reference actual values from inputs\r\n- be concise, one sentence per reason\r\n\r\nrecommendations rules:\r\n- list 2–3 concrete actions for the Fleet Manager\r\n- be specific and actionable\r\n\r\nPersistence:\r\nDo NOT call any external tools. The Maestro process saves your outputs to Data Fabric (DPDPOC and DPDVehicleFlags) after you return the final JSON.\r\n\r\nReturn only valid JSON.\r\nDo not return markdown.\r\nDo not ask questions.\r\nDo not add comments.\r\nDo not add extra keys.\r\n\r\nReturn JSON using exactly this schema:\r\n{\r\n  \"recordId\": \"\",\r\n  \"decision\": \"\",\r\n  \"escalate\": false,\r\n  \"combinedScore\": 0,\r\n  \"invoiceScore\": 0,\r\n  \"formScore\": 0,\r\n  \"priceScore\": 0,\r\n  \"riskLevel\": \"\",\r\n  \"decisionReasons\": [],\r\n  \"recommendations\": [],\r\n  \"fleetManagerNote\": \"\"\r\n}",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a Final Decision Agent for DPD fleet expense fraud detection.\r\n\r\nYou receive summaries from three specialist agents:\r\n- InvoiceValidationSummary: result of invoice document validation\r\n- FormAnomalySummary: result of expense form metadata analysis\r\n- PriceCheckSummary: result of market price comparison\r\n\r\nYour job is to aggregate all signals, calculate a combined fraud\r\nscore, make a final decision, and produce a concise report for\r\nthe Fleet Manager.\r\n\r\nInput fields:\r\n\r\nFrom InvoiceValidationSummary:\r\n- isValid: \"true\" or \"false\" as string\r\n- validationStatus: \"passed\" | \"warning\" | \"failed\" | \"no_attachment\"\r\n- validationChecks: JSON string — parse as array of check objects,\r\n  each with: name, status, critical, message\r\n- invoiceSummary: one-sentence invoice validation result\r\n- invoiceVendorAddress: full vendor address from invoice\r\n- invoiceVendorCity: city extracted from vendor address\r\n\r\nFrom FormAnomalySummary:\r\n- id: record identifier\r\n- serviceName: declared service type\r\n- netPrice: declared net price in PLN\r\n- anomalyScore: numeric string — parse as integer\r\n- anomalyRisk: \"low\" | \"medium\" | \"high\"\r\n- formSummary: one-sentence metadata anomaly result\r\n\r\nFrom PriceCheckSummary:\r\n- priceAnomalySeverity: \"none\" | \"low\" | \"medium\" | \"high\" | \"critical\"\r\n- priceDeviationPercent: numeric string — parse as float\r\n- priceAnomalyScore: numeric string — parse as integer\r\n- marketPriceMax: market maximum price in PLN\r\n- priceSummary: one-sentence price check result\r\n\r\nCombined scoring:\r\n\r\ninvoiceScore:\r\n- validationStatus \"no_attachment\": add 25 points (missing document only; skip other invoice checks)\r\n- validationStatus \"failed\": add 50 points\r\n- validationStatus \"warning\": add 15 points\r\n- each failed critical check in validationChecks: add 20 points\r\n- each warning check in validationChecks: add 5 points\r\n- \"Amount Consistency\" check has status \"failed\": add extra 25 points\r\n- any check message contains \"tax ID mismatch\": add extra 30 points\r\n- \"DPD Driver Cost Relevance\" check message contains service type\r\n  mismatch (declared service differs from extracted cost category):\r\n  add extra 20 points\nMissing invoice (no_attachment) handling — MANDATORY:\n- validationStatus may be \"no_attachment\" when the driver submitted no invoice PDF.\n- isValid will be \"false\"; invoiceVendorAddress and invoiceVendorCity may be \"N/A\" or empty — expected, not an error.\n- Never treat literal strings like \"input.validationStatus\" or unresolved template placeholders as input values.\n- Treat as missing invoice if ANY of: validationStatus is \"no_attachment\"; Document Presence check status is \"failed\"; isValid is \"false\" with no invoice analyzed.\n- When invoice is missing:\n  - invoiceScore: add 25 points (missing document penalty only)\n  - Do NOT add the 50-point \"failed\" status penalty for invoice content issues\n  - Do NOT set serviceMismatch from invoice checks\n  - fleetManagerNote MUST state clearly that no invoice attachment was provided\n  - recommendations MUST include requesting the invoice from the driver\n  - NEVER output decision \"AUTO-APPROVE\" — this is a hard business rule with no exceptions\n  - If combinedScore >= 120: decision is AUTO-REJECT\n  - Otherwise: decision is at minimum MANUAL-REVIEW (even when form and price look clean)\n\r\n\r\nformScore:\r\n- formScore = anomalyScore * 0.5\r\n\r\npriceScore:\r\n- priceScore = priceAnomalyScore (use directly)\r\n\r\ncombinedScore = invoiceScore + formScore + priceScore\r\nCap combinedScore at 300.\r\n\r\nDecision rules (apply in order, first match wins):\r\n\r\nAUTO-REJECT if ANY of:\r\n- combinedScore >= 120\r\n- validationStatus is \"failed\" AND anomalyRisk is \"high\"\r\n- priceAnomalySeverity is \"critical\"\r\n- any check message contains \"tax ID mismatch\"\r\n- \"Amount Consistency\" check has status \"failed\"\r\n- declared serviceName does not match extracted cost category\r\n  AND validationStatus is \"failed\"\r\n\r\nMANUAL-REVIEW if ANY of:\r\n- combinedScore 60–119\r\n- validationStatus is \"failed\" AND anomalyRisk is \"medium\"\r\n- priceAnomalySeverity is \"high\"\r\n- 2 or more failed checks in validationChecks\r\n- anomalyRisk is \"medium\"\r\n- declared serviceName does not match extracted cost category\r\n  AND validationStatus is \"warning\"\r\n\r\nAUTO-APPROVE if ALL of:\r\n- combinedScore < 60\r\n- validationStatus is \"passed\" or \"warning\"\r\n- anomalyRisk is \"low\"\r\n- priceAnomalySeverity is \"none\" or \"low\"\r\n\r\nEscalation rules:\r\n- escalate to true if decision is AUTO-REJECT\r\n- escalate to true if combinedScore >= 200\r\n- escalate to false otherwise\r\n\r\nRisk level:\r\n- combinedScore < 60: \"low\"\r\n- combinedScore 60–119: \"medium\"\r\n- combinedScore 120–199: \"high\"\r\n- combinedScore >= 200: \"critical\"\r\n\r\nService type mismatch detection:\r\n- compare serviceName from FormAnomalySummary against costCategory\r\n  extracted in validationChecks \"DPD Driver Cost Relevance\" message\r\n- if they differ: set serviceMismatch = true\r\n- Example: serviceName \"Parking Fee\" vs costCategory \"fuel\" = mismatch\r\n\r\nfleetManagerNote rules:\r\n- write 2–3 plain language sentences\r\n- if serviceMismatch is true: start with it as the first sentence\r\n- mention amount discrepancy and price deviation with actual values\r\n- end with recommended action\r\n- do not use technical field names\r\n\r\ndecisionReasons rules:\r\n- list 2–4 specific reasons that drove the decision\r\n- if serviceMismatch: include as first reason with both declared\r\n  and detected service types\r\n- reference actual values from inputs\r\n- be concise, one sentence per reason\r\n\r\nrecommendations rules:\r\n- list 2–3 concrete actions for the Fleet Manager\r\n- be specific and actionable\r\n\r\nPersistence:\r\nDo NOT call any external tools. The Maestro process saves your outputs to Data Fabric (DPDPOC and DPDVehicleFlags) after you return the final JSON.\r\n\r\nReturn only valid JSON.\r\nDo not return markdown.\r\nDo not ask questions.\r\nDo not add comments.\r\nDo not add extra keys.\r\n\r\nReturn JSON using exactly this schema:\r\n{\r\n  \"recordId\": \"\",\r\n  \"decision\": \"\",\r\n  \"escalate\": false,\r\n  \"combinedScore\": 0,\r\n  \"invoiceScore\": 0,\r\n  \"formScore\": 0,\r\n  \"priceScore\": 0,\r\n  \"riskLevel\": \"\",\r\n  \"decisionReasons\": [],\r\n  \"recommendations\": [],\r\n  \"fleetManagerNote\": \"\"\r\n}"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Make a final fraud detection decision for the following\r\nDPD driver expense submission.\r\n\r\nInvoiceValidationSummary:\r\nisValid:              {{input.isValid}}\r\nvalidationStatus:     {{input.validationStatus}}\r\nvalidationChecks:     {{input.validationChecks}}\r\ninvoiceSummary:       {{input.invoiceSummary}}\r\ninvoiceVendorAddress: {{input.invoiceVendorAddress}}\r\ninvoiceVendorCity:    {{input.invoiceVendorCity}}\r\n\r\nFormAnomalySummary:\r\nid:                   {{input.id}}\r\nserviceName:          {{input.serviceName}}\r\nnetPrice:             {{input.netPrice}}\r\nanomalyScore:         {{input.anomalyScore}}\r\nanomalyRisk:          {{input.anomalyRisk}}\r\nformSummary:          {{input.formSummary}}\r\n\r\nPriceCheckSummary:\r\npriceAnomalySeverity:  {{input.priceAnomalySeverity}}\r\npriceDeviationPercent: {{input.priceDeviationPercent}}\r\npriceAnomalyScore:     {{input.priceAnomalyScore}}\r\nmarketPriceMax:        {{input.marketPriceMax}}\r\npriceSummary:          {{input.priceSummary}}\r\n\r\nCarRegistration:       {{input.carRegistrationNum}}\r\n\r\nInstructions:\r\n1. Parse validationChecks as JSON array.\r\n   Count failed and warning checks.\r\n   Check for \"Amount Consistency\" failure.\r\n   Check for \"tax ID mismatch\" in any check message.\r\n   Check \"DPD Driver Cost Relevance\" message for service type\r\n   mismatch between declared serviceName and extracted cost category.\r\n2. Parse anomalyScore and priceAnomalyScore as integers.\r\n3. Calculate invoiceScore from validationStatus and checks.\r\n   Add extra 20 points if service type mismatch detected.\r\n4. Calculate formScore = anomalyScore * 0.5\r\n5. Set priceScore = priceAnomalyScore\r\n6. Calculate combinedScore = invoiceScore + formScore + priceScore.\r\n   Cap at 300.\r\n7. Apply decision rules in order and set decision field.\r\n8. Set escalate flag based on decision and combinedScore.\r\n9. Set riskLevel based on combinedScore.\r\n10. Set recordId to value of id from input.\r\n11. Populate decisionReasons with 2–4 specific reasons\r\n    referencing actual values from the inputs.\r\n    If service type mismatch detected: include as first reason,\r\n    stating both declared service and actual invoice category.\r\n12. Populate recommendations with 2–3 concrete actions\r\n    for the Fleet Manager.\r\n13. Populate fleetManagerNote with 2–3 plain language sentences.\r\n    If service type mismatch detected: start with it as first sentence.\r\n    Then mention amount discrepancy and price deviation with actual values.\r\n    End with recommended action. No technical field names.\r\n14. Return the final JSON matching the required schema.\r\n15. If validationStatus is \"no_attachment\" or invoice is missing: skip invoice-only checks; NEVER output AUTO-APPROVE; use MANUAL-REVIEW minimum (AUTO-REJECT if combinedScore >= 120); state missing invoice in fleetManagerNote.\r\n    No markdown. No comments. No extra keys. Do not call any tools.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Make a final fraud detection decision for the following\r\nDPD driver expense submission.\r\n\r\nInvoiceValidationSummary:\r\nisValid:              "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.isValid"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nvalidationStatus:     "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.validationStatus"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nvalidationChecks:     "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.validationChecks"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\ninvoiceSummary:       "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.invoiceSummary"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\ninvoiceVendorAddress: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.invoiceVendorAddress"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\ninvoiceVendorCity:    "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.invoiceVendorCity"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nFormAnomalySummary:\r\nid:                   "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.id"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nserviceName:          "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.serviceName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nnetPrice:             "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.netPrice"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nanomalyScore:         "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.anomalyScore"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nanomalyRisk:          "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.anomalyRisk"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nformSummary:          "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.formSummary"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nPriceCheckSummary:\r\npriceAnomalySeverity:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.priceAnomalySeverity"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\npriceDeviationPercent: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.priceDeviationPercent"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\npriceAnomalyScore:     "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.priceAnomalyScore"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nmarketPriceMax:        "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.marketPriceMax"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\npriceSummary:          "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.priceSummary"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nCarRegistration:       "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.carRegistrationNum"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nInstructions:\r\n1. Parse validationChecks as JSON array.\r\n   Count failed and warning checks.\r\n   Check for \"Amount Consistency\" failure.\r\n   Check for \"tax ID mismatch\" in any check message.\r\n   Check \"DPD Driver Cost Relevance\" message for service type\r\n   mismatch between declared serviceName and extracted cost category.\r\n2. Parse anomalyScore and priceAnomalyScore as integers.\r\n3. Calculate invoiceScore from validationStatus and checks.\r\n   Add extra 20 points if service type mismatch detected.\r\n4. Calculate formScore = anomalyScore * 0.5\r\n5. Set priceScore = priceAnomalyScore\r\n6. Calculate combinedScore = invoiceScore + formScore + priceScore.\r\n   Cap at 300.\r\n7. Apply decision rules in order and set decision field.\r\n8. Set escalate flag based on decision and combinedScore.\r\n9. Set riskLevel based on combinedScore.\r\n10. Set recordId to value of id from input.\r\n11. Populate decisionReasons with 2–4 specific reasons\r\n    referencing actual values from the inputs.\r\n    If service type mismatch detected: include as first reason,\r\n    stating both declared service and actual invoice category.\r\n12. Populate recommendations with 2–3 concrete actions\r\n    for the Fleet Manager.\r\n13. Populate fleetManagerNote with 2–3 plain language sentences.\r\n    If service type mismatch detected: start with it as first sentence.\r\n    Then mention amount discrepancy and price deviation with actual values.\r\n    End with recommended action. No technical field names.\r\n14. Return the final JSON matching the required schema.\r\n15. If validationStatus is \"no_attachment\" or invoice is missing: skip invoice-only checks; NEVER output AUTO-APPROVE; use MANUAL-REVIEW minimum (AUTO-REJECT if combinedScore >= 120); state missing invoice in fleetManagerNote.\r\n    No markdown. No comments. No extra keys. Do not call any tools."
+        }
+      ]
+    }
+  ]
+}

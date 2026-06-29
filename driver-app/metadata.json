@@ -1,0 +1,8 @@
+{
+  "name": "dpdcarinvestigatorappv2dpddriverexpense",
+  "displayName": "DPDCarInvestigator.AppV2.DPDDriverExpense",
+  "version": "1.2.11",
+  "description": "DPD Driver Expense Manager",
+  "author": "UiPath Developer",
+  "contentType": "webapp"
+}

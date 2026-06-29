@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-06-29T00:00:00Z",
+  "trigger": "User reported folder mess after 1.0.76 deploy work (deploy run created folder 30)",
+  "canonical": {
+    "folderName": "DPDDataInvestigator 29",
+    "folderPath": "Shared/DPDDataInvestigator 29",
+    "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+    "processVersion": "1.0.76",
+    "activeDeployRegistryName": "DPDDataInvestigator-1.0.72",
+    "agenticReleaseKey": "6a044bd0-c1ea-4953-a292-653380fff89c",
+    "feedId": "c85c826b-4e29-4b0a-bafc-236c5374d65b",
+    "note": "Registry name still 1.0.72; processes upgraded in-place via update-version to 1.0.76"
+  },
+  "before": {
+    "folderCount": 18,
+    "foldersIncluded": [
+      "DPDDataInvestigator (Recovered)",
+      "DPDDataInvestigator 2–9, 12, 15, 17, 19, 20, 22, 24",
+      "DPDDataInvestigator 29 (canonical)",
+      "DPDDataInvestigator 30 (created by deploy run 1.0.76-test)"
+    ],
+    "newDeploysFrom176Work": [
+      "DPDDataInvestigator-1.0.76-test → folder 30 (b4d0a2a8)",
+      "DPDDataInvestigator-1.0.76-canonical (failed/inactive)"
+    ]
+  },
+  "deletedFolders": [
+    {"key": "b4d0a2a8-2b80-46ae-96f8-7f05bf47ad35", "name": "DPDDataInvestigator 30", "status": "deleted_via_deploy_uninstall", "deploy": "DPDDataInvestigator-1.0.76-test"},
+    {"key": "f7329e8c-ec2e-4802-a7a8-be7fdebfb8aa", "name": "DPDDataInvestigator (Recovered)", "status": "deleted"},
+    {"key": "64a9ef5f-1db0-45d1-903f-962c63f7b92e", "name": "DPDDataInvestigator 2", "status": "deleted"},
+    {"key": "7cfd2ac4-127d-4d17-805f-19e719135473", "name": "DPDDataInvestigator 3", "status": "deleted"},
+    {"key": "089b4144-e919-4605-9655-4ca7affde4ac", "name": "DPDDataInvestigator 4", "status": "deleted"},
+    {"key": "679c3d7d-3c3b-4e67-bec0-76f1c15b0485", "name": "DPDDataInvestigator 5", "status": "deleted"},
+    {"key": "c4b3c3a3-753c-4a09-a11b-2a8f08e026a2", "name": "DPDDataInvestigator 6", "status": "deleted"},
+    {"key": "e67211ce-4d23-422a-97f5-e48295fb0514", "name": "DPDDataInvestigator 7", "status": "deleted"},
+    {"key": "026b5645-fd0d-4bc0-8846-5e6b9fc1e3d6", "name": "DPDDataInvestigator 8", "status": "deleted"},
+    {"key": "33067254-e261-4051-8cef-82b79a8d5996", "name": "DPDDataInvestigator 9", "status": "deleted"},
+    {"key": "3ceb65d9-807d-4eae-ad24-deca8e288cc0", "name": "DPDDataInvestigator 12", "status": "deleted"},
+    {"key": "1a1437d2-ac45-4621-b731-665fcb2f0422", "name": "DPDDataInvestigator 15", "status": "deleted"},
+    {"key": "bfe12b6b-f2ae-481b-b78a-22b52042aacb", "name": "DPDDataInvestigator 17", "status": "deleted"},
+    {"key": "64388f8f-cbbe-4b5f-b3bc-996c6d88c360", "name": "DPDDataInvestigator 19", "status": "deleted"},
+    {"key": "b15810de-df95-4c18-a7b3-e731bba74710", "name": "DPDDataInvestigator 20", "status": "deleted"},
+    {"key": "9d4950de-c1c2-4a24-98dd-bbf3d31ace2b", "name": "DPDDataInvestigator 22", "status": "deleted"},
+    {"key": "5c857b47-08cb-43a4-abe2-bc7269405245", "name": "DPDDataInvestigator 24", "status": "deleted"}
+  ],
+  "deployUninstalls": [
+    {"name": "DPDDataInvestigator-1.0.76-test", "status": "SuccessfulUninstall", "removedFolder": "DPDDataInvestigator 30"},
+    {"name": "DPDDataInvestigator-1.0.76-canonical", "status": "Uninstall completed immediately"},
+    {"name": "DPDDataInvestigator-1.0.76-test", "status": "ghost_registry_remains", "note": "Shows ActivationStatus None in deploy list; re-uninstall returns HTTP 400"}
+  ],
+  "after": {
+    "folderCount": 1,
+    "folders": [
+      {
+        "key": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+        "name": "DPDDataInvestigator 29",
+        "path": "Shared/DPDDataInvestigator 29"
+      }
+    ],
+    "allProcessesAtVersion": "1.0.76",
+    "activeDeployCount": 1,
+    "activeDeploy": "DPDDataInvestigator-1.0.72 on folder 29"
+  },
+  "debugOverwrites": {
+    "path": "userProfile/03bb2b4d-6670-47f1-aa82-0cb38ab38c97/debug_overwrites.json",
+    "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+    "changed": false,
+    "note": "Already pointed at folder 29 for all process resources"
+  },
+  "deployRule": {
+    "title": "NEVER use deploy run for version bumps on existing canonical folder",
+    "do": [
+      "After pack + publish: uip or processes update-version <release-key> --package-version X.Y.Z --folder-key 5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+      "Repeat for each of the 6 process release keys (Agentic Process + 5 agents)",
+      "Use uip maestro bpmn process list --folder-key 5266330f to verify ProcessVersion"
+    ],
+    "never": [
+      "uip solution deploy run --folder-name DPDDataInvestigator — creates DPDDataInvestigator N+1 every time",
+      "Deploy to a new folder when canonical folder 29 already exists and works"
+    ],
+    "onlyUseDeployRunWhen": "Intentionally provisioning a brand-new environment (then uninstall old deploy + delete old folder)"
+  }
+}

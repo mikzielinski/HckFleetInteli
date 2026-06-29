@@ -1,0 +1,16 @@
+{
+  "zoom": 1.22,
+  "agentPosition": {
+    "x": 0,
+    "y": 0
+  },
+  "resourceNodes": [
+    {
+      "id": "agent=>Web Search Service Data:87f7e814-1f3b-4fe7-9f63-143faef2af38",
+      "position": {
+        "x": 144,
+        "y": 336
+      }
+    }
+  ]
+}

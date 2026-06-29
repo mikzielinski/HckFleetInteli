@@ -1,0 +1,74 @@
+{
+  "id": "fdb56155-51f4-4386-ae8a-d42cadd2b8dc",
+  "name": "Default Evaluation Set",
+  "version": "1.0",
+  "evaluatorRefs": [
+    "024bee8e-59e9-4a49-b904-13b8d8f2fcbe"
+  ],
+  "evaluatorConfigs": [],
+  "evaluations": [
+    {
+      "id": "3d5b6a09-99f6-4311-938a-c9adc993af85",
+      "name": "Debug Run 11.05.2026, 16:18:55",
+      "inputs": {
+        "documentBase64": "\"data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyA5IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDggMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA4IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNyAwIG9iago8PAovQXV0aG9yIChcKGFub255bW91c1wpKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYwNTExMTEwMTUzKzAwJzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYwNTExMTEwMTUzKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSB3d3cucmVwb3J0bGFiLmNvbSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChcKGFub255bW91c1wpKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA1IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxMTMxCj4+CnN0cmVhbQpHYXQlImdRTDhNJjpMMVNrWFJPMkJbc11KcWopbkdNSCNKV2BBUlBaIlhTLihuPnNsLlAuc2RzWkEkUVciIj1STnFmSzxDZicrRCZFO0g3LT8xLmRNQUZTYy8iO0hyRyMjbjhecCg/Lm09OHVRN2xSPDdwPDNkY0AnOGRvX0hfQzRVN0JtXVk7O2RJNCQsRT8uLHQqcWY4QiRPXDVSdUhPQiQ4YEJWcmNaV0ltRV06WjwmXyVfRExPMEk+MCEkMWxnQEgvOCdlb1c1LC5sOW9VSTkuWkpFRFVyaSRSYzpBTE0xVzBFKTouRkAnbztmXVJIbkRrM0trTiFhPkdWQUZScTltMnFyYjdlNCc3Y0w+S2tHbShfIjwoIU5WIWRpNTNeSzdcIk9baidgLVszWik3ZSs1RTdyZzUlWmEqJStaNGhYQmkxPE9yKSlrRiZFZnE8JF87a0xZc3UiK0BxbC0rZ2M5aipPa1wqQE5NLTxgMWosKEBGPyRxc1hAPTIqXnMxNE4+aHVkMEliWCEuZlFLWDhwMVVEQSNGNjltQWI6MVRrJ0hSRi0yUCJcJ25dTixQYGEsNmtoSiImYThvXTVKUS9oQmRtL14iW0YxalhZaSloSkMncXA4TTBvJFgjZD5dbSYhXzs4ZGcsL0JgT1lFcSdxa1dLS2VmPGRjPGJYQjVnQS9Rcl41QTl0MVxUJixzN1RCITdeZ2FxQ15mIiIuLFxVJWNqJytAY15ZZiQvaSMiPzpIIyI7VyInLEtzMWNsIkR0Xz9aaVRQUmVzSDtBaG5pT0sqbSJCTVNTX08mZ0A5JjFuUW04VyJHKilcakNgVT9HLF8zXUY4I2NAJS8sNl44YU5FXi9Fcy41RU1TQnRMPGUtWGA1LlZOY2JEWUNtW2gmSVZbRFg1XCxGLXR0WilQL2o3c1suLShUYTMiQGwvJHQ2Qyk6cTYnU1QocyFPZm4jcW5bXjQ5KUlEbVRWdTw7Km5ONDwmalF1PXNQX01fVFZLME5LXzBtb2Q+Nmk/InJUTWhdPEpdYFVMKHVHJUc1U1ZIJVc2P2JNQlVoJSUrVWFJIyNFYW1mSj02TlNkP0ZwR2FYWmoyTjMjSEJ1Ql5wWjQyLiVqKFgyMyIoVlFYZDtBOT9cN2lmPzlUcjw1IyopMCtWLGo6QyUzMUEmMkJbYWNIIztjKCxBXzBFUUE3UDM9clhoK1VZOjY/PUUnYStdKmlXU1NPPiFWPkBeY3Qxc0YpOkk8ZVgrXS5ZWkZxMCY4QFcsKjxIRm5cIk5pO2wwVU05KktxZkBgVCw+QmBsY1FkWS8qOTQqaWAqdVBKJz9VcUtnKzhdNE5raDxXZiRzPVNLYGJ1QyQxZG1yVzVaUy06amdQSlZlYWczKEBGKmlWQkc2RCdOL1I1ZExOWWFWQkNGaChncjhCKjJSQDIuR0JAbDglSylGQW9MbUAhPUklNE9MQW9mLGsmOWZYJU9DcXNtSF50O0pYcj1nRTpqVE9pMnEjfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNzMgMDAwMDAgbiAKMDAwMDAwMDEyNCAwMDAwMCBuIAowMDAwMDAwMjMxIDAwMDAwIG4gCjAwMDAwMDAzNDMgMDAwMDAgbiAKMDAwMDAwMDQ1OCAwMDAwMCBuIAowMDAwMDAwNjYxIDAwMDAwIG4gCjAwMDAwMDA3MjkgMDAwMDAgbiAKMDAwMDAwMTAxMiAwMDAwMCBuIAowMDAwMDAxMDcxIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDcyODkyODc3ZTIxMTMwYTE5NmQxMTdlMTAxZTE5ZTE2Pjw3Mjg5Mjg3N2UyMTEzMGExOTZkMTE3ZTEwMWUxOWUxNj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChodHRwOi8vd3d3LnJlcG9ydGxhYi5jb20pCgovSW5mbyA3IDAgUgovUm9vdCA2IDAgUgovU2l6ZSAxMAo+PgpzdGFydHhyZWYKMjI5MwolJUVPRgo=\""
+      },
+      "expectedOutput": null,
+      "evaluationCriterias": {
+        "024bee8e-59e9-4a49-b904-13b8d8f2fcbe": {
+          "expectedOutput": {
+            "isValid": false,
+            "validationStatus": "warning",
+            "documentInfo": {
+              "detectedType": "application/pdf",
+              "documentName": "unknown",
+              "sizeBytes": 2948
+            },
+            "validationChecks": [
+              {
+                "checkName": "Base64 Integrity",
+                "status": "passed",
+                "message": "documentBase64 is present, non-empty, and decodes successfully after removing the data URI prefix."
+              },
+              {
+                "checkName": "Document Type Detection",
+                "status": "passed",
+                "message": "Base64 prefix indicates a PDF document (JVBERi0)."
+              },
+              {
+                "checkName": "Document Structure",
+                "status": "passed",
+                "message": "Decoded content starts with %PDF and appears to be a structurally valid PDF file."
+              },
+              {
+                "checkName": "Invoice Content Readability",
+                "status": "warning",
+                "message": "The input is a binary PDF. No OCR text or extracted PDF text was provided, so invoice content cannot be reliably read from the provided input alone."
+              },
+              {
+                "checkName": "Invoice Data Completeness",
+                "status": "warning",
+                "message": "Invoice fields cannot be validated or extracted without OCR/text extraction. All extracted fields remain empty to avoid inventing data."
+              },
+              {
+                "checkName": "DPD Driver Cost Relevance",
+                "status": "warning",
+                "message": "Cannot determine whether the document is a DPD driver operational cost/invoice document without readable content."
+              }
+            ],
+            "errors": [],
+            "warnings": [
+              "OCR/PDF text extraction is required to validate invoice content and determine DPD driver cost relevance."
+            ],
+            "summary": "The provided document is a technically valid PDF with valid base64 encoding and correct PDF structure. However, because no OCR or extracted text is available, invoice content, completeness, and DPD driver cost relevance cannot be validated from the provided binary PDF alone."
+          },
+          "expectedAgentBehavior": ""
+        }
+      },
+      "expectedAgentBehavior": "",
+      "mockingStrategy": null,
+      "inputMockingStrategy": null
+    }
+  ],
+  "modelSettings": []
+}

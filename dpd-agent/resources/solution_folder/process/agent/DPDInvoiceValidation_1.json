@@ -1,0 +1,74 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DPDInvoiceValidation_1",
+    "kind": "process",
+    "type": "agent",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "Package",
+        "name": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DPDInvoiceValidation"
+      }
+    ],
+    "runtimeDependencies": [
+      {
+        "bindingType": "ixp",
+        "bindingKey": "InvoiceData",
+        "bindingValues": {
+          "name": {
+            "defaultValue": "InvoiceData",
+            "isExpression": false,
+            "displayName": "IXP project name"
+          },
+          "version": {
+            "defaultValue": "live",
+            "isExpression": false,
+            "displayName": "IXP project version"
+          }
+        },
+        "bindingMetadata": {
+          "bindingsVersion": "2.2"
+        },
+        "resourceKind": "IXP",
+        "resourceName": "InvoiceData"
+      }
+    ],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Agent",
+      "agentMemory": false,
+      "targetRuntime": "pythonAgent",
+      "environmentVariables": "",
+      "name": "DPDInvoiceValidation_1",
+      "package": {
+        "name": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DPDInvoiceValidation",
+        "key": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DPDInvoiceValidation:1.0.76"
+      },
+      "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DPDInvoiceValidation",
+      "packageVersion": "1.0.76",
+      "entryPointUniqueId": "6ee0c26d-fb1a-450a-b293-c6c2963bcf3f",
+      "entryPointName": "content/agent.json",
+      "inputArgumentsSchemaV2": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"JsonData\",\n    \"fileInvoice\"\n  ],\n  \"properties\": {\n    \"JsonData\": {\n      \"type\": \"object\",\n      \"description\": \"The full DPDPOC record as a JSON object (not base64, not a GUID, not a file). Contains declared expense metadata only — CarRegistration, ServiceName, ServiceDescription, CompanyName, TaxID, Amount, NetPrice, GrossPrice, FraudFlag, and InvoiceRecipt (filename/type metadata for reference). The invoice PDF itself is supplied separately via fileInvoice. If the record is empty, return a validation error.\",\n      \"properties\": {}\n    },\n    \"fileInvoice\": {\n      \"description\": \"The invoice/receipt PDF as an Orchestrator job attachment (downloaded upstream). Auto-wired to InvoiceData — call the tool with empty input; do not pass attachment manually.\",\n      \"$ref\": \"#/definitions/job-attachment\",\n      \"definitions\": {\n        \"job-attachment\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"ID\": {\n              \"type\": \"string\",\n              \"description\": \"Orchestrator attachment key\"\n            },\n            \"FullName\": {\n              \"type\": \"string\",\n              \"description\": \"File name\"\n            },\n            \"MimeType\": {\n              \"type\": \"string\",\n              \"description\": \"The MIME type of the content, such as \\\"application/json\\\" or \\\"image/png\\\"\"\n            },\n            \"Metadata\": {\n              \"type\": \"object\",\n              \"description\": \"Dictionary<string, string> of metadata\",\n              \"additionalProperties\": {\n                \"type\": \"string\"\n              }\n            }\n          },\n          \"required\": [\n            \"ID\"\n          ],\n          \"x-uipath-resource-kind\": \"JobAttachment\"\n        }\n      }\n    }\n  },\n  \"definitions\": {\n    \"job-attachment\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"ID\"\n      ],\n      \"x-uipath-resource-kind\": \"JobAttachment\",\n      \"properties\": {\n        \"ID\": {\n          \"type\": \"string\",\n          \"description\": \"Orchestrator attachment key\"\n        },\n        \"FullName\": {\n          \"type\": \"string\",\n          \"description\": \"File name\"\n        },\n        \"MimeType\": {\n          \"type\": \"string\",\n          \"description\": \"The MIME type of the content, such as \\\"application/json\\\" or \\\"image/png\\\"\"\n        },\n        \"Metadata\": {\n          \"type\": \"object\",\n          \"description\": \"Dictionary<string, string> of metadata\",\n          \"additionalProperties\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    }\n  }\n}",
+      "outputArgumentsSchemaV2": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"isValid\",\n    \"validationStatus\",\n    \"validationChecks\",\n    \"summary\"\n  ],\n  \"properties\": {\n    \"isValid\": {\n      \"type\": \"boolean\",\n      \"description\": \"Overall validation result. True if all validation checks passed, false if any check failed.\"\n    },\n    \"validationStatus\": {\n      \"type\": \"string\",\n      \"description\": \"High-level status of the validation run. 'passed' = all checks succeeded, 'failed' = one or more critical checks failed, 'warning' = passed with non-critical issues.\",\n      \"enum\": [\n        \"passed\",\n        \"failed\",\n        \"warning\"\n      ]\n    },\n    \"validationChecks\": {\n      \"type\": \"string\",\n      \"description\": \"JSON-encoded string containing the serialized validationChecks array. Each check object has name, status, critical, and message. Example: \\\"[{\\\\\\\"name\\\\\\\":\\\\\\\"Document Presence\\\\\\\",\\\\\\\"status\\\\\\\":\\\\\\\"passed\\\\\\\",\\\\\\\"critical\\\\\\\":true,\\\\\\\"message\\\\\\\":\\\\\\\"...\\\\\\\"}]\\\". Used by downstream Decision Agent.\"\n    },\n    \"summary\": {\n      \"type\": \"string\",\n      \"description\": \"One-sentence summary of the invoice validation result. \\nDescribes overall outcome, key failures and fraud risk level.\\nUsed by Decision Agent for final report generation.\"\n    },\n    \"invoiceVendorAddress\": {\n      \"type\": \"string\",\n      \"description\": \"Full vendor address extracted from the invoice document. \\nSource: Vendor Address field from InvoiceFileData header. \\nExample: \\\"Al. Jerozolimskie 181B 02-222 Warszawa\\\"\\nEmpty string if invoice was not retrieved or field not present.\"\n    },\n    \"invoiceVendorCity\": {\n      \"type\": \"string\",\n      \"description\": \"City name extracted from the vendor address on the invoice. \\nUsed as location context for market price validation.\\nExample: \\\"Warszawa\\\", \\\"Wrocław\\\", \\\"Kraków\\\"\\nEmpty string if city could not be extracted or invoice missing.\"\n    }\n  }\n}",
+      "hiddenForAttendedUser": false,
+      "alwaysRunning": false,
+      "autoStartProcess": false,
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "entryPoints": "[{\"UniqueId\":\"6ee0c26d-fb1a-450a-b293-c6c2963bcf3f\",\"Path\":\"content/agent.json\",\"DisplayName\":null,\"InputArguments\":\"{\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"JsonData\\\",\\n    \\\"fileInvoice\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"JsonData\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"description\\\": \\\"The full DPDPOC record as a JSON object (not base64, not a GUID, not a file). Contains declared expense metadata only — CarRegistration, ServiceName, ServiceDescription, CompanyName, TaxID, Amount, NetPrice, GrossPrice, FraudFlag, and InvoiceRecipt (filename/type metadata for reference). The invoice PDF itself is supplied separately via fileInvoice. If the record is empty, return a validation error.\\\",\\n      \\\"properties\\\": {}\\n    },\\n    \\\"fileInvoice\\\": {\\n      \\\"description\\\": \\\"The invoice/receipt PDF as an Orchestrator job attachment (downloaded upstream). Auto-wired to InvoiceData — call the tool with empty input; do not pass attachment manually.\\\",\\n      \\\"$ref\\\": \\\"#/definitions/job-attachment\\\",\\n      \\\"definitions\\\": {\\n        \\\"job-attachment\\\": {\\n          \\\"type\\\": \\\"object\\\",\\n          \\\"properties\\\": {\\n            \\\"ID\\\": {\\n              \\\"type\\\": \\\"string\\\",\\n              \\\"description\\\": \\\"Orchestrator attachment key\\\"\\n            },\\n            \\\"FullName\\\": {\\n              \\\"type\\\": \\\"string\\\",\\n              \\\"description\\\": \\\"File name\\\"\\n            },\\n            \\\"MimeType\\\": {\\n              \\\"type\\\": \\\"string\\\",\\n              \\\"description\\\": \\\"The MIME type of the content, such as \\\\\\\"application/json\\\\\\\" or \\\\\\\"image/png\\\\\\\"\\\"\\n            },\\n            \\\"Metadata\\\": {\\n              \\\"type\\\": \\\"object\\\",\\n              \\\"description\\\": \\\"Dictionary<string, string> of metadata\\\",\\n              \\\"additionalProperties\\\": {\\n                \\\"type\\\": \\\"string\\\"\\n              }\\n            }\\n          },\\n          \\\"required\\\": [\\n            \\\"ID\\\"\\n          ],\\n          \\\"x-uipath-resource-kind\\\": \\\"JobAttachment\\\"\\n        }\\n      }\\n    }\\n  },\\n  \\\"definitions\\\": {\\n    \\\"job-attachment\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"required\\\": [\\n        \\\"ID\\\"\\n      ],\\n      \\\"x-uipath-resource-kind\\\": \\\"JobAttachment\\\",\\n      \\\"properties\\\": {\\n        \\\"ID\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"description\\\": \\\"Orchestrator attachment key\\\"\\n        },\\n        \\\"FullName\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"description\\\": \\\"File name\\\"\\n        },\\n        \\\"MimeType\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"description\\\": \\\"The MIME type of the content, such as \\\\\\\"application/json\\\\\\\" or \\\\\\\"image/png\\\\\\\"\\\"\\n        },\\n        \\\"Metadata\\\": {\\n          \\\"type\\\": \\\"object\\\",\\n          \\\"description\\\": \\\"Dictionary<string, string> of metadata\\\",\\n          \\\"additionalProperties\\\": {\\n            \\\"type\\\": \\\"string\\\"\\n          }\\n        }\\n      }\\n    }\\n  }\\n}\",\"OutputArguments\":\"{\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"isValid\\\",\\n    \\\"validationStatus\\\",\\n    \\\"validationChecks\\\",\\n    \\\"summary\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"isValid\\\": {\\n      \\\"type\\\": \\\"boolean\\\",\\n      \\\"description\\\": \\\"Overall validation result. True if all validation checks passed, false if any check failed.\\\"\\n    },\\n    \\\"validationStatus\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"High-level status of the validation run. 'passed' = all checks succeeded, 'failed' = one or more critical checks failed, 'warning' = passed with non-critical issues.\\\",\\n      \\\"enum\\\": [\\n        \\\"passed\\\",\\n        \\\"failed\\\",\\n        \\\"warning\\\"\\n      ]\\n    },\\n    \\\"validationChecks\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"JSON-encoded string containing the serialized validationChecks array. Each check object has name, status, critical, and message. Example: \\\\\\\"[{\\\\\\\\\\\\\\\"name\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"Document Presence\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"status\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"passed\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"critical\\\\\\\\\\\\\\\":true,\\\\\\\\\\\\\\\"message\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"...\\\\\\\\\\\\\\\"}]\\\\\\\". Used by downstream Decision Agent.\\\"\\n    },\\n    \\\"summary\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"One-sentence summary of the invoice validation result. \\\\nDescribes overall outcome, key failures and fraud risk level.\\\\nUsed by Decision Agent for final report generation.\\\"\\n    },\\n    \\\"invoiceVendorAddress\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Full vendor address extracted from the invoice document. \\\\nSource: Vendor Address field from InvoiceFileData header. \\\\nExample: \\\\\\\"Al. Jerozolimskie 181B 02-222 Warszawa\\\\\\\"\\\\nEmpty string if invoice was not retrieved or field not present.\\\"\\n    },\\n    \\\"invoiceVendorCity\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"City name extracted from the vendor address on the invoice. \\\\nUsed as location context for market price validation.\\\\nExample: \\\\\\\"Warszawa\\\\\\\", \\\\\\\"Wrocław\\\\\\\", \\\\\\\"Kraków\\\\\\\"\\\\nEmpty string if city could not be extracted or invoice missing.\\\"\\n    }\\n  }\\n}\",\"Type\":4,\"TargetRuntime\":null,\"ContentRoot\":null,\"DataVariation\":null,\"Id\":14154392}]",
+      "tags": []
+    },
+    "locks": [],
+    "key": "db35a129-c2c0-41cc-9780-c6d582280bcf",
+    "files": []
+  }
+}

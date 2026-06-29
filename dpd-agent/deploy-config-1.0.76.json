@@ -1,0 +1,282 @@
+{
+  "resources": [
+    {
+      "kind": "bucket",
+      "name": "DPDInv",
+      "resourceKey": "4c59044c-082b-4d31-82de-a69652ddc5bb",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "description": null,
+        "options": "AccessDataThroughOrchestrator",
+        "tags": []
+      },
+      "linkToResource": {
+        "name": "DPDInv",
+        "folderPath": "Shared"
+      },
+      "conflictFixingAction": "UseExisting"
+    },
+    {
+      "kind": "connection",
+      "name": "UiPath GenAI Activities",
+      "resourceKey": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "description": null,
+        "authenticationType": "AuthenticateAfterDeployment",
+        "connectorVersion": "1.79.17",
+        "connectorKey": "uipath-uipath-airdk",
+        "pollingInterval": 5
+      },
+      "linkToResource": {
+        "name": "UiPath GenAI Activities",
+        "folderPath": "Shared"
+      },
+      "conflictFixingAction": "UseExisting"
+    },
+    {
+      "kind": "connection",
+      "name": "mikzielinski@gmail.com",
+      "resourceKey": "f37da6da-f786-40ab-878e-80fc7edfaaa4",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "description": null,
+        "authenticationType": "AuthenticateAfterDeployment",
+        "connectorVersion": "1.69.3",
+        "connectorKey": "uipath-uipath-dataservice",
+        "pollingInterval": 5
+      },
+      "linkToResource": {
+        "name": "mikzielinski@gmail.com",
+        "folderPath": "Shared"
+      },
+      "conflictFixingAction": "UseExisting"
+    },
+    {
+      "kind": "index",
+      "name": "DPDInvoices",
+      "resourceKey": "a2ab844a-466f-4014-f5b4-08deb0136419",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "description": null,
+        "dataSourceType": "StorageBucket",
+        "storageBucketReference": {
+          "name": "DPDInv",
+          "key": "4c59044c-082b-4d31-82de-a69652ddc5bb",
+          "folderKey": "d0f42786-e449-d19c-7601-49735cc34a93"
+        },
+        "connectionReference": null,
+        "fileNameGlob": "All",
+        "includeSubfolders": true,
+        "ingestionType": "Advanced"
+      },
+      "linkToResource": {
+        "name": "DPDInvoices",
+        "folderPath": "Shared"
+      },
+      "conflictFixingAction": "UseExisting"
+    },
+    {
+      "kind": "process",
+      "name": "DataFabricSaver",
+      "resourceKey": "78a94dc0-521e-413b-afc0-f1c925fd63fa",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "targetRuntime": "python",
+        "referencedAssets": null,
+        "description": null,
+        "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DataFabricSaver",
+        "inputArguments": null,
+        "hiddenForAttendedUser": false,
+        "alwaysRunning": false,
+        "autoStartProcess": false,
+        "agentMemory": false,
+        "environmentVariables": null,
+        "retentionAction": "Delete",
+        "retentionPeriod": 30,
+        "retentionBucketRef": null,
+        "staleRetentionAction": "Delete",
+        "staleRetentionPeriod": 180,
+        "staleRetentionBucketRef": null,
+        "connections": null,
+        "tags": []
+      },
+      "linkToResource": {
+        "name": "DataFabricSaver",
+        "folderPath": "Shared/DPDDataInvestigator 29"
+      },
+      "conflictFixingAction": "UseExisting"
+    },
+    {
+      "kind": "process",
+      "name": "DecisionAgent",
+      "resourceKey": "5edb3eb8-3ba1-4426-9f27-985af9c65c31",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "targetRuntime": null,
+        "referencedAssets": null,
+        "description": null,
+        "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DecisionAgent",
+        "inputArguments": null,
+        "hiddenForAttendedUser": false,
+        "alwaysRunning": false,
+        "autoStartProcess": false,
+        "agentMemory": false,
+        "environmentVariables": null,
+        "retentionAction": "Delete",
+        "retentionPeriod": 30,
+        "retentionBucketRef": null,
+        "staleRetentionAction": "Delete",
+        "staleRetentionPeriod": 180,
+        "staleRetentionBucketRef": null,
+        "connections": null,
+        "tags": []
+      },
+      "linkToResource": {
+        "name": "DecisionAgent",
+        "folderPath": "Shared/DPDDataInvestigator 29"
+      },
+      "conflictFixingAction": "UseExisting"
+    },
+    {
+      "kind": "process",
+      "name": "DPDInvoiceValidation",
+      "resourceKey": "81428f30-5de0-4d27-8c2a-7da708312b84",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "targetRuntime": null,
+        "referencedAssets": null,
+        "description": null,
+        "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DPDInvoiceValidation",
+        "inputArguments": null,
+        "hiddenForAttendedUser": false,
+        "alwaysRunning": false,
+        "autoStartProcess": false,
+        "agentMemory": false,
+        "environmentVariables": null,
+        "retentionAction": "Delete",
+        "retentionPeriod": 30,
+        "retentionBucketRef": null,
+        "staleRetentionAction": "Delete",
+        "staleRetentionPeriod": 180,
+        "staleRetentionBucketRef": null,
+        "connections": null,
+        "tags": []
+      },
+      "linkToResource": {
+        "name": "DPDInvoiceValidation",
+        "folderPath": "Shared/DPDDataInvestigator 29"
+      },
+      "conflictFixingAction": "UseExisting"
+    },
+    {
+      "kind": "process",
+      "name": "FormInvestigator",
+      "resourceKey": "11e4c1fc-c922-4ad5-8c29-7efe80ed9f02",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "targetRuntime": null,
+        "referencedAssets": null,
+        "description": null,
+        "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator",
+        "inputArguments": null,
+        "hiddenForAttendedUser": false,
+        "alwaysRunning": false,
+        "autoStartProcess": false,
+        "agentMemory": false,
+        "environmentVariables": null,
+        "retentionAction": "Delete",
+        "retentionPeriod": 30,
+        "retentionBucketRef": null,
+        "staleRetentionAction": "Delete",
+        "staleRetentionPeriod": 180,
+        "staleRetentionBucketRef": null,
+        "connections": null,
+        "tags": []
+      },
+      "linkToResource": {
+        "name": "FormInvestigator",
+        "folderPath": "Shared/DPDDataInvestigator 29"
+      },
+      "conflictFixingAction": "UseExisting"
+    },
+    {
+      "kind": "process",
+      "name": "Service Prices Investigator",
+      "resourceKey": "f1a22b02-4cba-4623-a999-81dc52890789",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "targetRuntime": null,
+        "referencedAssets": null,
+        "description": null,
+        "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.Service.Prices.Investigator",
+        "inputArguments": null,
+        "hiddenForAttendedUser": false,
+        "alwaysRunning": false,
+        "autoStartProcess": false,
+        "agentMemory": false,
+        "environmentVariables": null,
+        "retentionAction": "Delete",
+        "retentionPeriod": 30,
+        "retentionBucketRef": null,
+        "staleRetentionAction": "Delete",
+        "staleRetentionPeriod": 180,
+        "staleRetentionBucketRef": null,
+        "connections": null,
+        "tags": []
+      },
+      "linkToResource": {
+        "name": "Service Prices Investigator",
+        "folderPath": "Shared/DPDDataInvestigator 29"
+      },
+      "conflictFixingAction": "UseExisting"
+    },
+    {
+      "kind": "process",
+      "name": "Agentic Process",
+      "resourceKey": "78eaf270-9ddf-4ba1-a52a-ff859a9ca671",
+      "folderPaths": [
+        "solution_folder"
+      ],
+      "configuration": {
+        "description": null,
+        "packageName": "DPDDataInvestigator.agentic.Agentic.Process",
+        "inputArguments": "{}",
+        "hiddenForAttendedUser": false,
+        "alwaysRunning": false,
+        "autoStartProcess": false,
+        "retentionAction": "Delete",
+        "retentionPeriod": 30,
+        "retentionBucketRef": null,
+        "staleRetentionAction": "Delete",
+        "staleRetentionPeriod": 180,
+        "staleRetentionBucketRef": null,
+        "connections": null,
+        "tags": []
+      },
+      "linkToResource": {
+        "name": "Agentic Process",
+        "folderPath": "Shared/DPDDataInvestigator 29"
+      },
+      "conflictFixingAction": "UseExisting"
+    }
+  ]
+}

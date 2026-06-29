@@ -1,0 +1,22 @@
+{
+  "canonicalVersion": "1.0.75",
+  "deploymentName": "DPDDataInvestigator-1.0.72",
+  "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+  "folderPath": "Shared/DPDDataInvestigator 29",
+  "parentFolder": "Shared (e58b81fa-0e40-419c-a25d-21db29d0f310)",
+  "releaseKey": "6a044bd0-c1ea-4953-a292-653380fff89c",
+  "feedId": "c85c826b-4e29-4b0a-bafc-236c5374d65b",
+  "processKey": "DPDDataInvestigator.agentic.Agentic.Process:1.0.75",
+  "upgradeMethod": "update-version in place on existing 1.0.72 deployment folder",
+  "uninstalledDuplicates": [
+    "DPDDataInvestigator-1.0.75 (1779188c-8ac2-4b69-970b-2a444b2fdb46)",
+    "DPDDataInvestigator-1.0.74 (ef88429f-2b34-4ece-859c-c79b1dc4db01)",
+    "DPDDataInvestigator-1.0.73 (f980a591-8bd5-40b7-8088-a20fd9d91943)"
+  ],
+  "smokeTest": {
+    "recordId": "4e72ce52-2113-4e16-89bd-019e06f75877",
+    "instanceId": "a7fff1cf-016d-4ee6-81e4-5655b5399e13",
+    "status": "Completed",
+    "packageVersion": "1.0.75"
+  }
+}

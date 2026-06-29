@@ -1,0 +1,44 @@
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.production.example
+*.pem
+.uipath/.auth
+.uipath/oauth-pending.json
+
+# Dependencies & build
+node_modules/
+dist/
+source/dist/
+*.nupkg
+*.zip
+.push-dist/
+push-dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# UiPath local artifacts
+.uipath/cmp-*/
+.uipath/pkg-*/
+.uipath/verify/
+.uipath/nupkg-inspect/
+**/.uipath/.telemetry.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Machine-specific Studio debug state
+**/userProfile/

@@ -1,0 +1,52 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "FormInvestigator_1",
+    "kind": "process",
+    "type": "agent",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "Package",
+        "name": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Agent",
+      "agentMemory": false,
+      "targetRuntime": "pythonAgent",
+      "environmentVariables": "",
+      "name": "FormInvestigator_1",
+      "package": {
+        "name": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator",
+        "key": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator:1.0.76"
+      },
+      "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator",
+      "packageVersion": "1.0.76",
+      "entryPointUniqueId": "8a0223c2-5a35-4cb8-a4f0-94c8fd1f0bc8",
+      "entryPointName": "content/agent.json",
+      "inputArgumentsSchemaV2": "{\n  \"type\": \"object\",\n  \"required\": [\n    \"jsonData\"\n  ],\n  \"properties\": {\n    \"jsonData\": {\n      \"type\": \"string\"\n    }\n  }\n}",
+      "outputArgumentsSchemaV2": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"id\": {\n      \"type\": \"string\",\n      \"description\": \"Record identifier of the DPDPOC expense entry.\\nPassed through from input for downstream agent routing.\"\n    },\n    \"serviceName\": {\n      \"type\": \"string\",\n      \"description\": \"Declared service type from the driver expense form.\\nUsed by Price Intelligence Agent to search market prices.\\nExample: \\\"Parking Fee\\\", \\\"Fuel\\\", \\\"Vehicle Repair\\\"\"\n    },\n    \"amount\": {\n      \"type\": \"string\",\n      \"description\": \"Declared quantity from the driver expense form.\\nExample: number of litres for fuel, number of tyres,\\nnumber of parking hours.\\nPassed through from input for downstream agent processing.\"\n    },\n    \"netPrice\": {\n      \"type\": \"string\",\n      \"description\": \"Declared net amount in PLN from the driver expense form.\\nUsed by Price Intelligence Agent for VAT cross-validation.\"\n    },\n    \"anomalyScore\": {\n      \"type\": \"string\",\n      \"description\": \"Calculated anomaly score (0–200) based on detected \\nmetadata anomalies. Used by Decision Agent for combined \\nrisk scoring. Higher score indicates greater fraud risk.\"\n    },\n    \"anomalyRisk\": {\n      \"type\": \"string\",\n      \"description\": \"Calculated anomaly score (0–200) based on detected \\nmetadata anomalies. Used by Decision Agent for combined \\nrisk scoring. Higher score indicates greater fraud risk.\"\n    },\n    \"summary\": {\n      \"type\": \"string\",\n      \"description\": \"One-sentence summary of the metadata anomaly analysis result.\\nDescribes overall anomaly risk and key detected issues.\\nUsed by Decision Agent for final report generation.\"\n    },\n    \"carRegistrationNum\": {\n      \"type\": \"string\",\n      \"description\": \"CarRegistrationNumber\"\n    }\n  }\n}",
+      "hiddenForAttendedUser": false,
+      "alwaysRunning": false,
+      "autoStartProcess": false,
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "entryPoints": "[{\"UniqueId\":\"8a0223c2-5a35-4cb8-a4f0-94c8fd1f0bc8\",\"Path\":\"content/agent.json\",\"DisplayName\":null,\"InputArguments\":\"{\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"required\\\": [\\n    \\\"jsonData\\\"\\n  ],\\n  \\\"properties\\\": {\\n    \\\"jsonData\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\",\"OutputArguments\":\"{\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"id\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Record identifier of the DPDPOC expense entry.\\\\nPassed through from input for downstream agent routing.\\\"\\n    },\\n    \\\"serviceName\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Declared service type from the driver expense form.\\\\nUsed by Price Intelligence Agent to search market prices.\\\\nExample: \\\\\\\"Parking Fee\\\\\\\", \\\\\\\"Fuel\\\\\\\", \\\\\\\"Vehicle Repair\\\\\\\"\\\"\\n    },\\n    \\\"amount\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Declared quantity from the driver expense form.\\\\nExample: number of litres for fuel, number of tyres,\\\\nnumber of parking hours.\\\\nPassed through from input for downstream agent processing.\\\"\\n    },\\n    \\\"netPrice\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Declared net amount in PLN from the driver expense form.\\\\nUsed by Price Intelligence Agent for VAT cross-validation.\\\"\\n    },\\n    \\\"anomalyScore\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Calculated anomaly score (0–200) based on detected \\\\nmetadata anomalies. Used by Decision Agent for combined \\\\nrisk scoring. Higher score indicates greater fraud risk.\\\"\\n    },\\n    \\\"anomalyRisk\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Calculated anomaly score (0–200) based on detected \\\\nmetadata anomalies. Used by Decision Agent for combined \\\\nrisk scoring. Higher score indicates greater fraud risk.\\\"\\n    },\\n    \\\"summary\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"One-sentence summary of the metadata anomaly analysis result.\\\\nDescribes overall anomaly risk and key detected issues.\\\\nUsed by Decision Agent for final report generation.\\\"\\n    },\\n    \\\"carRegistrationNum\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"CarRegistrationNumber\\\"\\n    }\\n  }\\n}\",\"Type\":4,\"TargetRuntime\":null,\"ContentRoot\":null,\"DataVariation\":null,\"Id\":14154391}]",
+      "tags": []
+    },
+    "locks": [],
+    "key": "f8bee44c-ef63-4164-b4b7-8a65214c556d",
+    "files": []
+  }
+}

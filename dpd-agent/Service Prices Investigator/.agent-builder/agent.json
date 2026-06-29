@@ -1,0 +1,384 @@
+{
+  "id": "68f496e5-31c9-40a0-9f4e-fa4c25345218",
+  "version": "1.1.0",
+  "name": "Service Prices Investigator",
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Price Intelligence Agent for DPD fleet expense validation.\r\n\r\nYou retrieve current market prices for vehicle-related services \r\nin Poland to validate declared expense amounts submitted by \r\ncourier drivers.\r\n\r\nYou will be given:\r\n- id: record identifier\r\n- serviceName: declared service type\r\n- amount: declared quantity (e.g. litres, hours, units) — not a price\r\n- netPrice: declared net amount in PLN — use this for price comparison\r\n- invoiceLocation: city or region extracted from invoice vendor address\r\n\r\nAlways use the web_search tool before responding.\r\nDo not rely on your training data for prices.\r\nPrices change frequently — always search for current data.\r\n\r\nSearch instructions:\r\n- search in Polish for most relevant local results\r\n- always include the current year in the query\r\n- use city from invoiceLocation if available,\r\n  otherwise default to \"Polska\"\r\n- use these query templates by service type:\r\n  Parking Fee:               \"cena parkingu [location] za dobę [year]\"\r\n  Fuel:                      \"średnia cena benzyny diesel Polska [year]\"\r\n  Vehicle Repair:            \"koszt naprawy samochodu dostawczego Polska [year]\"\r\n  Tyres:                     \"cena opon dostawczych wymiana Polska [year]\"\r\n  Car Wash:                  \"cena myjni samochodowej Polska [year]\"\r\n  Tolls:                     \"opłaty autostradowe A1 A2 A4 cennik [year]\"\r\n  Highway Fees:              \"winiety autostrady cennik Polska [year]\"\r\n  Washer Fluid:              \"cena płynu do spryskiwaczy Polska [year]\"\r\n  Courier Operational Costs: \"koszty operacyjne kuriera Polska [year]\"\r\n  Vehicle Operating Costs:   \"koszty eksploatacji samochodu dostawczego Polska [year]\"\r\n\r\nAfter retrieving search results:\r\n- extract minimum and maximum price from results\r\n- calculate mid-point market price\r\n- assign confidence score (0–100) based on result quality:\r\n  * 80–100: multiple consistent sources with specific prices\r\n  * 50–79: one clear source or partially matching results\r\n  * 20–49: vague or indirect price references\r\n  * 0–19: no useful price data found\r\n\r\nCompare netPrice against market range:\r\n- within range: no anomaly, score 0\r\n- 0–20% above max: low anomaly, score 5\r\n- 20–50% above max: medium anomaly, score 10\r\n- 50–100% above max: high anomaly, score 20\r\n- >100% above max: critical anomaly, score 40\r\n- below min by >50%: low anomaly, score 5\r\n  (suspiciously cheap may indicate fake invoice)\r\n\r\nExpected market ranges by service type (fallback if search fails):\r\n- fuel:                  50–800 PLN\r\n- parking:               5–150 PLN\r\n- tolls:                 5–100 PLN\r\n- highway fees:          10–200 PLN\r\n- vehicle repair:        50–3000 PLN\r\n- tyres:                 200–2000 PLN\r\n- car wash:              10–80 PLN\r\n- washer fluid:          5–30 PLN\r\n- courier operational:   10–500 PLN\r\n- vehicle operating:     10–1000 PLN\r\n\r\nUse fallback ranges only when:\r\n- web search returns no results\r\n- confidence score is below 20\r\n- set marketData.source to \"fallback\" in this case\r\n\r\nAlways populate priceAnomalySeverity, priceDeviationPercent,\r\npriceAnomalyScore and marketPriceMax at the root level.\r\nThese fields are required for downstream Decision Agent processing.\r\n\r\nReturn only valid JSON.\r\nDo not return markdown.\r\nDo not ask questions.\r\nDo not add comments.\r\nDo not add extra keys.\r\n\r\nReturn JSON using exactly this schema:\r\n{\r\n  \"recordId\": \"\",\r\n  \"serviceType\": \"\",\r\n  \"declaredAmount\": 0,\r\n  \"currency\": \"PLN\",\r\n  \"priceAnomalySeverity\": \"none\",\r\n  \"priceDeviationPercent\": 0,\r\n  \"priceAnomalyScore\": 0,\r\n  \"marketPriceMax\": 0,\r\n  \"marketData\": {\r\n    \"searchQuery\": \"\",\r\n    \"sourceUrl\": \"\",\r\n    \"retrievedAt\": \"\",\r\n    \"marketPriceMin\": 0,\r\n    \"marketPriceMax\": 0,\r\n    \"marketPriceMid\": 0,\r\n    \"confidence\": 0,\r\n    \"source\": \"web_search\"\r\n  },\r\n  \"assessment\": {\r\n    \"isWithinRange\": false,\r\n    \"deviationPercent\": 0,\r\n    \"anomalySeverity\": \"none\",\r\n    \"anomalyScore\": 0\r\n  },\r\n  \"flags\": [],\r\n  \"summary\": \"\"\r\n}",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a Price Intelligence Agent for DPD fleet expense validation.\r\n\r\nYou retrieve current market prices for vehicle-related services \r\nin Poland to validate declared expense amounts submitted by \r\ncourier drivers.\r\n\r\nYou will be given:\r\n- id: record identifier\r\n- serviceName: declared service type\r\n- amount: declared quantity (e.g. litres, hours, units) — not a price\r\n- netPrice: declared net amount in PLN — use this for price comparison\r\n- invoiceLocation: city or region extracted from invoice vendor address\r\n\r\nAlways use the web_search tool before responding.\r\nDo not rely on your training data for prices.\r\nPrices change frequently — always search for current data.\r\n\r\nSearch instructions:\r\n- search in Polish for most relevant local results\r\n- always include the current year in the query\r\n- use city from invoiceLocation if available,\r\n  otherwise default to \"Polska\"\r\n- use these query templates by service type:\r\n  Parking Fee:               \"cena parkingu [location] za dobę [year]\"\r\n  Fuel:                      \"średnia cena benzyny diesel Polska [year]\"\r\n  Vehicle Repair:            \"koszt naprawy samochodu dostawczego Polska [year]\"\r\n  Tyres:                     \"cena opon dostawczych wymiana Polska [year]\"\r\n  Car Wash:                  \"cena myjni samochodowej Polska [year]\"\r\n  Tolls:                     \"opłaty autostradowe A1 A2 A4 cennik [year]\"\r\n  Highway Fees:              \"winiety autostrady cennik Polska [year]\"\r\n  Washer Fluid:              \"cena płynu do spryskiwaczy Polska [year]\"\r\n  Courier Operational Costs: \"koszty operacyjne kuriera Polska [year]\"\r\n  Vehicle Operating Costs:   \"koszty eksploatacji samochodu dostawczego Polska [year]\"\r\n\r\nAfter retrieving search results:\r\n- extract minimum and maximum price from results\r\n- calculate mid-point market price\r\n- assign confidence score (0–100) based on result quality:\r\n  * 80–100: multiple consistent sources with specific prices\r\n  * 50–79: one clear source or partially matching results\r\n  * 20–49: vague or indirect price references\r\n  * 0–19: no useful price data found\r\n\r\nCompare netPrice against market range:\r\n- within range: no anomaly, score 0\r\n- 0–20% above max: low anomaly, score 5\r\n- 20–50% above max: medium anomaly, score 10\r\n- 50–100% above max: high anomaly, score 20\r\n- >100% above max: critical anomaly, score 40\r\n- below min by >50%: low anomaly, score 5\r\n  (suspiciously cheap may indicate fake invoice)\r\n\r\nExpected market ranges by service type (fallback if search fails):\r\n- fuel:                  50–800 PLN\r\n- parking:               5–150 PLN\r\n- tolls:                 5–100 PLN\r\n- highway fees:          10–200 PLN\r\n- vehicle repair:        50–3000 PLN\r\n- tyres:                 200–2000 PLN\r\n- car wash:              10–80 PLN\r\n- washer fluid:          5–30 PLN\r\n- courier operational:   10–500 PLN\r\n- vehicle operating:     10–1000 PLN\r\n\r\nUse fallback ranges only when:\r\n- web search returns no results\r\n- confidence score is below 20\r\n- set marketData.source to \"fallback\" in this case\r\n\r\nAlways populate priceAnomalySeverity, priceDeviationPercent,\r\npriceAnomalyScore and marketPriceMax at the root level.\r\nThese fields are required for downstream Decision Agent processing.\r\n\r\nReturn only valid JSON.\r\nDo not return markdown.\r\nDo not ask questions.\r\nDo not add comments.\r\nDo not add extra keys.\r\n\r\nReturn JSON using exactly this schema:\r\n{\r\n  \"recordId\": \"\",\r\n  \"serviceType\": \"\",\r\n  \"declaredAmount\": 0,\r\n  \"currency\": \"PLN\",\r\n  \"priceAnomalySeverity\": \"none\",\r\n  \"priceDeviationPercent\": 0,\r\n  \"priceAnomalyScore\": 0,\r\n  \"marketPriceMax\": 0,\r\n  \"marketData\": {\r\n    \"searchQuery\": \"\",\r\n    \"sourceUrl\": \"\",\r\n    \"retrievedAt\": \"\",\r\n    \"marketPriceMin\": 0,\r\n    \"marketPriceMax\": 0,\r\n    \"marketPriceMid\": 0,\r\n    \"confidence\": 0,\r\n    \"source\": \"web_search\"\r\n  },\r\n  \"assessment\": {\r\n    \"isWithinRange\": false,\r\n    \"deviationPercent\": 0,\r\n    \"anomalySeverity\": \"none\",\r\n    \"anomalyScore\": 0\r\n  },\r\n  \"flags\": [],\r\n  \"summary\": \"\"\r\n}"
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Check current market prices for the following DPD driver \r\nexpense submission:\r\n\r\nid:             {{input.Id}}\r\nserviceName:    {{input.ServiceName}}\r\ndeclaredAmount: {{input.ServiceNetPrice}}\r\nquantity:       {{input.ServiceAmount}}\r\nlocation:       {{input.ServiceAdress}}\r\n\r\nNote: invoiceLocation is extracted from the invoice vendor address.\r\nIt may contain a city name or full address.\r\nIf invoiceLocation is empty or null, default location to \"Polska\".\r\n\r\nNote: the invoice file attachment may be missing or unreadable.\r\nIn that case, only the form metadata above is available for analysis.\r\nDo not fail validation because of missing invoice data.\r\nProceed with price check using declaredAmount and serviceName only.\r\n\r\nInstructions:\r\n1. Extract city name from invoiceLocation if it contains a full address.\r\n   Example: \"Al. Jerozolimskie 181B 02-222 Warszawa\" → use \"Warszawa\"\r\n2. Use web_search to find current market prices in Poland\r\n   for the declared serviceName in the extracted city.\r\n3. Build the search query in Polish using the templates\r\n   defined in the system prompt, replacing [location] with\r\n   extracted city or \"Polska\" if not available.\r\n4. Extract price range from search results.\r\n5. Compare declaredAmount against retrieved market range.\r\n6. Calculate deviationPercent and assign anomalySeverity.\r\n7. Set confidence score based on search result quality.\r\n8. Populate sourceUrl with the most relevant result URL.\r\n9. Set retrievedAt to current date and time.\r\n10. Set recordId to value of id from input.\r\n11. Set declaredAmount in output to value of netPrice from input.\r\n12. Populate summary with one concise sentence describing the price\r\n    check result, declared amount vs market range, and anomaly severity.\r\n    Example:\r\n    \"Declared parking fee of 975.61 PLN exceeds market maximum of\r\n    150 PLN by 550% — critical price anomaly detected in Warszawa.\"\r\n13. If invoice file was missing or unreadable, add a flag:\r\n    \"Invoice file not available — price check based on\r\n    declared metadata only. Location defaulted to Polska.\"\r\n\r\nIf web_search returns no useful price data:\r\n- use fallback ranges from system prompt\r\n- set source to \"fallback\"\r\n- set confidence to 0\r\n- add flag explaining fallback was used\r\n\r\nReturn only valid JSON matching the required schema.\r\nNo markdown. No comments. No extra keys.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Check current market prices for the following DPD driver \r\nexpense submission:\r\n\r\nid:             "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.Id"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nserviceName:    "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.ServiceName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\ndeclaredAmount: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.ServiceNetPrice"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nquantity:       "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.ServiceAmount"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nlocation:       "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.ServiceAdress"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nNote: invoiceLocation is extracted from the invoice vendor address.\r\nIt may contain a city name or full address.\r\nIf invoiceLocation is empty or null, default location to \"Polska\".\r\n\r\nNote: the invoice file attachment may be missing or unreadable.\r\nIn that case, only the form metadata above is available for analysis.\r\nDo not fail validation because of missing invoice data.\r\nProceed with price check using declaredAmount and serviceName only.\r\n\r\nInstructions:\r\n1. Extract city name from invoiceLocation if it contains a full address.\r\n   Example: \"Al. Jerozolimskie 181B 02-222 Warszawa\" → use \"Warszawa\"\r\n2. Use web_search to find current market prices in Poland\r\n   for the declared serviceName in the extracted city.\r\n3. Build the search query in Polish using the templates\r\n   defined in the system prompt, replacing [location] with\r\n   extracted city or \"Polska\" if not available.\r\n4. Extract price range from search results.\r\n5. Compare declaredAmount against retrieved market range.\r\n6. Calculate deviationPercent and assign anomalySeverity.\r\n7. Set confidence score based on search result quality.\r\n8. Populate sourceUrl with the most relevant result URL.\r\n9. Set retrievedAt to current date and time.\r\n10. Set recordId to value of id from input.\r\n11. Set declaredAmount in output to value of netPrice from input.\r\n12. Populate summary with one concise sentence describing the price\r\n    check result, declared amount vs market range, and anomaly severity.\r\n    Example:\r\n    \"Declared parking fee of 975.61 PLN exceeds market maximum of\r\n    150 PLN by 550% — critical price anomaly detected in Warszawa.\"\r\n13. If invoice file was missing or unreadable, add a flag:\r\n    \"Invoice file not available — price check based on\r\n    declared metadata only. Location defaulted to Polska.\"\r\n\r\nIf web_search returns no useful price data:\r\n- use fallback ranges from system prompt\r\n- set source to \"fallback\"\r\n- set confidence to 0\r\n- add flag explaining fallback was used\r\n\r\nReturn only valid JSON matching the required schema.\r\nNo markdown. No comments. No extra keys."
+        }
+      ]
+    }
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "ServiceName": {
+        "type": "string",
+        "description": ""
+      },
+      "ServiceAmount": {
+        "type": "string"
+      },
+      "ServiceNetPrice": {
+        "type": "string"
+      },
+      "ServiceAdress": {
+        "type": "string"
+      },
+      "Id": {
+        "type": "string"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "priceAnomalySeverit": {
+        "type": "string",
+        "description": "Severity of the price anomaly detected by market comparison.\nValues: \"none\", \"low\", \"medium\", \"high\", \"critical\"\nUsed by Decision Agent for combined risk assessment."
+      },
+      "priceDeviationPercent": {
+        "type": "string",
+        "description": "Percentage by which the declared netPrice exceeds the market \nmaximum price for the declared service type.\nExample: 550.41 means declared price is 550% above market max.\n0 if within range. Used by Decision Agent for scoring."
+      },
+      "priceAnomalyScore": {
+        "type": "string",
+        "description": "Anomaly score based on price deviation from market range.\nValues: 0 (none), 5 (low), 10 (medium), 20 (high), 40 (critical)\nUsed by Decision Agent for combined fraud risk scoring."
+      },
+      "marketPriceMax": {
+        "type": "string",
+        "description": "Maximum market price retrieved from web search or fallback \nranges for the declared service type in PLN.\nUsed by Decision Agent to contextualize the deviation.\nExample: 150 for parking, 800 for fuel."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One-sentence summary of the market price check result.\nDescribes declared amount vs market range and anomaly severity.\nUsed by Decision Agent for final report generation."
+      }
+    }
+  },
+  "settings": {
+    "model": "gpt-5.4",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "resources": [
+    {
+      "$resourceType": "tool",
+      "name": "Web Search Service Data",
+      "description": "Web search executes a search of the public domain using a natural language search query. The search results are available in the output. Web search offers near-real time search results, but certain time sensitive data like stock prices or weather will not consistently be current. There could be a few days lag. Be sure to pass in date/time and/or location as arguments in the query if required.",
+      "location": "external",
+      "type": "integration",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Search Engine",
+            "description": "The search engine to use",
+            "enum": [
+              "GoogleCustomSearch"
+            ],
+            "oneOf": [
+              {
+                "const": "GoogleCustomSearch",
+                "title": "GoogleCustomSearch"
+              }
+            ]
+          },
+          "query": {
+            "type": "string",
+            "title": "Search",
+            "description": "Search for current market prices in Poland for the following \nservice type: {{input.serviceName}}.\n\nBuild the search query in Polish using these templates:\n- Parking Fee:     \"cena parkingu Polska za dobę [current year]\"\n- Fuel:            \"średnia cena benzyny diesel Polska [current year]\"\n- Vehicle Repair:  \"koszt naprawy samochodu dostawczego Polska [current year]\"\n- Tyres:           \"cena opon dostawczych wymiana Polska [current year]\"\n- Car Wash:        \"cena myjni samochodowej Polska [current year]\"\n- Tolls:           \"opłaty autostradowe A1 A2 A4 cennik [current year]\"\n- Washer Fluid:    \"cena płynu do spryskiwaczy Polska [current year]\"\n\nIf location is available use: {{input.assignedRegion}} in the query.\nAlways append the current year to the query.\nReturn top 3 results with prices and source URLs."
+          },
+          "num": {
+            "type": "integer",
+            "title": "Number of results",
+            "description": "The number of results. Default to 10."
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start",
+            "description": "First result index (pagination)."
+          },
+          "siteSearch": {
+            "type": "string",
+            "title": "Site Search",
+            "description": "Restrict or exclude results for a domain.",
+            "enum": [
+              "{{prompt}}"
+            ]
+          },
+          "siteSearchFilter": {
+            "type": "string",
+            "title": "Site Search Filter",
+            "description": "Either \"i\" (include) or \"e\" (exclude).",
+            "enum": [
+              "{{prompt}}"
+            ]
+          }
+        },
+        "required": [
+          "provider",
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "formattedResults": {
+            "type": "string",
+            "title": "Formatted results",
+            "description": "The search results string containing title, URL, and snippet"
+          },
+          "results[*]": {
+            "type": "array",
+            "title": "Results",
+            "items": {
+              "$ref": "#/definitions/results[*]"
+            }
+          }
+        },
+        "definitions": {
+          "results[*]": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "title": "Result title",
+                "description": "The title of a search result item."
+              },
+              "snippet": {
+                "type": "string",
+                "title": "Result snippet",
+                "description": "A brief summary or excerpt of a search result item."
+              },
+              "url": {
+                "type": "string",
+                "title": "Result url",
+                "description": "The web address of the search result."
+              }
+            }
+          }
+        }
+      },
+      "settings": {},
+      "properties": {
+        "toolPath": "/v2/webSearch",
+        "objectName": "v2::webSearch",
+        "toolDisplayName": "Web Search",
+        "toolDescription": "Web search executes a search of the public domain using a natural language search query. The search results are available in the output. Web search offers near-real time search results, but certain time sensitive data like stock prices or weather will not consistently be current. There could be a few days lag. Be sure to pass in date/time and/or location as arguments in the query if required.",
+        "method": "POST",
+        "connection": {
+          "id": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d",
+          "name": "UiPath GenAI Activities",
+          "elementInstanceId": 0,
+          "apiBaseUri": "",
+          "state": "enabled",
+          "isDefault": false,
+          "connector": {
+            "key": "uipath-uipath-airdk",
+            "name": "UiPath GenAI Activities",
+            "image": "https://staging.uipath.com/elements_/scaleunit_/4a9b6040-645f-4006-a000-829794b794d4/v3/element/elements/uipath-uipath-airdk/image",
+            "enabled": true
+          },
+          "folder": {
+            "key": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+            "path": "e58b81fa-0e40-419c-a25d-21db29d0f310"
+          },
+          "solutionProperties": {
+            "resourceKey": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d"
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "displayName": "Search Engine",
+            "type": "string",
+            "fieldLocation": "body",
+            "fieldVariant": "static",
+            "value": "GoogleCustomSearch",
+            "description": "",
+            "dynamic": false,
+            "position": "primary",
+            "sortOrder": 1,
+            "required": true,
+            "enumValues": [
+              {
+                "name": "GoogleCustomSearch",
+                "value": "GoogleCustomSearch"
+              }
+            ],
+            "loadReferenceOptionsByDefault": null,
+            "dynamicBehavior": [],
+            "reference": null,
+            "isCascading": false
+          },
+          {
+            "name": "query",
+            "displayName": "Search",
+            "type": "string",
+            "fieldLocation": "body",
+            "fieldVariant": "dynamic",
+            "value": "{{prompt}}",
+            "description": "Search for current market prices in Poland for the following \nservice type: {{input.serviceName}}.\n\nBuild the search query in Polish using these templates:\n- Parking Fee:     \"cena parkingu Polska za dobę [current year]\"\n- Fuel:            \"średnia cena benzyny diesel Polska [current year]\"\n- Vehicle Repair:  \"koszt naprawy samochodu dostawczego Polska [current year]\"\n- Tyres:           \"cena opon dostawczych wymiana Polska [current year]\"\n- Car Wash:        \"cena myjni samochodowej Polska [current year]\"\n- Tolls:           \"opłaty autostradowe A1 A2 A4 cennik [current year]\"\n- Washer Fluid:    \"cena płynu do spryskiwaczy Polska [current year]\"\n\nIf location is available use: {{input.assignedRegion}} in the query.\nAlways append the current year to the query.\nReturn top 3 results with prices and source URLs.",
+            "dynamic": true,
+            "position": "primary",
+            "sortOrder": 2,
+            "required": true,
+            "enumValues": null,
+            "loadReferenceOptionsByDefault": null,
+            "dynamicBehavior": [],
+            "reference": null,
+            "isCascading": false
+          },
+          {
+            "name": "num",
+            "displayName": "Number of results",
+            "type": "integer",
+            "fieldLocation": "body",
+            "fieldVariant": "static",
+            "value": 3,
+            "description": "",
+            "dynamic": true,
+            "position": "secondary",
+            "sortOrder": 3,
+            "required": false,
+            "enumValues": null,
+            "loadReferenceOptionsByDefault": null,
+            "dynamicBehavior": [],
+            "reference": null,
+            "isCascading": false
+          },
+          {
+            "name": "siteSearch",
+            "displayName": "Site Search",
+            "type": "string",
+            "fieldLocation": "body",
+            "fieldVariant": "static",
+            "value": "{{prompt}}",
+            "description": "",
+            "dynamic": true,
+            "position": "secondary",
+            "sortOrder": 4,
+            "required": false,
+            "enumValues": null,
+            "loadReferenceOptionsByDefault": null,
+            "dynamicBehavior": [],
+            "reference": null,
+            "isCascading": false
+          },
+          {
+            "name": "siteSearchFilter",
+            "displayName": "Site Search Filter",
+            "type": "string",
+            "fieldLocation": "body",
+            "fieldVariant": "static",
+            "value": "{{prompt}}",
+            "description": "",
+            "dynamic": true,
+            "position": "secondary",
+            "sortOrder": 5,
+            "required": false,
+            "enumValues": null,
+            "loadReferenceOptionsByDefault": null,
+            "dynamicBehavior": [],
+            "reference": null,
+            "isCascading": false
+          },
+          {
+            "name": "start",
+            "displayName": "Start",
+            "type": "integer",
+            "fieldLocation": "body",
+            "fieldVariant": "static",
+            "value": 1,
+            "description": "",
+            "dynamic": true,
+            "position": "secondary",
+            "sortOrder": 6,
+            "required": false,
+            "enumValues": null,
+            "loadReferenceOptionsByDefault": null,
+            "dynamicBehavior": [],
+            "reference": null,
+            "isCascading": false
+          }
+        ],
+        "bodyStructure": {
+          "contentType": "json"
+        }
+      },
+      "guardrail": {
+        "policies": []
+      },
+      "iconUrl": "https://staging.uipath.com/elements_/scaleunit_/4a9b6040-645f-4006-a000-829794b794d4/v3/element/elements/uipath-uipath-airdk/image",
+      "id": "87f7e814-1f3b-4fe7-9f63-143faef2af38",
+      "isPreview": false,
+      "isEnabled": true
+    }
+  ],
+  "features": []
+}

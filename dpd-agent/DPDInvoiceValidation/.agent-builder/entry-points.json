@@ -1,0 +1,129 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "c4aa31c9-97b9-4a0a-963c-3e1a07f227ea",
+      "input": {
+        "type": "object",
+        "required": [
+          "JsonData"
+        ],
+        "properties": {
+          "JsonData": {
+            "type": "object",
+            "description": "The full DPDPOC record as a JSON object (not base64, not a GUID, not a file). It\ncontains the invoice submission metadata and a reference to the attached file.\nExpected fields include: Id (the DPDPOC record id, used to download the invoice\nfile), CarRegistration, ServiceName, ServiceDescription, CompanyName, TaxID, Amount,\nNetPrice, GrossPrice, FraudFlag, and InvoiceRecipt (the attached file's metadata:\nName, Type, Path, RecordId, FieldId, EntityId, Id). The agent reads these fields and\nuses Id to retrieve the invoice PDF from Data Fabric for extraction. If the record is\nempty or Id is missing, return a validation error.",
+            "properties": {}
+          },
+          "fileInvoice": {
+            "$ref": "#/definitions/job-attachment",
+            "description": "The Invoice file",
+            "definitions": {
+              "job-attachment": {
+                "type": "object",
+                "properties": {
+                  "ID": {
+                    "type": "string",
+                    "description": "Orchestrator attachment key"
+                  },
+                  "FullName": {
+                    "type": "string",
+                    "description": "File name"
+                  },
+                  "MimeType": {
+                    "type": "string",
+                    "description": "The MIME type of the content, such as \"application/json\" or \"image/png\""
+                  },
+                  "Metadata": {
+                    "type": "object",
+                    "description": "Dictionary<string, string> of metadata",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "ID"
+                ],
+                "x-uipath-resource-kind": "JobAttachment"
+              }
+            }
+          }
+        },
+        "title": "Inputs",
+        "definitions": {
+          "job-attachment": {
+            "type": "object",
+            "properties": {
+              "ID": {
+                "type": "string",
+                "description": "Orchestrator attachment key"
+              },
+              "FullName": {
+                "type": "string",
+                "description": "File name"
+              },
+              "MimeType": {
+                "type": "string",
+                "description": "The MIME type of the content, such as \"application/json\" or \"image/png\""
+              },
+              "Metadata": {
+                "type": "object",
+                "description": "Dictionary<string, string> of metadata",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "ID"
+            ],
+            "x-uipath-resource-kind": "JobAttachment"
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "isValid",
+          "validationStatus",
+          "validationChecks",
+          "summary"
+        ],
+        "properties": {
+          "isValid": {
+            "type": "boolean",
+            "description": "Overall validation result. True if all validation checks passed, false if any check failed."
+          },
+          "validationStatus": {
+            "type": "string",
+            "description": "High-level status of the validation run. 'passed' = all checks succeeded, 'failed' = one or more critical checks failed, 'warning' = passed with non-critical issues.",
+            "enum": [
+              "passed",
+              "failed",
+              "warning"
+            ]
+          },
+          "validationChecks": {
+            "type": "string",
+            "description": "Populate validationChecksSummary as a single JSON string \ncontaining the serialized validationChecks array.\nExample: \"[{\\\"name\\\":\\\"Document Presence\\\",\\\"status\\\":\\\"passed\\\",...}]\"\nThis field is used for downstream agent consumption."
+          },
+          "summary": {
+            "type": "string",
+            "description": "One-sentence summary of the invoice validation result. \nDescribes overall outcome, key failures and fraud risk level.\nUsed by Decision Agent for final report generation."
+          },
+          "invoiceVendorAddress": {
+            "type": "string",
+            "description": "Full vendor address extracted from the invoice document. \nSource: Vendor Address field from InvoiceFileData header. \nExample: \"Al. Jerozolimskie 181B 02-222 Warszawa\"\nEmpty string if invoice was not retrieved or field not present."
+          },
+          "invoiceVendorCity": {
+            "type": "string",
+            "description": "City name extracted from the vendor address on the invoice. \nUsed as location context for market price validation.\nExample: \"Warszawa\", \"Wrocław\", \"Kraków\"\nEmpty string if city could not be extracted or invoice missing."
+          }
+        }
+      }
+    }
+  ]
+}

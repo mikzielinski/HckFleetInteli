@@ -1,0 +1,615 @@
+{
+    "Elements":  [
+                     {
+                         "ElementId":  "Event_start",
+                         "ElementRunId":  "7211adca-221f-4246-9efd-95f4b8ffca3a",
+                         "IsMarker":  false,
+                         "Inputs":  {
+
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_sNRNNt",
+                         "ElementRunId":  "2bc284f5-772a-4e3c-af98-d961bf0c4f28",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "QueryParameters":  {
+                                                                "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                                "ExpansionLevel":  3
+                                                            },
+                                        "PathParameters":  {
+                                                               "EntityName":  "DPDPOC"
+                                                           }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Response":  {
+                                                          "Status":  "Rejected",
+                                                          "CreatedBy":  {
+                                                                            "Type":  0,
+                                                                            "Email":  "mikzielinski@gmail.com",
+                                                                            "IsActive":  true,
+                                                                            "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                            "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                            "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                            "Name":  "Mikolaj Zieliñski"
+                                                                        },
+                                                          "GrossPrice":  1200,
+                                                          "ServiceDescription":  "Potential anomaly detected for parking fee cost.",
+                                                          "Amount":  "6",
+                                                          "CreateTime":  "2026-05-08T09:42:13.7883429+00:00",
+                                                          "TaxID":  "5260150798",
+                                                          "InvoiceRecipt":  {
+                                                                                "Path":  "DPDPOC/4e72ce52-2113-4e16-89bd-019e06f75877/InvoiceRecipt",
+                                                                                "CreatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                "Size":  87004,
+                                                                                "CreateTime":  "2026-05-11T13:50:45.5190636+00:00",
+                                                                                "Name":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                                                "EntityId":  "4e2e38d9-bf4a-f111-8ef3-000d3a261acd",
+                                                                                "UpdatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                "Type":  "application/pdf",
+                                                                                "FieldId":  "0f7cb077-c54a-f111-8ef3-000d3a261acd",
+                                                                                "UpdateTime":  "2026-05-12T09:24:32.9963957+00:00",
+                                                                                "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                                                "Id":  "bfaa1e68-404d-f111-8ef3-000d3a496455"
+                                                                            },
+                                                          "CompanyName":  "BP Polska",
+                                                          "UpdatedBy":  {
+                                                                            "Type":  2,
+                                                                            "Email":  "",
+                                                                            "IsActive":  true,
+                                                                            "CreateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                                            "UpdateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                                            "Id":  "5db4bd00-ffa9-429a-8379-24875e14544d",
+                                                                            "Name":  "Xelto_PC"
+                                                                        },
+                                                          "FraudFlag":  "true",
+                                                          "RecordOwner":  {
+                                                                              "Type":  0,
+                                                                              "Email":  "mikzielinski@gmail.com",
+                                                                              "IsActive":  true,
+                                                                              "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                              "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                              "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                              "Name":  "Mikolaj Zieliñski"
+                                                                          },
+                                                          "CarRegistration":  "WR145DPD",
+                                                          "NetPrice":  "975.61",
+                                                          "ServiceName":  "Parking Fee",
+                                                          "ServiceType":  7,
+                                                          "UpdateTime":  "2026-06-28T16:12:44.0078653+00:00",
+                                                          "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                                      }
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_y76TLm",
+                         "ElementRunId":  "02807418-db85-4546-aef9-c325d62e37e3",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "Body":  {
+                                                     "FieldName":  "InvoiceRecipt"
+                                                 },
+                                        "QueryParameters":  {
+                                                                "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                                            },
+                                        "PathParameters":  {
+                                                               "EntityName":  "DPDPOC"
+                                                           }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Response":  {
+                                                          "Id":  "a796cfe0-0611-4fd1-0b12-08ded35d8cc7",
+                                                          "FullName":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                          "MimeType":  "application/pdf",
+                                                          "Metadata":  {
+
+                                                                       }
+                                                      }
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_CyTQFO",
+                         "ElementRunId":  "d859c574-08a7-4924-9566-3e01b73b573c",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "JsonData":  {
+                                                                              "Status":  "Rejected",
+                                                                              "CreatedBy":  {
+                                                                                                "Type":  0,
+                                                                                                "Email":  "mikzielinski@gmail.com",
+                                                                                                "IsActive":  true,
+                                                                                                "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                                                "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                                                "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                                "Name":  "Mikolaj Zieliñski"
+                                                                                            },
+                                                                              "GrossPrice":  1200,
+                                                                              "ServiceDescription":  "Potential anomaly detected for parking fee cost.",
+                                                                              "Amount":  "6",
+                                                                              "CreateTime":  "2026-05-08T09:42:13.7883429+00:00",
+                                                                              "TaxID":  "5260150798",
+                                                                              "InvoiceRecipt":  {
+                                                                                                    "Path":  "DPDPOC/4e72ce52-2113-4e16-89bd-019e06f75877/InvoiceRecipt",
+                                                                                                    "CreatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                                    "Size":  87004,
+                                                                                                    "CreateTime":  "2026-05-11T13:50:45.5190636+00:00",
+                                                                                                    "Name":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                                                                    "EntityId":  "4e2e38d9-bf4a-f111-8ef3-000d3a261acd",
+                                                                                                    "UpdatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                                    "Type":  "application/pdf",
+                                                                                                    "FieldId":  "0f7cb077-c54a-f111-8ef3-000d3a261acd",
+                                                                                                    "UpdateTime":  "2026-05-12T09:24:32.9963957+00:00",
+                                                                                                    "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                                                                    "Id":  "bfaa1e68-404d-f111-8ef3-000d3a496455"
+                                                                                                },
+                                                                              "CompanyName":  "BP Polska",
+                                                                              "UpdatedBy":  {
+                                                                                                "Type":  2,
+                                                                                                "Email":  "",
+                                                                                                "IsActive":  true,
+                                                                                                "CreateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                                                                "UpdateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                                                                "Id":  "5db4bd00-ffa9-429a-8379-24875e14544d",
+                                                                                                "Name":  "Xelto_PC"
+                                                                                            },
+                                                                              "FraudFlag":  "true",
+                                                                              "RecordOwner":  {
+                                                                                                  "Type":  0,
+                                                                                                  "Email":  "mikzielinski@gmail.com",
+                                                                                                  "IsActive":  true,
+                                                                                                  "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                                                  "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                                                  "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                                  "Name":  "Mikolaj Zieliñski"
+                                                                                              },
+                                                                              "CarRegistration":  "WR145DPD",
+                                                                              "NetPrice":  "975.61",
+                                                                              "ServiceName":  "Parking Fee",
+                                                                              "ServiceType":  7,
+                                                                              "UpdateTime":  "2026-06-28T16:12:44.0078653+00:00",
+                                                                              "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                                                          },
+                                                             "FileInvoice":  {
+                                                                                 "Id":  "a796cfe0-0611-4fd1-0b12-08ded35d8cc7",
+                                                                                 "FullName":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                                                 "MimeType":  "application/pdf",
+                                                                                 "Metadata":  {
+
+                                                                                              }
+                                                                             }
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "InvoiceVendorCity":  "Warszawa",
+                                         "IsValid":  false,
+                                         "InvoiceVendorAddress":  "Al. Jerozolimskie 181B 02-222 Warszawa",
+                                         "ValidationStatus":  "failed",
+                                         "Summary":  "Invoice validation failed due to a tax ID mismatch, a major net amount mismatch, and a fuel invoice submitted for a declared parking fee; fraud risk is high (score 145).",
+                                         "ValidationChecks":  "[{\"name\":\"Document Presence\",\"status\":\"passed\",\"critical\":true,\"message\":\"Invoice file was provided to the agent.\"},{\"name\":\"InvoiceData Extraction\",\"status\":\"passed\",\"critical\":true,\"message\":\"InvoiceData extraction completed and returned structured header, items, and summary fields.\"},{\"name\":\"Document Type Detection\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document was detected as an invoice.\"},{\"name\":\"Document Structure\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document contains invoice header, line items, and summary sections.\"},{\"name\":\"Document Readability\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document is readable and key fields were extracted.\"},{\"name\":\"Invoice Data Completeness\",\"status\":\"warning\",\"critical\":false,\"message\":\"Critical invoice fields are present, but recommended fields are incomplete or inconsistent: seller IBAN and vehicle registration number were not extracted, and monetary fields show mixed currencies.\"},{\"name\":\"DPD Driver Cost Relevance\",\"status\":\"failed\",\"critical\":true,\"message\":\"Extracted line item description indicates fuel purchase, which does not match the declared parking fee service and is operationally inconsistent with the submitted record.\"},{\"name\":\"Vehicle Registration Presence\",\"status\":\"warning\",\"critical\":false,\"message\":\"No vehicle registration number could be extracted from the invoice for comparison with declared car registration WR145DPD.\"},{\"name\":\"Amount Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Extracted net amount 19392 differs from declared netPrice 975.61 by more than 20%.\"},{\"name\":\"Tax ID Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Normalized record tax ID 5260150798 matches neither extracted seller tax ID 5261009190 nor buyer tax ID 8522508440, indicating high fraud risk.\"},{\"name\":\"Declared Price Consistency\",\"status\":\"passed\",\"critical\":false,\"message\":\"Declared grossPrice 1200.0 is consistent with declared netPrice 975.61 at approximately 23% VAT.\"},{\"name\":\"Suspicious Cost Indicator\",\"status\":\"passed\",\"critical\":false,\"message\":\"The extracted cost category is not on the suspicious or rejected category list, but it is inconsistent with the declared service type.\"}]"
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_CV3Wcf",
+                         "ElementRunId":  "78cf49e3-3ff2-46bf-9540-0e140a1c2fb6",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "JsonData":  "{\"Status\":\"Rejected\",\"CreatedBy\":{\"Type\":0,\"Email\":\"mikzielinski@gmail.com\",\"IsActive\":true,\"CreateTime\":\"2026-05-08T08:23:46.45+00:00\",\"UpdateTime\":\"2026-05-08T08:23:46.45+00:00\",\"Id\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Name\":\"Mikolaj Zieliñski\"},\"GrossPrice\":1200,\"ServiceDescription\":\"Potential anomaly detected for parking fee cost.\",\"Amount\":\"6\",\"CreateTime\":\"2026-05-08T09:42:13.7883429+00:00\",\"TaxID\":\"5260150798\",\"InvoiceRecipt\":{\"Path\":\"DPDPOC/4e72ce52-2113-4e16-89bd-019e06f75877/InvoiceRecipt\",\"CreatedBy\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Size\":87004,\"CreateTime\":\"2026-05-11T13:50:45.5190636+00:00\",\"Name\":\"ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf\",\"EntityId\":\"4e2e38d9-bf4a-f111-8ef3-000d3a261acd\",\"UpdatedBy\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Type\":\"application/pdf\",\"FieldId\":\"0f7cb077-c54a-f111-8ef3-000d3a261acd\",\"UpdateTime\":\"2026-05-12T09:24:32.9963957+00:00\",\"RecordId\":\"4e72ce52-2113-4e16-89bd-019e06f75877\",\"Id\":\"bfaa1e68-404d-f111-8ef3-000d3a496455\"},\"CompanyName\":\"BP Polska\",\"UpdatedBy\":{\"Type\":2,\"Email\":\"\",\"IsActive\":true,\"CreateTime\":\"2026-06-11T12:12:55.74+00:00\",\"UpdateTime\":\"2026-06-11T12:12:55.74+00:00\",\"Id\":\"5db4bd00-ffa9-429a-8379-24875e14544d\",\"Name\":\"Xelto_PC\"},\"FraudFlag\":\"true\",\"RecordOwner\":{\"Type\":0,\"Email\":\"mikzielinski@gmail.com\",\"IsActive\":true,\"CreateTime\":\"2026-05-08T08:23:46.45+00:00\",\"UpdateTime\":\"2026-05-08T08:23:46.45+00:00\",\"Id\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Name\":\"Mikolaj Zieliñski\"},\"CarRegistration\":\"WR145DPD\",\"NetPrice\":\"975.61\",\"ServiceName\":\"Parking Fee\",\"ServiceType\":7,\"UpdateTime\":\"2026-06-28T16:12:44.0078653+00:00\",\"Id\":\"4e72ce52-2113-4e16-89bd-019e06f75877\"}"
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Amount":  "6",
+                                         "CarRegistrationNum":  "WR145DPD",
+                                         "AnomalyScore":  "80",
+                                         "Summary":  "Metadata anomaly detected: Parking Fee of 975.61 PLN is far above the expected range and the description contains pre-flagged anomaly wording; risk is high (score 80).",
+                                         "AnomalyRisk":  "high",
+                                         "NetPrice":  "975.61",
+                                         "ServiceName":  "Parking Fee",
+                                         "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_5a49Ni",
+                         "ElementRunId":  "26024abf-527b-42a3-ba10-ecaeb2554739",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "ServiceName":  "Parking Fee",
+                                                             "ServiceAmount":  "6",
+                                                             "ServiceNetPrice":  "975.61",
+                                                             "ServiceAdress":  "Warszawa",
+                                                             "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "PriceDeviationPercent":  "550.41",
+                                         "PriceAnomalySeverit":  "critical",
+                                         "PriceAnomalyScore":  "40",
+                                         "Summary":  "Declared parking fee of 975.61 PLN exceeds fallback market maximum of 150 PLN by 550.41% — critical price anomaly detected in Warszawa.",
+                                         "MarketPriceMax":  "150"
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_d2mGAD",
+                         "ElementRunId":  "d3153388-8a5e-4719-a02d-1bbb9121f84f",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "IsValid":  "false",
+                                                             "ValidationStatus":  "failed",
+                                                             "ValidationChecks":  "[{\"name\":\"Document Presence\",\"status\":\"passed\",\"critical\":true,\"message\":\"Invoice file was provided to the agent.\"},{\"name\":\"InvoiceData Extraction\",\"status\":\"passed\",\"critical\":true,\"message\":\"InvoiceData extraction completed and returned structured header, items, and summary fields.\"},{\"name\":\"Document Type Detection\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document was detected as an invoice.\"},{\"name\":\"Document Structure\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document contains invoice header, line items, and summary sections.\"},{\"name\":\"Document Readability\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document is readable and key fields were extracted.\"},{\"name\":\"Invoice Data Completeness\",\"status\":\"warning\",\"critical\":false,\"message\":\"Critical invoice fields are present, but recommended fields are incomplete or inconsistent: seller IBAN and vehicle registration number were not extracted, and monetary fields show mixed currencies.\"},{\"name\":\"DPD Driver Cost Relevance\",\"status\":\"failed\",\"critical\":true,\"message\":\"Extracted line item description indicates fuel purchase, which does not match the declared parking fee service and is operationally inconsistent with the submitted record.\"},{\"name\":\"Vehicle Registration Presence\",\"status\":\"warning\",\"critical\":false,\"message\":\"No vehicle registration number could be extracted from the invoice for comparison with declared car registration WR145DPD.\"},{\"name\":\"Amount Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Extracted net amount 19392 differs from declared netPrice 975.61 by more than 20%.\"},{\"name\":\"Tax ID Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Normalized record tax ID 5260150798 matches neither extracted seller tax ID 5261009190 nor buyer tax ID 8522508440, indicating high fraud risk.\"},{\"name\":\"Declared Price Consistency\",\"status\":\"passed\",\"critical\":false,\"message\":\"Declared grossPrice 1200.0 is consistent with declared netPrice 975.61 at approximately 23% VAT.\"},{\"name\":\"Suspicious Cost Indicator\",\"status\":\"passed\",\"critical\":false,\"message\":\"The extracted cost category is not on the suspicious or rejected category list, but it is inconsistent with the declared service type.\"}]",
+                                                             "InvoiceSummary":  "Invoice validation failed due to a tax ID mismatch, a major net amount mismatch, and a fuel invoice submitted for a declared parking fee; fraud risk is high (score 145).",
+                                                             "InvoiceVendorAddress":  "Al. Jerozolimskie 181B 02-222 Warszawa",
+                                                             "InvoiceVendorCity":  "Warszawa",
+                                                             "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                             "ServiceName":  "Parking Fee",
+                                                             "NetPrice":  "975.61",
+                                                             "AnomalyRisk":  "high",
+                                                             "FormSummary":  "Metadata anomaly detected: Parking Fee of 975.61 PLN is far above the expected range and the description contains pre-flagged anomaly wording; risk is high (score 80).",
+                                                             "PriceAnomalySeverity":  "critical",
+                                                             "PriceDeviationPercent":  "550.41",
+                                                             "PriceAnomalyScore":  "40",
+                                                             "MarketPriceMax":  "150",
+                                                             "PriceSummary":  "Declared parking fee of 975.61 PLN exceeds fallback market maximum of 150 PLN by 550.41% — critical price anomaly detected in Warszawa.",
+                                                             "AnomalyScore":  "80",
+                                                             "CarRegistrationNum":  "WR145DPD"
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Decision":  "AUTO-REJECT",
+                                         "FleetManagerNote":  "The declared service is Parking Fee, but the invoice shows a fuel purchase, which is inconsistent with the submitted expense. The invoice amount of 19,392 PLN differs sharply from the declared 975.61 PLN, and the declared price is 550.41% above the market maximum of 150 PLN. Reject this claim and require manual fraud investigation with supporting evidence from the driver.",
+                                         "Escalate":  "true",
+                                         "RiskLevel":  "critical",
+                                         "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                         "CombinedScore":  "245"
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_saveDF",
+                         "ElementRunId":  "97caac29-47bc-4810-a616-88da6979502b",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                             "Decision":  "AUTO-REJECT",
+                                                             "CombinedScore":  "245",
+                                                             "RiskLevel":  "critical",
+                                                             "FleetManagerNote":  "The declared service is Parking Fee, but the invoice shows a fuel purchase, which is inconsistent with the submitted expense. The invoice amount of 19,392 PLN differs sharply from the declared 975.61 PLN, and the declared price is 550.41% above the market maximum of 150 PLN. Reject this claim and require manual fraud investigation with supporting evidence from the driver.",
+                                                             "CarRegistrationNum":  "WR145DPD"
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Error":  {
+                                                       "Code":  "LANGGRAPH.EXECUTION_ERROR",
+                                                       "Message":  "Failure in the Orchestrator Job",
+                                                       "Detail":  "Error: \nRequest URL: https://staging.uipath.com/c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2/545f9d31-8f94-4c22-9476-9f91417cc156/datafabric_/api/EntityService/entity/DPDPOC/update-batch\nHTTP Method: POST\nStatus Code: 400\nResponse Content: {\"error\":\"The value \u0027DPDPOC\u0027 is not valid.\",\"traceId\":\"12ba60fad8a6782199e4ac9679388138\"}\n\nTraceback (most recent call last):\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/common/_base_service.py\", line 254, in request_async\n    response.raise_for_status()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/httpx/_models.py\", line 829, in raise_for_status\n    raise HTTPStatusError(message, request=request, response=self)\nhttpx.HTTPStatusError: Client error \u0027400 Bad Request\u0027 for url \u0027https://staging.uipath.com/c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2/545f9d31-8f94-4c22-9476-9f91417cc156/datafabric_/api/EntityService/entity/DPDPOC/update-batch\u0027\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath_langchain/runtime/runtime.py\", line 84, in execute\n    graph_output = await self.graph.ainvoke(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...\u003c3 lines\u003e...\n    )\n    ^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/pregel/main.py\", line 4105, in ainvoke\n    async for chunk in self.astream(\n    ...\u003c30 lines\u003e...\n            chunks.append(chunk)\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/pregel/main.py\", line 3455, in astream\n    async for _ in runner.atick(\n    ...\u003c16 lines\u003e...\n            yield o\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/pregel/_runner.py\", line 396, in atick\n    await arun_with_retry(\n    ...\u003c15 lines\u003e...\n    )\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/pregel/_retry.py\", line 744, in arun_with_retry\n    return await task.proc.ainvoke(task.input, config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/_internal/_runnable.py\", line 733, in ainvoke\n    input = await asyncio.create_task(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n        step.ainvoke(input, config, **kwargs), context=context\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/_internal/_runnable.py\", line 501, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/main.py\", line 95, in save_node\n    update_resp = await sdk.entities.update_records_async(DPD_POC, [poc_update])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/core/tracing/decorators.py\", line 148, in async_wrapper\n    result = await func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/entities/_entities_service.py\", line 1446, in update_records_async\n    return await self._data.update_records_async(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...\u003c5 lines\u003e...\n    )\n    ^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/entities/_entity_data_service.py\", line 395, in update_records_async\n    result = await self._request_or_extract_batch_async(_send_batch)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/entities/_entity_data_service.py\", line 1173, in _request_or_extract_batch_async\n    return await async_call()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/entities/_entity_data_service.py\", line 391, in _send_batch\n    return await self.request_async(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n        spec.method, spec.endpoint, params=spec.params, json=spec.json\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/__init__.py\", line 393, in \u003clambda\u003e\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/concurrent/futures/_base.py\", line 443, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/common/_base_service.py\", line 257, in request_async\n    raise EnrichedException(e) from e\nuipath.platform.errors._enriched_exception.EnrichedException: \nRequest URL: https://staging.uipath.com/c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2/545f9d31-8f94-4c22-9476-9f91417cc156/datafabric_/api/EntityService/entity/DPDPOC/update-batch\nHTTP Method: POST\nStatus Code: 400\nResponse Content: {\"error\":\"The value \u0027DPDPOC\u0027 is not valid.\",\"traceId\":\"12ba60fad8a6782199e4ac9679388138\"}\nDuring task with name \u0027save\u0027 and id \u002790e18a68-4569-f46c-a4a8-90fbb198ae4a\u0027\n",
+                                                       "Category":  "User",
+                                                       "Status":  400,
+                                                       "Response":  null,
+                                                       "Element":  null
+                                                   }
+                                     }
+                     }
+                 ],
+    "Globals":  {
+                    "InRecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                    "Summary2":  "Metadata anomaly detected: Parking Fee of 975.61 PLN is far above the expected range and the description contains pre-flagged anomaly wording; risk is high (score 80).",
+                    "Summary3":  "Declared parking fee of 975.61 PLN exceeds fallback market maximum of 150 PLN by 550.41% — critical price anomaly detected in Warszawa.",
+                    "SaveFlagRecordId":  null,
+                    "InvoiceVendorCity":  "Warszawa",
+                    "SaveMessage":  null,
+                    "Amount":  "6",
+                    "CreatedById":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                    "Decision":  "AUTO-REJECT",
+                    "RecordOwnerId":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                    "ErrorSaveDF":  {
+                                        "Code":  "LANGGRAPH.EXECUTION_ERROR",
+                                        "Message":  "Failure in the Orchestrator Job",
+                                        "Detail":  "Error: \nRequest URL: https://staging.uipath.com/c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2/545f9d31-8f94-4c22-9476-9f91417cc156/datafabric_/api/EntityService/entity/DPDPOC/update-batch\nHTTP Method: POST\nStatus Code: 400\nResponse Content: {\"error\":\"The value \u0027DPDPOC\u0027 is not valid.\",\"traceId\":\"12ba60fad8a6782199e4ac9679388138\"}\n\nTraceback (most recent call last):\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/common/_base_service.py\", line 254, in request_async\n    response.raise_for_status()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/httpx/_models.py\", line 829, in raise_for_status\n    raise HTTPStatusError(message, request=request, response=self)\nhttpx.HTTPStatusError: Client error \u0027400 Bad Request\u0027 for url \u0027https://staging.uipath.com/c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2/545f9d31-8f94-4c22-9476-9f91417cc156/datafabric_/api/EntityService/entity/DPDPOC/update-batch\u0027\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath_langchain/runtime/runtime.py\", line 84, in execute\n    graph_output = await self.graph.ainvoke(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...\u003c3 lines\u003e...\n    )\n    ^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/pregel/main.py\", line 4105, in ainvoke\n    async for chunk in self.astream(\n    ...\u003c30 lines\u003e...\n            chunks.append(chunk)\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/pregel/main.py\", line 3455, in astream\n    async for _ in runner.atick(\n    ...\u003c16 lines\u003e...\n            yield o\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/pregel/_runner.py\", line 396, in atick\n    await arun_with_retry(\n    ...\u003c15 lines\u003e...\n    )\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/pregel/_retry.py\", line 744, in arun_with_retry\n    return await task.proc.ainvoke(task.input, config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/_internal/_runnable.py\", line 733, in ainvoke\n    input = await asyncio.create_task(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n        step.ainvoke(input, config, **kwargs), context=context\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/langgraph/_internal/_runnable.py\", line 501, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/main.py\", line 95, in save_node\n    update_resp = await sdk.entities.update_records_async(DPD_POC, [poc_update])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/core/tracing/decorators.py\", line 148, in async_wrapper\n    result = await func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/entities/_entities_service.py\", line 1446, in update_records_async\n    return await self._data.update_records_async(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...\u003c5 lines\u003e...\n    )\n    ^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/entities/_entity_data_service.py\", line 395, in update_records_async\n    result = await self._request_or_extract_batch_async(_send_batch)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/entities/_entity_data_service.py\", line 1173, in _request_or_extract_batch_async\n    return await async_call()\n           ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/entities/_entity_data_service.py\", line 391, in _send_batch\n    return await self.request_async(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n        spec.method, spec.endpoint, params=spec.params, json=spec.json\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/__init__.py\", line 393, in \u003clambda\u003e\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/concurrent/futures/_base.py\", line 443, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/python/cpython-3.14.5-linux-x86_64-gnu/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/home/.shared-packages/545f9d31-8f94-4c22-9476-9f91417cc156/DPDDataInvestigator.Agent.DataFabricSaver/1.0.60/.venv/lib/python3.14/site-packages/uipath/platform/common/_base_service.py\", line 257, in request_async\n    raise EnrichedException(e) from e\nuipath.platform.errors._enriched_exception.EnrichedException: \nRequest URL: https://staging.uipath.com/c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2/545f9d31-8f94-4c22-9476-9f91417cc156/datafabric_/api/EntityService/entity/DPDPOC/update-batch\nHTTP Method: POST\nStatus Code: 400\nResponse Content: {\"error\":\"The value \u0027DPDPOC\u0027 is not valid.\",\"traceId\":\"12ba60fad8a6782199e4ac9679388138\"}\nDuring task with name \u0027save\u0027 and id \u002790e18a68-4569-f46c-a4a8-90fbb198ae4a\u0027\n",
+                                        "Category":  "User",
+                                        "Status":  400,
+                                        "Response":  null,
+                                        "Element":  "DataFabricSaver"
+                                    },
+                    "Id2":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                    "FleetManagerNote":  "The declared service is Parking Fee, but the invoice shows a fuel purchase, which is inconsistent with the submitted expense. The invoice amount of 19,392 PLN differs sharply from the declared 975.61 PLN, and the declared price is 550.41% above the market maximum of 150 PLN. Reject this claim and require manual fraud investigation with supporting evidence from the driver.",
+                    "Escalate":  "true",
+                    "PriceDeviationPercent":  "550.41",
+                    "CarRegistrationNum":  "WR145DPD",
+                    "RiskLevel":  "critical",
+                    "AnomalyScore":  "80",
+                    "IsValid":  false,
+                    "Error2":  null,
+                    "Response":  {
+                                     "Status":  "Rejected",
+                                     "CreatedBy":  {
+                                                       "Type":  0,
+                                                       "Email":  "mikzielinski@gmail.com",
+                                                       "IsActive":  true,
+                                                       "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                       "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                       "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                       "Name":  "Mikolaj Zieliñski"
+                                                   },
+                                     "GrossPrice":  1200,
+                                     "ServiceDescription":  "Potential anomaly detected for parking fee cost.",
+                                     "Amount":  "6",
+                                     "CreateTime":  "2026-05-08T09:42:13.7883429+00:00",
+                                     "TaxID":  "5260150798",
+                                     "InvoiceRecipt":  {
+                                                           "Path":  "DPDPOC/4e72ce52-2113-4e16-89bd-019e06f75877/InvoiceRecipt",
+                                                           "CreatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                           "Size":  87004,
+                                                           "CreateTime":  "2026-05-11T13:50:45.5190636+00:00",
+                                                           "Name":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                           "EntityId":  "4e2e38d9-bf4a-f111-8ef3-000d3a261acd",
+                                                           "UpdatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                           "Type":  "application/pdf",
+                                                           "FieldId":  "0f7cb077-c54a-f111-8ef3-000d3a261acd",
+                                                           "UpdateTime":  "2026-05-12T09:24:32.9963957+00:00",
+                                                           "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                           "Id":  "bfaa1e68-404d-f111-8ef3-000d3a496455"
+                                                       },
+                                     "CompanyName":  "BP Polska",
+                                     "UpdatedBy":  {
+                                                       "Type":  2,
+                                                       "Email":  "",
+                                                       "IsActive":  true,
+                                                       "CreateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                       "UpdateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                       "Id":  "5db4bd00-ffa9-429a-8379-24875e14544d",
+                                                       "Name":  "Xelto_PC"
+                                                   },
+                                     "FraudFlag":  "true",
+                                     "RecordOwner":  {
+                                                         "Type":  0,
+                                                         "Email":  "mikzielinski@gmail.com",
+                                                         "IsActive":  true,
+                                                         "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                         "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                         "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                         "Name":  "Mikolaj Zieliñski"
+                                                     },
+                                     "CarRegistration":  "WR145DPD",
+                                     "NetPrice":  "975.61",
+                                     "ServiceName":  "Parking Fee",
+                                     "ServiceType":  7,
+                                     "UpdateTime":  "2026-06-28T16:12:44.0078653+00:00",
+                                     "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                 },
+                    "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                    "Error3":  null,
+                    "InvoiceVendorAddress":  "Al. Jerozolimskie 181B 02-222 Warszawa",
+                    "SaveSuccess":  null,
+                    "PriceAnomalySeverit":  "critical",
+                    "PriceAnomalyScore":  "40",
+                    "ValidationStatus":  "failed",
+                    "UpdatedById":  "5db4bd00-ffa9-429a-8379-24875e14544d",
+                    "Summary":  "Invoice validation failed due to a tax ID mismatch, a major net amount mismatch, and a fuel invoice submitted for a declared parking fee; fraud risk is high (score 145).",
+                    "AnomalyRisk":  "high",
+                    "CombinedScore":  "245",
+                    "NetPrice":  "975.61",
+                    "SavePocUpdateTime":  null,
+                    "ServiceName":  "Parking Fee",
+                    "ValidationChecks":  "[{\"name\":\"Document Presence\",\"status\":\"passed\",\"critical\":true,\"message\":\"Invoice file was provided to the agent.\"},{\"name\":\"InvoiceData Extraction\",\"status\":\"passed\",\"critical\":true,\"message\":\"InvoiceData extraction completed and returned structured header, items, and summary fields.\"},{\"name\":\"Document Type Detection\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document was detected as an invoice.\"},{\"name\":\"Document Structure\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document contains invoice header, line items, and summary sections.\"},{\"name\":\"Document Readability\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document is readable and key fields were extracted.\"},{\"name\":\"Invoice Data Completeness\",\"status\":\"warning\",\"critical\":false,\"message\":\"Critical invoice fields are present, but recommended fields are incomplete or inconsistent: seller IBAN and vehicle registration number were not extracted, and monetary fields show mixed currencies.\"},{\"name\":\"DPD Driver Cost Relevance\",\"status\":\"failed\",\"critical\":true,\"message\":\"Extracted line item description indicates fuel purchase, which does not match the declared parking fee service and is operationally inconsistent with the submitted record.\"},{\"name\":\"Vehicle Registration Presence\",\"status\":\"warning\",\"critical\":false,\"message\":\"No vehicle registration number could be extracted from the invoice for comparison with declared car registration WR145DPD.\"},{\"name\":\"Amount Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Extracted net amount 19392 differs from declared netPrice 975.61 by more than 20%.\"},{\"name\":\"Tax ID Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Normalized record tax ID 5260150798 matches neither extracted seller tax ID 5261009190 nor buyer tax ID 8522508440, indicating high fraud risk.\"},{\"name\":\"Declared Price Consistency\",\"status\":\"passed\",\"critical\":false,\"message\":\"Declared grossPrice 1200.0 is consistent with declared netPrice 975.61 at approximately 23% VAT.\"},{\"name\":\"Suspicious Cost Indicator\",\"status\":\"passed\",\"critical\":false,\"message\":\"The extracted cost category is not on the suspicious or rejected category list, but it is inconsistent with the declared service type.\"}]",
+                    "Response3":  {
+                                      "Id":  "a796cfe0-0611-4fd1-0b12-08ded35d8cc7",
+                                      "FullName":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                      "MimeType":  "application/pdf",
+                                      "Metadata":  {
+
+                                                   }
+                                  },
+                    "Error4":  null,
+                    "MarketPriceMax":  "150",
+                    "Error6":  null,
+                    "Error5":  null,
+                    "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                    "Error":  null
+                },
+    "InstanceId":  "ac26afbe-0e47-44d9-8e8d-64fee52e6666",
+    "WorkflowId":  "ac26afbe-0e47-44d9-8e8d-64fee52e6666/BpmnGenericWorkflow",
+    "ParentElementId":  null,
+    "GlobalDefinitions":  {
+                              "InRecordId":  {
+                                                 "Name":  "InRecord_Id",
+                                                 "Type":  "string"
+                                             },
+                              "Summary2":  {
+                                               "Name":  "summary",
+                                               "Type":  "string"
+                                           },
+                              "Summary3":  {
+                                               "Name":  "summary",
+                                               "Type":  "string"
+                                           },
+                              "SaveFlagRecordId":  {
+                                                       "Name":  "flagRecordId",
+                                                       "Type":  "string"
+                                                   },
+                              "InvoiceVendorCity":  {
+                                                        "Name":  "invoiceVendorCity",
+                                                        "Type":  "string"
+                                                    },
+                              "SaveMessage":  {
+                                                  "Name":  "message",
+                                                  "Type":  "string"
+                                              },
+                              "Amount":  {
+                                             "Name":  "amount",
+                                             "Type":  "string"
+                                         },
+                              "CreatedById":  {
+                                                  "Name":  "CreatedBy.Id",
+                                                  "Type":  "string"
+                                              },
+                              "Decision":  {
+                                               "Name":  "decision",
+                                               "Type":  "string"
+                                           },
+                              "RecordOwnerId":  {
+                                                    "Name":  "RecordOwner.Id",
+                                                    "Type":  "string"
+                                                },
+                              "ErrorSaveDF":  {
+                                                  "Name":  "Error",
+                                                  "Type":  "jsonSchema"
+                                              },
+                              "Id2":  {
+                                          "Name":  "Id",
+                                          "Type":  "string"
+                                      },
+                              "FleetManagerNote":  {
+                                                       "Name":  "fleetManagerNote",
+                                                       "Type":  "string"
+                                                   },
+                              "Escalate":  {
+                                               "Name":  "escalate",
+                                               "Type":  "string"
+                                           },
+                              "PriceDeviationPercent":  {
+                                                            "Name":  "priceDeviationPercent",
+                                                            "Type":  "string"
+                                                        },
+                              "CarRegistrationNum":  {
+                                                         "Name":  "carRegistrationNum",
+                                                         "Type":  "string"
+                                                     },
+                              "RiskLevel":  {
+                                                "Name":  "riskLevel",
+                                                "Type":  "string"
+                                            },
+                              "AnomalyScore":  {
+                                                   "Name":  "anomalyScore",
+                                                   "Type":  "string"
+                                               },
+                              "IsValid":  {
+                                              "Name":  "isValid",
+                                              "Type":  "boolean"
+                                          },
+                              "Error2":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "Response":  {
+                                               "Name":  "response",
+                                               "Type":  "jsonSchema"
+                                           },
+                              "RecordId":  {
+                                               "Name":  "recordId",
+                                               "Type":  "string"
+                                           },
+                              "Error3":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "InvoiceVendorAddress":  {
+                                                           "Name":  "invoiceVendorAddress",
+                                                           "Type":  "string"
+                                                       },
+                              "SaveSuccess":  {
+                                                  "Name":  "success",
+                                                  "Type":  "boolean"
+                                              },
+                              "PriceAnomalySeverit":  {
+                                                          "Name":  "priceAnomalySeverit",
+                                                          "Type":  "string"
+                                                      },
+                              "PriceAnomalyScore":  {
+                                                        "Name":  "priceAnomalyScore",
+                                                        "Type":  "string"
+                                                    },
+                              "ValidationStatus":  {
+                                                       "Name":  "validationStatus",
+                                                       "Type":  "string"
+                                                   },
+                              "UpdatedById":  {
+                                                  "Name":  "UpdatedBy.Id",
+                                                  "Type":  "string"
+                                              },
+                              "Summary":  {
+                                              "Name":  "summary",
+                                              "Type":  "string"
+                                          },
+                              "AnomalyRisk":  {
+                                                  "Name":  "anomalyRisk",
+                                                  "Type":  "string"
+                                              },
+                              "CombinedScore":  {
+                                                    "Name":  "combinedScore",
+                                                    "Type":  "string"
+                                                },
+                              "NetPrice":  {
+                                               "Name":  "netPrice",
+                                               "Type":  "string"
+                                           },
+                              "SavePocUpdateTime":  {
+                                                        "Name":  "pocUpdateTime",
+                                                        "Type":  "string"
+                                                    },
+                              "ServiceName":  {
+                                                  "Name":  "serviceName",
+                                                  "Type":  "string"
+                                              },
+                              "ValidationChecks":  {
+                                                       "Name":  "validationChecks",
+                                                       "Type":  "string"
+                                                   },
+                              "Response3":  {
+                                                "Name":  "response",
+                                                "Type":  "file"
+                                            },
+                              "Error4":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "MarketPriceMax":  {
+                                                     "Name":  "marketPriceMax",
+                                                     "Type":  "string"
+                                                 },
+                              "Error6":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "Error5":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "Id":  {
+                                         "Name":  "id",
+                                         "Type":  "string"
+                                     },
+                              "Error":  {
+                                            "Name":  "Error",
+                                            "Type":  "jsonSchema"
+                                        }
+                          }
+}

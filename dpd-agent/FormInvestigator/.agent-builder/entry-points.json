@@ -1,0 +1,60 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "8a82ce46-4723-4903-a0ab-2a420ed582f3",
+      "input": {
+        "type": "object",
+        "required": [
+          "jsonData"
+        ],
+        "properties": {
+          "jsonData": {
+            "type": "string"
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Record identifier of the DPDPOC expense entry.\nPassed through from input for downstream agent routing."
+          },
+          "serviceName": {
+            "type": "string",
+            "description": "Declared service type from the driver expense form.\nUsed by Price Intelligence Agent to search market prices.\nExample: \"Parking Fee\", \"Fuel\", \"Vehicle Repair\""
+          },
+          "amount": {
+            "type": "string",
+            "description": "Declared quantity from the driver expense form.\nExample: number of litres for fuel, number of tyres,\nnumber of parking hours.\nPassed through from input for downstream agent processing."
+          },
+          "netPrice": {
+            "type": "string",
+            "description": "Declared net amount in PLN from the driver expense form.\nUsed by Price Intelligence Agent for VAT cross-validation."
+          },
+          "anomalyScore": {
+            "type": "string",
+            "description": "Calculated anomaly score (0–200) based on detected \nmetadata anomalies. Used by Decision Agent for combined \nrisk scoring. Higher score indicates greater fraud risk."
+          },
+          "anomalyRisk": {
+            "type": "string",
+            "description": "Calculated anomaly score (0–200) based on detected \nmetadata anomalies. Used by Decision Agent for combined \nrisk scoring. Higher score indicates greater fraud risk."
+          },
+          "summary": {
+            "type": "string",
+            "description": "One-sentence summary of the metadata anomaly analysis result.\nDescribes overall anomaly risk and key detected issues.\nUsed by Decision Agent for final report generation."
+          },
+          "carRegistrationNum": {
+            "type": "string",
+            "description": "CarRegistrationNumber"
+          }
+        },
+        "title": "Outputs"
+      }
+    }
+  ]
+}

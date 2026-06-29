@@ -1,0 +1,29 @@
+{
+  "version": "1.0.75",
+  "folderKey": "1779188c-8ac2-4b69-970b-2a444b2fdb46",
+  "folderPath": "Shared/DPDDataInvestigator (new deploy)",
+  "releaseKey": "d6da13df-74eb-4ec8-91a9-1161d1f1837e",
+  "feedId": "c85c826b-4e29-4b0a-bafc-236c5374d65b",
+  "canonicalFolderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+  "canonicalUpdateNote": "update-version on 6a044bd0 failed (HTTP 404 package not available); deployed fresh folder for 1.0.75",
+  "pathA": {
+    "recordId": "4e72ce52-2113-4e16-89bd-019e06f75877",
+    "instanceId": "9f365905-47e9-4ff8-8d28-bdb0d17505bc",
+    "status": "Completed",
+    "route": "Download -> DPDInvoiceValidation -> FormInvestigator -> Price -> DecisionAgent",
+    "validationStatus": "failed",
+    "decision": "AUTO-REJECT",
+    "combinedScore": "230",
+    "saveSuccess": true
+  },
+  "pathB": {
+    "recordId": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+    "instanceId": "bfd0bf7d-80e1-46a0-b61a-3c08b5406160",
+    "status": "Completed",
+    "route": "Set missing invoice signals -> FormInvestigator -> Price -> DecisionAgent (no DPDInvoiceValidation)",
+    "validationStatus": "no_attachment",
+    "decision": "AUTO-APPROVE",
+    "combinedScore": "25",
+    "saveSuccess": true
+  }
+}

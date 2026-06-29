@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DecisionAgent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "735f1959-eece-4bbc-99c7-ca4ff2b84cb1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "DecisionAgent"
+    },
+    "locks": [],
+    "key": "600959fb-4591-4c9b-9688-3ad89fd9c567",
+    "files": []
+  }
+}

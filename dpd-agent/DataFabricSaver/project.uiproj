@@ -1,0 +1,6 @@
+{
+  "ProjectType": "Agent",
+  "Name": "DataFabricSaver",
+  "Description": "Data Fabric Saver — persist decision results to Data Fabric (DPDPOC + DPDVehicleFlags)",
+  "MainFile": null
+}

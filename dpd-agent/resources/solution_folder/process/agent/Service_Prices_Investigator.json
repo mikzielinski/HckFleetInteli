@@ -1,0 +1,39 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Service Prices Investigator",
+    "kind": "process",
+    "type": "agent",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "46344d3c-a9bc-4845-91c4-0c24e0dfaf56",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "Service Prices Investigator"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Agent",
+      "name": "Service Prices Investigator",
+      "package": {
+        "key": "cdce54e5-5ca0-469c-9e33-c2edc994a13e"
+      },
+      "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.Service.Prices.Investigator",
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "f1a22b02-4cba-4623-a999-81dc52890789",
+    "files": []
+  }
+}

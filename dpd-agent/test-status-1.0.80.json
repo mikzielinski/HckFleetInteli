@@ -1,0 +1,37 @@
+{
+  "version": "1.0.80",
+  "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+  "folderPath": "Shared/DPDDataInvestigator 29",
+  "releaseKey": "6a044bd0-c1ea-4953-a292-653380fff89c",
+  "feedId": "c85c826b-4e29-4b0a-bafc-236c5374d65b",
+  "upgradeMethod": "update-version in place on canonical folder 29 (no deploy run)",
+  "fixes": [
+    "Removed FlagRecordCreator/FlagCreator from DecisionAgent bindings, resources, flow-layout",
+    "BPMN DecisionAgent JobArguments use js fallbacks for all invoice/price fields",
+    "BPMN folderPath defaults pinned to Shared/DPDDataInvestigator 29",
+    "priceSummary extracts plain text from summary3 JSON; top-level price fields are authoritative",
+    "debug_overwrites DataFabricSaver folderKey corrected to 5266330f"
+  ],
+  "pathA": {
+    "recordId": "4e72ce52-2113-4e16-89bd-019e06f75877",
+    "instanceId": "3e030dec-0780-46b9-9812-440d9c3011cc",
+    "validationStatus": "failed",
+    "decision": "AUTO-REJECT",
+    "combinedScore": "245",
+    "saveSuccess": true,
+    "savePocUpdateTime": "2026-06-29T08:44:18.6664068+00:00",
+    "appliedStatus": "Rejected",
+    "note": "With invoice — DPDInvoiceValidation ran first, DecisionAgent completed on folder 29 v1.0.80"
+  },
+  "pathB": {
+    "recordId": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+    "instanceId": "ffdeb795-a1b1-425c-b98e-3210d2761e9e",
+    "validationStatus": "no_attachment",
+    "decision": "MANUAL-REVIEW",
+    "combinedScore": "25",
+    "saveSuccess": true,
+    "savePocUpdateTime": "2026-06-29T08:43:26.3844567+00:00",
+    "appliedStatus": "Under Review",
+    "note": "No invoice — NOT AUTO-APPROVE; concrete no_attachment values; DataFabric save OK"
+  }
+}

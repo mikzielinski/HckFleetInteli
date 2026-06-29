@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:uipath="http://uipath.org/schema/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" exporter="UiPath Studio Web (https://uipath.com)" exporterVersion="b52d90e7">
+  <bpmn:process id="Process_1" name="Process">
+    <bpmn:extensionElements>
+      <uipath:variables version="v1">
+        <uipath:input id="vyCMw4WZ0" name="InRecord_Id" type="string" elementId="Event_start" default="" />
+        <uipath:inputOutput id="inRecordId" name="InRecord_Id" type="string" elementId="Event_start" />
+        <uipath:inputOutput id="error4" name="Error" type="jsonSchema" elementId="Activity_5a49Ni"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="priceAnomalySeverit" name="priceAnomalySeverit" type="string" elementId="Activity_5a49Ni" />
+        <uipath:inputOutput id="priceDeviationPercent" name="priceDeviationPercent" type="string" elementId="Activity_5a49Ni" />
+        <uipath:inputOutput id="priceAnomalyScore" name="priceAnomalyScore" type="string" elementId="Activity_5a49Ni" />
+        <uipath:inputOutput id="marketPriceMax" name="marketPriceMax" type="string" elementId="Activity_5a49Ni" />
+        <uipath:inputOutput id="summary3" name="summary" type="string" elementId="Activity_5a49Ni" />
+        <uipath:inputOutput id="error3" name="Error" type="jsonSchema" elementId="Activity_CV3Wcf"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="id" name="id" type="string" elementId="Activity_CV3Wcf" />
+        <uipath:inputOutput id="serviceName" name="serviceName" type="string" elementId="Activity_CV3Wcf" />
+        <uipath:inputOutput id="amount" name="amount" type="string" elementId="Activity_CV3Wcf" />
+        <uipath:inputOutput id="netPrice" name="netPrice" type="string" elementId="Activity_CV3Wcf" />
+        <uipath:inputOutput id="anomalyScore" name="anomalyScore" type="string" elementId="Activity_CV3Wcf" />
+        <uipath:inputOutput id="anomalyRisk" name="anomalyRisk" type="string" elementId="Activity_CV3Wcf" />
+        <uipath:inputOutput id="summary2" name="summary" type="string" elementId="Activity_CV3Wcf" />
+        <uipath:inputOutput id="carRegistrationNum" name="carRegistrationNum" type="string" elementId="Activity_CV3Wcf" />
+        <uipath:inputOutput id="error5" name="Error" type="jsonSchema" elementId="Activity_d2mGAD"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="decision" name="decision" type="string" elementId="Activity_d2mGAD" />
+        <uipath:inputOutput id="escalate" name="escalate" type="string" elementId="Activity_d2mGAD" />
+        <uipath:inputOutput id="combinedScore" name="combinedScore" type="string" elementId="Activity_d2mGAD" />
+        <uipath:inputOutput id="riskLevel" name="riskLevel" type="string" elementId="Activity_d2mGAD" />
+        <uipath:inputOutput id="fleetManagerNote" name="fleetManagerNote" type="string" elementId="Activity_d2mGAD" />
+        <uipath:inputOutput id="recordId" name="recordId" type="string" elementId="Activity_d2mGAD" />
+        <uipath:inputOutput id="error2" name="Error" type="jsonSchema" elementId="Activity_CyTQFO"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="isValid" name="isValid" type="boolean" elementId="Activity_CyTQFO" />
+        <uipath:inputOutput id="validationStatus" name="validationStatus" type="string" elementId="Activity_CyTQFO" />
+        <uipath:inputOutput id="validationChecks" name="validationChecks" type="string" subType="object" elementId="Activity_CyTQFO" />
+        <uipath:inputOutput id="summary" name="summary" type="string" elementId="Activity_CyTQFO" />
+        <uipath:inputOutput id="invoiceVendorAddress" name="invoiceVendorAddress" type="string" elementId="Activity_CyTQFO" />
+        <uipath:inputOutput id="invoiceVendorCity" name="invoiceVendorCity" type="string" elementId="Activity_CyTQFO" />
+        <uipath:inputOutput id="errorSaveDF" name="Error" type="jsonSchema" elementId="Activity_saveDF"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="saveSuccess" name="success" type="boolean" elementId="Activity_saveDF" />
+        <uipath:inputOutput id="savePocUpdateTime" name="pocUpdateTime" type="string" elementId="Activity_saveDF" />
+        <uipath:inputOutput id="saveFlagRecordId" name="flagRecordId" type="string" elementId="Activity_saveDF" />
+        <uipath:inputOutput id="saveMessage" name="message" type="string" elementId="Activity_saveDF" />
+        <uipath:inputOutput id="error6" name="Error" type="jsonSchema" elementId="Activity_sNRNNt"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="createdById" name="CreatedBy.Id" type="string" elementId="Activity_sNRNNt" />
+        <uipath:inputOutput id="id2" name="Id" type="string" elementId="Activity_sNRNNt" />
+        <uipath:inputOutput id="recordOwnerId" name="RecordOwner.Id" type="string" elementId="Activity_sNRNNt" />
+        <uipath:inputOutput id="updatedById" name="UpdatedBy.Id" type="string" elementId="Activity_sNRNNt" />
+        <uipath:inputOutput id="response" name="response" type="jsonSchema" elementId="Activity_sNRNNt"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"RecordOwner":{"title":"Record owner","$ref":"#/definitions/RecordOwner"},"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"GrossPrice":{"title":"Gross price","type":"number"},"InvoiceRecipt":{"title":"Invoice recipt","$ref":"#/definitions/InvoiceRecipt"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"CompanyName":{"title":"Company name","type":"string"},"FraudFlag":{"title":"Fraud flag","type":"string"},"CarRegistration":{"title":"Car registration","type":"string"},"FleetManagerNote":{"title":"Fleet manager note","type":"string"},"ServiceType":{"title":"Service type","type":"integer"},"Status":{"title":"Status","type":"string"},"ServiceDescription":{"title":"Service description","type":"string"},"Amount":{"title":"Amount","type":"string"},"CreateTime":{"title":"Create time","type":"string"},"TaxID":{"title":"Tax ID","type":"string"},"NetPrice":{"title":"Net price","type":"string"},"ServiceName":{"title":"Service name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"Id":{"title":"Id","type":"string"}},"definitions":{"RecordOwner":{"type":"object","properties":{"Name":{"title":"Record owner name","type":"string"},"UpdateTime":{"title":"Record owner update time","type":"string"},"Type":{"title":"Record owner type","type":"integer"},"Email":{"title":"Record owner email","type":"string"},"Id":{"title":"Record owner ID","type":"string"},"CreateTime":{"title":"Record owner create time","type":"string"},"IsActive":{"title":"Record owner is active","type":"boolean"}}},"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"InvoiceRecipt":{"type":"object","properties":{"CreateTime":{"title":"Invoice recipt create time","type":"string"},"EntityId":{"title":"Invoice recipt entity ID","type":"string"},"UpdateTime":{"title":"Invoice recipt update time","type":"string"},"Id":{"title":"Invoice recipt ID","type":"string"},"CreatedBy":{"title":"Invoice recipt created by","type":"string"},"Name":{"title":"Invoice recipt name","type":"string"},"UpdatedBy":{"title":"Invoice recipt updated by","type":"string"},"Size":{"title":"Invoice recipt size","type":"integer"},"FieldId":{"title":"Invoice recipt field ID","type":"string"},"Type":{"title":"Invoice recipt type","type":"string"},"Path":{"title":"Invoice recipt path","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error" name="Error" type="jsonSchema" elementId="Activity_y76TLm"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response3" name="response" type="file" elementId="Activity_y76TLm"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ID":{"type":"string","description":"Orchestrator attachment key"},"FullName":{"type":"string","description":"File name"},"MimeType":{"type":"string","description":"The MIME type of the content, such as application/json or image/png"},"Metadata":{"type":"object","description":"Dictionary<string, string> of metadata","additionalProperties":{"type":"string"}}},"required":["ID"],"x-uipath-resource-kind":"JobAttachment"}]]></uipath:inputOutput>
+      </uipath:variables>
+      <uipath:bindings version="v1">
+        <uipath:binding id="bYBFblkru" name="folderPath" type="string" default="Shared/DPDDataInvestigator 29" resource="process" resourceSubType="Agent" resourceKey="FormInvestigator" propertyAttribute="folderPath" />
+        <uipath:binding id="bvo13JaIs" name="name" type="string" default="FormInvestigator" resource="process" resourceSubType="Agent" resourceKey="FormInvestigator" propertyAttribute="name" />
+        <uipath:binding id="bBZ82nlBY" name="folderPath" type="string" default="Shared/DPDDataInvestigator 29" resource="process" resourceSubType="Agent" resourceKey="DPDInvoiceValidation" propertyAttribute="folderPath" />
+        <uipath:binding id="bXWkUmzIO" name="name" type="string" default="DPDInvoiceValidation" resource="process" resourceSubType="Agent" resourceKey="DPDInvoiceValidation" propertyAttribute="name" />
+        <uipath:binding id="bPEIzMXvh" name="folderPath" type="string" default="Shared/DPDDataInvestigator 29" resource="process" resourceSubType="Agent" resourceKey="FormInvestigator" propertyAttribute="folderPath" />
+        <uipath:binding id="bbONeHJMs" name="folderPath" type="string" default="Shared/DPDDataInvestigator 29" resource="process" resourceSubType="Agent" resourceKey="Service Prices Investigator" propertyAttribute="folderPath" />
+        <uipath:binding id="bZDIsdqlV" name="name" type="string" default="Service Prices Investigator" resource="process" resourceSubType="Agent" resourceKey="Service Prices Investigator" propertyAttribute="name" />
+        <uipath:binding id="bwRxRzl9i" name="folderPath" type="string" default="Shared/DPDDataInvestigator 29" resource="process" resourceSubType="Agent" resourceKey="DecisionAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="b528KhK5E" name="name" type="string" default="DecisionAgent" resource="process" resourceSubType="Agent" resourceKey="DecisionAgent" propertyAttribute="name" />
+        <uipath:binding id="badytqm2y" name="uipath-uipath-dataservice connection" type="string" default="f37da6da-f786-40ab-878e-80fc7edfaaa4" resource="Connection" resourceKey="f37da6da-f786-40ab-878e-80fc7edfaaa4" propertyAttribute="ConnectionId" />
+        <uipath:binding id="bDataFabricSaverFolder" name="folderPath" type="string" default="Shared/DPDDataInvestigator 29" resource="process" resourceSubType="Agent" resourceKey="DataFabricSaver" propertyAttribute="folderPath" />
+        <uipath:binding id="bDataFabricSaverName" name="name" type="string" default="DataFabricSaver" resource="process" resourceSubType="Agent" resourceKey="DataFabricSaver" propertyAttribute="name" />
+        <uipath:binding id="bRtDomfTN" name="FolderKey" type="string" default="e58b81fa-0e40-419c-a25d-21db29d0f310" resource="Connection" resourceKey="f37da6da-f786-40ab-878e-80fc7edfaaa4" propertyAttribute="folderKey" />
+      </uipath:bindings>
+      <uipath:migrationVersion version="15" />
+      <uipath:intsvcActivityConfig version="v2" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Event_start" name="Start event">
+      <bpmn:extensionElements>
+        <uipath:entryPointId value="31254d92-f9f9-433b-ace8-a060c6bbdcd6" />
+        <uipath:mapping version="v1">
+          <uipath:type value="BPMN.Variables" version="v1" />
+          <uipath:output name="InRecord_Id" type="string" source="=vars.vyCMw4WZ0" var="inRecordId" />
+        </uipath:mapping>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>edge_UmnXHA</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Gateway_0Eua22">
+      <bpmn:incoming>edge_7vs8Ug</bpmn:incoming>
+      <bpmn:outgoing>edge_dRmY7p</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_0Eua22-Activity_y76TLm</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_CyTQFO" name="DPD Attachement Checking Agent">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bXWkUmzIO" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bBZ82nlBY" />
+            <uipath:input name="_label" type="string" value="Agent 1" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"JsonData":{"type":"object","description":"DPDPOC record metadata from upstream ingest"},"fileInvoice":{"type":"object","properties":{"Id":{"type":"string","description":"Orchestrator attachment key"},"FullName":{"type":"string","description":"File name"},"MimeType":{"type":"string","description":"The MIME type of the content, such as application/json or image/png"},"Metadata":{"type":"object","description":"Dictionary<string, string> of metadata","additionalProperties":{"type":"string"}}},"required":["Id"],"x-uipath-resource-kind":"JobAttachment","description":"Invoice PDF downloaded upstream as Orchestrator job attachment"}},"required":["JsonData","fileInvoice"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"JsonData":"=vars.response","fileInvoice":"=vars.response3"}]]></uipath:input>
+          <uipath:input name="fileInvoice" type="file" value="=vars.response3" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error2" />
+          <uipath:output name="isValid" type="boolean" source="=isValid" var="isValid" />
+          <uipath:output name="validationStatus" type="string" source="=validationStatus" var="validationStatus" />
+          <uipath:output name="validationChecks" type="string" source="=validationChecks" var="validationChecks" />
+          <uipath:output name="summary" type="string" source="=summary" var="summary" />
+          <uipath:output name="invoiceVendorAddress" type="string" source="=invoiceVendorAddress" var="invoiceVendorAddress" />
+          <uipath:output name="invoiceVendorCity" type="string" source="=invoiceVendorCity" var="invoiceVendorCity" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_v2PXzE</bpmn:incoming>
+      <bpmn:outgoing>edge_HBr2gT</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Activity_setNoInvoice" name="Set missing invoice signals">
+      <bpmn:extensionElements>
+        <uipath:mapping version="v1">
+          <uipath:type value="BPMN.Variables" version="v1" />
+          <uipath:output name="isValid" type="boolean" source="=js:false" var="isValid" />
+          <uipath:output name="validationStatus" type="string" source="=js:'no_attachment'" var="validationStatus" />
+          <uipath:output name="validationChecks" type="string" source="=js:JSON.stringify([{name:'Document Presence',status:'failed',critical:true,message:'No invoice file attachment on the expense record. Invoice validation was not performed.'}])" var="validationChecks" />
+          <uipath:output name="summary" type="string" source="=js:'No invoice attachment was provided on this expense record. Invoice document validation was skipped; decision relies on form metadata and price check.'" var="summary" />
+          <uipath:output name="invoiceVendorAddress" type="string" source="=js:'N/A'" var="invoiceVendorAddress" />
+          <uipath:output name="invoiceVendorCity" type="string" source="=js:'N/A'" var="invoiceVendorCity" />
+        </uipath:mapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_dRmY7p</bpmn:incoming>
+      <bpmn:outgoing>edge_setNoInvoice-CV3Wcf</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Activity_CV3Wcf" name="Validate Form Entry">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bvo13JaIs" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bPEIzMXvh" />
+            <uipath:input name="_label" type="string" value="Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"jsonData":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"jsonData":"=js:JSON.stringify(vars.response)"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error3" />
+          <uipath:output name="id" type="string" source="=id" var="id" />
+          <uipath:output name="serviceName" type="string" source="=serviceName" var="serviceName" />
+          <uipath:output name="amount" type="string" source="=amount" var="amount" />
+          <uipath:output name="netPrice" type="string" source="=netPrice" var="netPrice" />
+          <uipath:output name="anomalyScore" type="string" source="=anomalyScore" var="anomalyScore" />
+          <uipath:output name="anomalyRisk" type="string" source="=anomalyRisk" var="anomalyRisk" />
+          <uipath:output name="summary" type="string" source="=summary" var="summary2" />
+          <uipath:output name="carRegistrationNum" type="string" source="=carRegistrationNum" var="carRegistrationNum" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_HBr2gT</bpmn:incoming>
+      <bpmn:incoming>edge_setNoInvoice-CV3Wcf</bpmn:incoming>
+      <bpmn:outgoing>edge_5nc4vu</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_5a49Ni" name="Check reported prices">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bZDIsdqlV" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bbONeHJMs" />
+            <uipath:input name="_label" type="string" value="Agent 1" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ServiceName":{"type":"string"},"ServiceAmount":{"type":"string"},"ServiceNetPrice":{"type":"string"},"ServiceAdress":{"type":"string"},"Id":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"ServiceName":"=js:String(vars.serviceName || vars.response?.ServiceName || '')","ServiceAmount":"=js:String(vars.amount || vars.response?.Amount || '')","ServiceNetPrice":"=js:String(vars.netPrice || vars.response?.NetPrice || '')","ServiceAdress":"=js:String((vars.invoiceVendorCity && vars.invoiceVendorCity !== 'N/A') ? vars.invoiceVendorCity : 'Polska')","Id":"=js:String(vars.inRecordId || vars.id || '')"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error4" />
+          <uipath:output name="priceAnomalySeverit" type="string" source="=priceAnomalySeverit" var="priceAnomalySeverit" />
+          <uipath:output name="priceDeviationPercent" type="string" source="=priceDeviationPercent" var="priceDeviationPercent" />
+          <uipath:output name="priceAnomalyScore" type="string" source="=priceAnomalyScore" var="priceAnomalyScore" />
+          <uipath:output name="marketPriceMax" type="string" source="=marketPriceMax" var="marketPriceMax" />
+          <uipath:output name="summary" type="string" source="=summary" var="summary3" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_5nc4vu</bpmn:incoming>
+      <bpmn:outgoing>edge_jcrw50</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_d2mGAD" name="DecisionAgent">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b528KhK5E" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bwRxRzl9i" />
+            <uipath:input name="_label" type="string" value="Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"isValid":{"type":"string"},"validationStatus":{"type":"string"},"validationChecks":{"type":"string"},"invoiceSummary":{"type":"string"},"invoiceVendorAddress":{"type":"string"},"invoiceVendorCity":{"type":"string"},"id":{"type":"string"},"serviceName":{"type":"string"},"netPrice":{"type":"string"},"anomalyRisk":{"type":"string"},"formSummary":{"type":"string"},"priceAnomalySeverity":{"type":"string"},"priceDeviationPercent":{"type":"string"},"priceAnomalyScore":{"type":"string"},"marketPriceMax":{"type":"string"},"priceSummary":{"type":"string"},"anomalyScore":{"type":"string"},"carRegistrationNum":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"isValid":"=js:vars.isValid === true || vars.isValid === 'true' ? 'true' : 'false'","validationStatus":"=js:String(vars.validationStatus || 'no_attachment')","validationChecks":"=js:String(vars.validationChecks || '[]')","invoiceSummary":"=js:String(vars.summary || 'No invoice validation performed.')","invoiceVendorAddress":"=js:String(vars.invoiceVendorAddress || 'N/A')","invoiceVendorCity":"=js:String(vars.invoiceVendorCity || 'N/A')","id":"=js:String(vars.id || vars.inRecordId || vars.id2 || '')","serviceName":"=js:String(vars.serviceName || vars.response?.ServiceName || '')","netPrice":"=js:String(vars.netPrice || vars.response?.NetPrice || '')","anomalyRisk":"=js:String(vars.anomalyRisk || 'low')","formSummary":"=js:String(vars.summary2 || '')","priceAnomalySeverity":"=js:String(vars.priceAnomalySeverit || 'none')","priceDeviationPercent":"=js:String(vars.priceDeviationPercent || '0')","priceAnomalyScore":"=js:String(vars.priceAnomalyScore || '0')","marketPriceMax":"=js:String(vars.marketPriceMax || '0')","priceSummary":"=js:(function(){var s=vars.summary3||'';if(!s)return 'Price check not available.';try{var o=JSON.parse(s);if(o&&typeof o.summary==='string')return o.summary;}catch(e){}return String(s);})()","anomalyScore":"=js:String(vars.anomalyScore || '0')","carRegistrationNum":"=js:String(vars.carRegistrationNum || vars.response?.CarRegistration || '')"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error5" />
+          <uipath:output name="decision" type="string" source="=decision" var="decision" />
+          <uipath:output name="escalate" type="string" source="=escalate" var="escalate" />
+          <uipath:output name="combinedScore" type="string" source="=combinedScore" var="combinedScore" />
+          <uipath:output name="riskLevel" type="string" source="=riskLevel" var="riskLevel" />
+          <uipath:output name="fleetManagerNote" type="string" source="=fleetManagerNote" var="fleetManagerNote" />
+          <uipath:output name="recordId" type="string" source="=recordId" var="recordId" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_jcrw50</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_d2mGAD-Activity_saveDF</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_saveDF" name="DataFabricSaver">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bDataFabricSaverName" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bDataFabricSaverFolder" />
+            <uipath:input name="_label" type="string" value="Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"recordId":{"type":"string"},"decision":{"type":"string"},"combinedScore":{"type":"string"},"riskLevel":{"type":"string"},"fleetManagerNote":{"type":"string"},"carRegistrationNum":{"type":"string"}},"required":["recordId","decision"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"recordId":"=vars.inRecordId","decision":"=vars.decision","combinedScore":"=vars.combinedScore","riskLevel":"=vars.riskLevel","fleetManagerNote":"=vars.fleetManagerNote","carRegistrationNum":"=vars.carRegistrationNum","validationStatus":"=vars.validationStatus"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="errorSaveDF" />
+          <uipath:output name="success" type="boolean" source="=success" var="saveSuccess" />
+          <uipath:output name="pocUpdateTime" type="string" source="=pocUpdateTime" var="savePocUpdateTime" />
+          <uipath:output name="flagRecordId" type="string" source="=flagRecordId" var="saveFlagRecordId" />
+          <uipath:output name="message" type="string" source="=message" var="saveMessage" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_d2mGAD-Activity_saveDF</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_saveDF-Event_SrMwa9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_SrMwa9">
+      <bpmn:incoming>edge_Activity_saveDF-Event_SrMwa9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="Activity_sNRNNt" name="Get Entity Record by ID">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.badytqm2y" />
+            <uipath:input name="resourceKey" type="string" value="f37da6da-f786-40ab-878e-80fc7edfaaa4" />
+            <uipath:input name="folderKey" type="string" value="=bindings.bRtDomfTN" />
+            <uipath:input name="method" type="string" value="GET" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/GetEntityRecord" />
+            <uipath:input name="objectName" type="string" value="GetEntityRecordByIdCurated" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"activityPropertyConfiguration":{"configuration":"=jsonString:{\"essentialConfiguration\":{\"connectorVersion\":\"1.69.3\",\"customFieldsRequestDetails\":{\"objectActionName\":\"GenerateSchema\",\"parameterValues\":[[\"entityName\",\"DPDPOC\"]]},\"instanceParameters\":{\"connectorKey\":\"uipath-uipath-dataservice\",\"objectName\":\"GetEntityRecordByIdCurated\",\"httpMethod\":\"GET\",\"activityType\":\"Curated\",\"version\":\"1.0.0\",\"supportsStreaming\":false,\"subType\":\"standard\"},\"objectName\":\"GetEntityRecordByIdCurated\",\"operation\":\"retrieve\",\"packageVersion\":\"1.0.0\",\"httpMethod\":\"GET\",\"path\":\"/v2/{entityName}/GetEntityRecord\",\"unifiedTypesCompatible\":true},\"optionalConfiguration\":{\"_textBlocks\":[{\"name\":\"schemaAPIErrorMessage\",\"text\":\"Could not generate schema for the chosen entity.\",\"severity\":\"error\"}],\"objectActions\":[{\"actionType\":\"api\",\"rules\":[{\"type\":\"path\",\"refFieldName\":\"entityName\",\"refFieldValues\":[\"*\"],\"isCleared\":false,\"isVariable\":false}],\"name\":\"GenerateSchema\",\"apiConfiguration\":{\"url\":\"/standard-objects/{entityName}/GetEntityRecord/metadata\",\"method\":\"GET\"},\"onSuccess\":{\"type\":\"remap\",\"remapConfiguration\":{\"input\":\"replace\",\"output\":\"replace\"}},\"onFailure\":{\"type\":\"remap\",\"remapConfiguration\":{\"input\":\"noop\",\"output\":\"noop\"},\"actions\":[{\"actionType\":\"showMessages\",\"refFieldName\":\"entityName\",\"messages\":[\"schemaAPIErrorMessage\"]}]}},{\"actionType\":\"reset\",\"rules\":[{\"type\":\"path\",\"refFieldName\":\"entityName\",\"isCleared\":true,\"isVariable\":false}],\"name\":\"ClearContent\"}],\"connectorName\":\"UiPath Data Fabric\",\"maxPageSize\":null,\"jobArguments\":null,\"isAutopilotInvalidConfig\":false,\"additionalHeaders\":null,\"cachedLookupValues\":[[\"entityName\",[{\"id\":\"DPDPOC\",\"displayColumns\":[\"DPDPOC\"],\"stringFormatDisplayColumns\":\"\"}]]],\"cachedBrowserItems\":[],\"cachedPropertyMappings\":[[\"recordId\",{\"mappingType\":\"CustomValue\",\"displayName\":\"Guid.Parse(vars.inRecordId)\",\"iconSrc\":\"data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M10.9489%2011.8254L12.194%207.57117L13.6929%207.5718L14.0652%206.49434H12.5223C12.9621%204.94133%2013.544%203.80541%2014.2675%203.0872C14.7073%202.639%2015.1366%202.41489%2015.555%202.41489C15.64%202.41489%2015.7093%202.43658%2015.7624%202.47933C15.8158%202.52207%2015.8423%202.57739%2015.8423%202.64497C15.8423%202.70626%2015.7838%202.82318%2015.6669%202.9948C15.5499%203.16672%2015.4914%203.32954%2015.4914%203.48292C15.4914%203.69791%2015.5837%203.8821%2015.7682%204.03548C15.9527%204.18887%2016.1869%204.26556%2016.4706%204.26556C16.7753%204.26556%2017.031%204.17189%2017.2366%203.98456C17.4425%203.79723%2017.5453%203.54421%2017.5453%203.22487C17.5453%202.86247%2017.3913%202.56796%2017.0826%202.34071C16.7739%202.11378%2016.2792%202%2015.5982%202C14.534%202%2013.5694%202.27031%2012.7039%202.8103C11.8384%203.35028%2011.0154%204.24356%2010.2352%205.4898C9.96575%205.91947%209.71042%206.19575%209.46926%206.31864C9.2281%206.44154%208.84166%206.5%208.30957%206.49371L7.95836%207.57117H9.4373L7.26647%2014.9286C6.90473%2016.1381%206.6603%2016.8839%206.53245%2017.1662C6.34831%2017.5776%206.06829%2017.9274%205.69201%2018.216C5.5431%2018.3326%205.36223%2018.391%205.1494%2018.391C5.09274%2018.391%205.04298%2018.376%205.00049%2018.3451L4.94746%2018.2807C4.94746%2018.2499%205.00049%2018.1871%205.1069%2018.0918C5.21332%2017.9963%205.26635%2017.8507%205.26635%2017.6543C5.26635%2017.4396%205.181%2017.2614%205.01102%2017.1203C4.84104%2016.9792%204.59625%2016.9084%204.277%2016.9084C3.89383%2016.9084%203.58547%2017.0005%203.35121%2017.1847C3.11695%2017.3689%203%2017.5867%203%2017.8385C3%2018.1085%203.14201%2018.3433%203.42567%2018.5429C3.70932%2018.7421%204.15279%2018.8421%204.75569%2018.8421C5.71344%2018.8421%206.56296%2018.6258%207.30424%2018.193C8.04553%2017.7602%208.69275%2017.0926%209.24626%2016.1902C9.79977%2015.2878%2010.3671%2013.8329%2010.9489%2011.8254Z%22%20fill%3D%22currentColor%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M14.6885%2013.5789L10.9581%2014.108L10.8826%2014.4433C11.1606%2014.3964%2011.3959%2014.3729%2011.5882%2014.3729C11.9589%2014.3729%2012.2653%2014.505%2012.5076%2014.7696C12.8925%2015.181%2013.4269%2016.4331%2014.111%2018.5258C13.5765%2019.1193%2013.2095%2019.5076%2013.0099%2019.6897C12.682%2019.9834%2012.4113%2020.1745%2012.1975%2020.2627C12.0337%2020.3335%2011.8483%2020.3687%2011.6418%2020.3687C11.4853%2020.3687%2011.2288%2020.2982%2010.8724%2020.1571C10.6302%2020.0629%2010.4127%2020.0159%2010.2205%2020.0159C9.85709%2020.0159%209.55793%2020.1128%209.32261%2020.307C9.0873%2020.5011%208.96982%2020.7479%208.96982%2021.0477C8.96982%2021.3297%209.07854%2021.559%209.29598%2021.7354C9.51342%2021.9118%209.80747%2022%2010.1778%2022C10.5342%2022%2010.8695%2021.938%2011.1829%2021.8146C11.4963%2021.6912%2011.8896%2021.4281%2012.3638%2021.0254C12.8377%2020.623%2013.4915%2019.9834%2014.3252%2019.1076C14.6458%2019.9425%2014.9235%2020.5493%2015.1588%2020.9285C15.3941%2021.3077%2015.6626%2021.581%2015.9658%2021.7486C16.2686%2021.9163%2016.648%2022%2017.1041%2022C17.5459%2022%2017.9946%2021.8678%2018.4506%2021.6033C19.0493%2021.2626%2019.6619%2020.6745%2020.289%2019.8399L19.9041%2019.6547C19.4769%2020.1484%2019.1595%2020.4572%2018.953%2020.5806C18.8177%2020.657%2018.6575%2020.6952%2018.4722%2020.6952C18.2514%2020.6952%2018.034%2020.5806%2017.8202%2020.3512C17.4568%2019.9633%2016.9724%2018.8873%2016.3667%2017.1238C16.9081%2016.3362%2017.3642%2015.8218%2017.7348%2015.5807C18.0055%2015.4044%2018.2908%2015.3162%2018.59%2015.3162C18.7042%2015.3162%2018.9089%2015.3502%2019.2047%2015.4176C19.4999%2015.4853%2019.7622%2015.519%2019.9902%2015.519C20.3036%2015.519%2020.5656%2015.4293%2020.7757%2015.2499C20.9855%2015.0706%2021.0909%2014.84%2021.0909%2014.5577C21.0909%2014.2579%2020.9855%2014.0199%2020.7757%2013.8435C20.5652%2013.6671%2020.2642%2013.5789%2019.8724%2013.5789C19.5232%2013.5789%2019.1938%2013.6481%2018.8837%2013.786C18.574%2013.9241%2018.1803%2014.2227%2017.7027%2014.6811C17.3463%2015.0221%2016.8191%2015.6186%2016.1208%2016.471C15.8428%2015.4188%2015.3653%2014.4551%2014.6885%2013.5789Z%22%20fill%3D%22currentColor%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E\"}]],\"primaryKeys\":[],\"objectDisplayName\":\"Get Entity Record by ID\",\"eventMode\":null,\"eventOperation\":null,\"hasBreakingChanges\":false,\"fieldsContainer\":{\"outputTypeDefinition\":\"{\\\"Amount\\\":string;\\\"CarRegistration\\\":string;\\\"CompanyName\\\":string;\\\"CreateTime\\\":string;\\\"CreatedBy\\\":{\\\"CreateTime\\\":string;\\\"Email\\\":string;\\\"Id\\\":string;\\\"IsActive\\\":boolean;\\\"Name\\\":string;\\\"Type\\\":number;\\\"UpdateTime\\\":string};\\\"FleetManagerNote\\\":string;\\\"FraudFlag\\\":string;\\\"GrossPrice\\\":number;\\\"Id\\\":string;\\\"InvoiceRecipt\\\":{\\\"CreateTime\\\":string;\\\"CreatedBy\\\":string;\\\"EntityId\\\":string;\\\"FieldId\\\":string;\\\"Id\\\":string;\\\"Name\\\":string;\\\"Path\\\":string;\\\"Size\\\":number;\\\"Type\\\":string;\\\"UpdateTime\\\":string;\\\"UpdatedBy\\\":string};\\\"NetPrice\\\":string;\\\"RecordOwner\\\":{\\\"CreateTime\\\":string;\\\"Email\\\":string;\\\"Id\\\":string;\\\"IsActive\\\":boolean;\\\"Name\\\":string;\\\"Type\\\":number;\\\"UpdateTime\\\":string};\\\"ServiceDescription\\\":string;\\\"ServiceName\\\":string;\\\"ServiceType\\\":number;\\\"Status\\\":string;\\\"TaxID\\\":string;\\\"UpdateTime\\\":string;\\\"UpdatedBy\\\":{\\\"CreateTime\\\":string;\\\"Email\\\":string;\\\"Id\\\":string;\\\"IsActive\\\":boolean;\\\"Name\\\":string;\\\"Type\\\":number;\\\"UpdateTime\\\":string}}\",\"outputJsonSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"RecordOwner\":{\"title\":\"Record owner\",\"$ref\":\"#/definitions/RecordOwner\"},\"UpdatedBy\":{\"title\":\"Updated by\",\"$ref\":\"#/definitions/UpdatedBy\"},\"GrossPrice\":{\"title\":\"Gross price\",\"type\":\"number\"},\"InvoiceRecipt\":{\"title\":\"Invoice recipt\",\"$ref\":\"#/definitions/InvoiceRecipt\"},\"CreatedBy\":{\"title\":\"Created by\",\"$ref\":\"#/definitions/CreatedBy\"},\"CompanyName\":{\"title\":\"Company name\",\"type\":\"string\"},\"FraudFlag\":{\"title\":\"Fraud flag\",\"type\":\"string\"},\"CarRegistration\":{\"title\":\"Car registration\",\"type\":\"string\"},\"FleetManagerNote\":{\"title\":\"Fleet manager note\",\"type\":\"string\"},\"ServiceType\":{\"title\":\"Service type\",\"type\":\"integer\"},\"Status\":{\"title\":\"Status\",\"type\":\"string\"},\"ServiceDescription\":{\"title\":\"Service description\",\"type\":\"string\"},\"Amount\":{\"title\":\"Amount\",\"type\":\"string\"},\"CreateTime\":{\"title\":\"Create time\",\"type\":\"string\"},\"TaxID\":{\"title\":\"Tax ID\",\"type\":\"string\"},\"NetPrice\":{\"title\":\"Net price\",\"type\":\"string\"},\"ServiceName\":{\"title\":\"Service name\",\"type\":\"string\"},\"UpdateTime\":{\"title\":\"Update time\",\"type\":\"string\"},\"Id\":{\"title\":\"Id\",\"type\":\"string\"}},\"definitions\":{\"RecordOwner\":{\"type\":\"object\",\"properties\":{\"Name\":{\"title\":\"Record owner name\",\"type\":\"string\"},\"UpdateTime\":{\"title\":\"Record owner update time\",\"type\":\"string\"},\"Type\":{\"title\":\"Record owner type\",\"type\":\"integer\"},\"Email\":{\"title\":\"Record owner email\",\"type\":\"string\"},\"Id\":{\"title\":\"Record owner ID\",\"type\":\"string\"},\"CreateTime\":{\"title\":\"Record owner create time\",\"type\":\"string\"},\"IsActive\":{\"title\":\"Record owner is active\",\"type\":\"boolean\"}}},\"UpdatedBy\":{\"type\":\"object\",\"properties\":{\"UpdateTime\":{\"title\":\"Updated by update time\",\"type\":\"string\"},\"Name\":{\"title\":\"Updated by name\",\"type\":\"string\"},\"Id\":{\"title\":\"Updated by ID\",\"type\":\"string\"},\"CreateTime\":{\"title\":\"Updated by create time\",\"type\":\"string\"},\"IsActive\":{\"title\":\"Updated by is active\",\"type\":\"boolean\"},\"Type\":{\"title\":\"Updated by type\",\"type\":\"integer\"},\"Email\":{\"title\":\"Updated by email\",\"type\":\"string\"}}},\"InvoiceRecipt\":{\"type\":\"object\",\"properties\":{\"CreateTime\":{\"title\":\"Invoice recipt create time\",\"type\":\"string\"},\"EntityId\":{\"title\":\"Invoice recipt entity ID\",\"type\":\"string\"},\"UpdateTime\":{\"title\":\"Invoice recipt update time\",\"type\":\"string\"},\"Id\":{\"title\":\"Invoice recipt ID\",\"type\":\"string\"},\"CreatedBy\":{\"title\":\"Invoice recipt created by\",\"type\":\"string\"},\"Name\":{\"title\":\"Invoice recipt name\",\"type\":\"string\"},\"UpdatedBy\":{\"title\":\"Invoice recipt updated by\",\"type\":\"string\"},\"Size\":{\"title\":\"Invoice recipt size\",\"type\":\"integer\"},\"FieldId\":{\"title\":\"Invoice recipt field ID\",\"type\":\"string\"},\"Type\":{\"title\":\"Invoice recipt type\",\"type\":\"string\"},\"Path\":{\"title\":\"Invoice recipt path\",\"type\":\"string\"}}},\"CreatedBy\":{\"type\":\"object\",\"properties\":{\"Type\":{\"title\":\"Created by type\",\"type\":\"integer\"},\"UpdateTime\":{\"title\":\"Created by update time\",\"type\":\"string\"},\"Id\":{\"title\":\"Created by ID\",\"type\":\"string\"},\"Name\":{\"title\":\"Created by name\",\"type\":\"string\"},\"Email\":{\"title\":\"Created by email\",\"type\":\"string\"},\"CreateTime\":{\"title\":\"Created by create time\",\"type\":\"string\"},\"IsActive\":{\"title\":\"Created by is active\",\"type\":\"boolean\"}}}}},\"hasFileOutput\":false,\"populateOutputFields\":true,\"inputFields\":[{\"typeScriptDefinition\":null,\"id\":\"entityName\",\"name\":\"entityName\",\"displayName\":\"Entity\",\"description\":\"Enter entity name\",\"type\":\"string\",\"sortOrder\":1,\"primaryKey\":false,\"lookup\":{\"objectName\":\"system\",\"lookupNames\":[\"displayName\"],\"lookupValue\":\"name\",\"path\":\"/standard-objects-pure-ldo\"},\"design\":{\"loadByDefault\":true,\"isMultiSelect\":false,\"enableUserOverride\":false,\"isHidden\":false,\"position\":\"primary\",\"validation\":false},\"fieldActions\":[],\"searchable\":false,\"searchableOperators\":null,\"searchableNames\":null,\"required\":true,\"request\":true,\"response\":false,\"responseCurated\":false,\"fieldLocation\":\"path\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":true,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null},{\"typeScriptDefinition\":null,\"id\":\"recordId\",\"name\":\"recordId\",\"displayName\":\"Record ID\",\"description\":\"Enter record ID to fetch the corresponding record\",\"type\":\"string\",\"sortOrder\":2,\"primaryKey\":false,\"design\":{\"loadByDefault\":false,\"isMultiSelect\":false,\"enableUserOverride\":false,\"isHidden\":false,\"position\":\"primary\",\"validation\":false},\"fieldActions\":null,\"searchable\":false,\"searchableOperators\":null,\"searchableNames\":null,\"required\":true,\"request\":true,\"response\":false,\"responseCurated\":false,\"fieldLocation\":\"query\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":true,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null},{\"typeScriptDefinition\":null,\"id\":\"expansionLevel\",\"name\":\"expansionLevel\",\"displayName\":\"Record level depth\",\"description\":\"Specify the depth of related records to be retrieved from the service. This property supports values from 1 to 3.\",\"type\":\"integer\",\"sortOrder\":3,\"format\":\"int32\",\"defaultValue\":3,\"primaryKey\":false,\"enum\":[{\"name\":\"1\",\"value\":1},{\"name\":\"2\",\"value\":2},{\"name\":\"3\",\"value\":3}],\"design\":{\"loadByDefault\":false,\"isMultiSelect\":false,\"enableUserOverride\":false,\"isHidden\":false,\"fieldActions\":[{\"actionType\":\"showMessages\",\"rules\":[{\"type\":\"field\",\"refFieldName\":\"expansionLevel\",\"isCleared\":true,\"isVariable\":false,\"isWorkflowExpression\":true,\"isConstantValue\":true}],\"messages\":[\"expansionLevelInfoMessage\"]}],\"position\":\"secondary\",\"textBlocks\":[{\"name\":\"expansionLevelInfoMessage\",\"text\":\"Related record depth: Specify depth 1-3 for related records. Default: 3.\"}],\"validation\":false},\"fieldActions\":[{\"actionType\":\"showMessages\",\"rules\":[{\"type\":\"field\",\"refFieldName\":\"expansionLevel\",\"isCleared\":true,\"isVariable\":false,\"isWorkflowExpression\":true,\"isConstantValue\":true}],\"messages\":[\"expansionLevelInfoMessage\"]}],\"searchable\":false,\"searchableOperators\":null,\"searchableNames\":null,\"required\":false,\"request\":true,\"response\":false,\"responseCurated\":false,\"fieldLocation\":\"query\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":true,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"Int\",\"assemblyQualifiedName\":\"Int\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null}],\"outputFields\":[{\"typeScriptDefinition\":null,\"id\":\"out_CreatedBy_sub_Id\",\"name\":\"CreatedBy.Id\",\"displayName\":\"CreatedBy.Id\",\"type\":\"string\",\"primaryKey\":true,\"design\":{\"isHidden\":true},\"fieldActions\":null,\"searchable\":false,\"searchableJoins\":null,\"required\":false,\"request\":false,\"response\":true,\"responseCurated\":false,\"fieldLocation\":\"output\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":false,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":true,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null},{\"typeScriptDefinition\":null,\"id\":\"out_Id\",\"name\":\"Id\",\"displayName\":\"Id\",\"type\":\"string\",\"primaryKey\":true,\"design\":{\"isHidden\":true},\"fieldActions\":null,\"searchable\":false,\"searchableJoins\":null,\"required\":false,\"request\":false,\"response\":true,\"responseCurated\":false,\"fieldLocation\":\"output\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":false,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":true,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null},{\"typeScriptDefinition\":null,\"id\":\"out_RecordOwner_sub_Id\",\"name\":\"RecordOwner.Id\",\"displayName\":\"RecordOwner.Id\",\"type\":\"string\",\"primaryKey\":true,\"design\":{\"isHidden\":true},\"fieldActions\":null,\"searchable\":false,\"searchableJoins\":null,\"required\":false,\"request\":false,\"response\":true,\"responseCurated\":false,\"fieldLocation\":\"output\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":false,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":true,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null},{\"typeScriptDefinition\":null,\"id\":\"out_UpdatedBy_sub_Id\",\"name\":\"UpdatedBy.Id\",\"displayName\":\"UpdatedBy.Id\",\"type\":\"string\",\"primaryKey\":true,\"design\":{\"isHidden\":true},\"fieldActions\":null,\"searchable\":false,\"searchableJoins\":null,\"required\":false,\"request\":false,\"response\":true,\"responseCurated\":false,\"fieldLocation\":\"output\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":false,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":true,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null},{\"typeScriptDefinition\":null,\"id\":\"GetEntityRecordByIdCurated\",\"name\":\"GetEntityRecordByIdCurated\",\"displayName\":\"Record\",\"description\":\"Record fetched by ID from Data Fabric\",\"type\":\"GeneratedGetEntityRecordByIdCurated\",\"sortOrder\":null,\"format\":null,\"mask\":null,\"defaultValue\":null,\"primaryKey\":false,\"lookup\":null,\"enum\":null,\"design\":null,\"fieldActions\":null,\"searchable\":false,\"searchableOperators\":null,\"searchableNames\":null,\"searchableJoins\":null,\"required\":false,\"request\":false,\"response\":true,\"responseCurated\":false,\"fieldLocation\":\"output\",\"onCanvas\":null,\"isJitField\":true,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":false,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"Object\",\"assemblyQualifiedName\":\"Object\",\"isValueType\":false},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null}],\"jitTypeNeedsRefresh\":false,\"jitInputField\":null,\"inputMode\":null,\"searchableFields\":[],\"hasUnifiedTypes\":false,\"jitTypeHash\":null}}}","uiPathActivityTypeId":"81291b95-ff0c-3822-bdaa-3065391c1997","errorState":{"issues":[]}},"activityMetadata":{"activity":{"isAppActivity":false,"packageId":72495,"svgIconUrl":"icons/98381fa079bbcf73264f551006d6ef7580fb53992f3d9f94361eb5d9e06040cb.svg","displayName":"Get Entity Record by ID","assemblyQualifiedName":"UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.27.0.0, Culture=neutral, PublicKeyToken=null","description":"Reads an existing record for the selected entity from Data Fabric","category":"UiPath Data Fabric","activityColor":"#E56D5C","configuration":{"connectorKey":"uipath-uipath-dataservice","objectName":"GetEntityRecordByIdCurated","httpMethod":"GET","activityType":"Curated","version":"1.0.0","supportsStreaming":false,"subType":"standard"},"uiPathActivityTypeId":"81291b95-ff0c-3822-bdaa-3065391c1997","isExperimental":false,"helpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-uipath-dataservice-Get-Entity-Record-By-ID","isEnabled":true,"targetPlatform":"CrossPlatform","isAdvanced":false,"isRestricted":false,"tags":[""]}},"inputMetadata":{},"telemetryData":{"connectorKey":"uipath-uipath-dataservice","connectorName":"UiPath Data Fabric","operationType":"retrieve","objectName":"GetEntityRecordByIdCurated","objectDisplayName":"Get Entity Record by ID","primaryKeyName":""},"bindings":[]}]]></uipath:input>
+            <uipath:input name="activityConfigurationVersion" type="string" value="v2" />
+          </uipath:context>
+          <uipath:input name="pathParameters" type="json" target="pathParameters"><![CDATA[{"entityName":"DPDPOC"}]]></uipath:input>
+          <uipath:input name="queryParameters" type="json" target="queryParameters"><![CDATA[{"recordId":"=Guid.Parse(vars.inRecordId)","expansionLevel":3}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response" />
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="id2" />
+          <uipath:output name="RecordOwner.Id" type="string" source="=response.RecordOwner.Id" var="recordOwnerId" />
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error6" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_UmnXHA</bpmn:incoming>
+      <bpmn:outgoing>edge_7vs8Ug</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_y76TLm" name="Download File from Record Field">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.badytqm2y" />
+            <uipath:input name="resourceKey" type="string" value="f37da6da-f786-40ab-878e-80fc7edfaaa4" />
+            <uipath:input name="folderKey" type="string" value="=bindings.bRtDomfTN" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/Attachment/{entityName}/DownloadFile" />
+            <uipath:input name="objectName" type="string" value="DownloadFileFromRecordFieldV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"activityPropertyConfiguration":{"configuration":"=jsonString:{\"essentialConfiguration\":{\"connectorVersion\":\"1.69.3\",\"executionType\":null,\"customFieldsRequestDetails\":{\"objectActionName\":\"GenerateSchema\",\"parameterValues\":[[\"entityName\",\"DPDPOC\"]]},\"instanceParameters\":{\"connectorKey\":\"uipath-uipath-dataservice\",\"objectName\":\"DownloadFileFromRecordFieldV2\",\"httpMethod\":\"POST\",\"activityType\":\"Curated\",\"version\":\"1.0.0\",\"supportsStreaming\":false,\"subType\":\"standard\"},\"objectName\":\"DownloadFileFromRecordFieldV2\",\"operation\":\"retrieve\",\"packageVersion\":\"1.0.0\",\"httpMethod\":\"POST\",\"path\":\"/v2/Attachment/{entityName}/DownloadFile\",\"unifiedTypesCompatible\":true},\"optionalConfiguration\":{\"_textBlocks\":[{\"name\":\"schemaAPIErrorMessage\",\"text\":\"Could not fetch file type fields for the chosen entity\",\"severity\":\"error\"}],\"objectActions\":[{\"actionType\":\"api\",\"rules\":[{\"type\":\"path\",\"refFieldName\":\"entityName\",\"refFieldValues\":[\"*\"],\"isCleared\":false,\"isVariable\":false}],\"name\":\"GenerateSchema\",\"apiConfiguration\":{\"url\":\"/standard-objects/{entityName}/DownloadFile/metadata\",\"method\":\"GET\"},\"onSuccess\":{\"type\":\"remap\",\"remapConfiguration\":{\"input\":\"replace\",\"output\":\"replace\"}},\"onFailure\":{\"type\":\"remap\",\"remapConfiguration\":{\"input\":\"noop\",\"output\":\"noop\"},\"actions\":[{\"actionType\":\"showMessages\",\"refFieldName\":\"entityName\",\"messages\":[\"schemaAPIErrorMessage\"]}]}},{\"actionType\":\"reset\",\"rules\":[{\"type\":\"path\",\"refFieldName\":\"entityName\",\"isCleared\":true,\"isVariable\":false}],\"name\":\"ClearContent\"}],\"connectorName\":\"UiPath Data Fabric\",\"maxPageSize\":null,\"jobArguments\":null,\"isAutopilotInvalidConfig\":false,\"additionalHeaders\":null,\"cachedLookupValues\":[[\"entityName\",[{\"id\":\"DPDPOC\",\"displayColumns\":[\"DPDPOC\"],\"stringFormatDisplayColumns\":\"\"}]]],\"cachedBrowserItems\":[],\"cachedPropertyMappings\":[[\"recordId\",{\"mappingType\":\"CustomValue\",\"displayName\":\"Guid.Parse(vars.inRecordId)\",\"iconSrc\":\"data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cpath%20d%3D%22M10.9489%2011.8254L12.194%207.57117L13.6929%207.5718L14.0652%206.49434H12.5223C12.9621%204.94133%2013.544%203.80541%2014.2675%203.0872C14.7073%202.639%2015.1366%202.41489%2015.555%202.41489C15.64%202.41489%2015.7093%202.43658%2015.7624%202.47933C15.8158%202.52207%2015.8423%202.57739%2015.8423%202.64497C15.8423%202.70626%2015.7838%202.82318%2015.6669%202.9948C15.5499%203.16672%2015.4914%203.32954%2015.4914%203.48292C15.4914%203.69791%2015.5837%203.8821%2015.7682%204.03548C15.9527%204.18887%2016.1869%204.26556%2016.4706%204.26556C16.7753%204.26556%2017.031%204.17189%2017.2366%203.98456C17.4425%203.79723%2017.5453%203.54421%2017.5453%203.22487C17.5453%202.86247%2017.3913%202.56796%2017.0826%202.34071C16.7739%202.11378%2016.2792%202%2015.5982%202C14.534%202%2013.5694%202.27031%2012.7039%202.8103C11.8384%203.35028%2011.0154%204.24356%2010.2352%205.4898C9.96575%205.91947%209.71042%206.19575%209.46926%206.31864C9.2281%206.44154%208.84166%206.5%208.30957%206.49371L7.95836%207.57117H9.4373L7.26647%2014.9286C6.90473%2016.1381%206.6603%2016.8839%206.53245%2017.1662C6.34831%2017.5776%206.06829%2017.9274%205.69201%2018.216C5.5431%2018.3326%205.36223%2018.391%205.1494%2018.391C5.09274%2018.391%205.04298%2018.376%205.00049%2018.3451L4.94746%2018.2807C4.94746%2018.2499%205.00049%2018.1871%205.1069%2018.0918C5.21332%2017.9963%205.26635%2017.8507%205.26635%2017.6543C5.26635%2017.4396%205.181%2017.2614%205.01102%2017.1203C4.84104%2016.9792%204.59625%2016.9084%204.277%2016.9084C3.89383%2016.9084%203.58547%2017.0005%203.35121%2017.1847C3.11695%2017.3689%203%2017.5867%203%2017.8385C3%2018.1085%203.14201%2018.3433%203.42567%2018.5429C3.70932%2018.7421%204.15279%2018.8421%204.75569%2018.8421C5.71344%2018.8421%206.56296%2018.6258%207.30424%2018.193C8.04553%2017.7602%208.69275%2017.0926%209.24626%2016.1902C9.79977%2015.2878%2010.3671%2013.8329%2010.9489%2011.8254Z%22%20fill%3D%22currentColor%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M14.6885%2013.5789L10.9581%2014.108L10.8826%2014.4433C11.1606%2014.3964%2011.3959%2014.3729%2011.5882%2014.3729C11.9589%2014.3729%2012.2653%2014.505%2012.5076%2014.7696C12.8925%2015.181%2013.4269%2016.4331%2014.111%2018.5258C13.5765%2019.1193%2013.2095%2019.5076%2013.0099%2019.6897C12.682%2019.9834%2012.4113%2020.1745%2012.1975%2020.2627C12.0337%2020.3335%2011.8483%2020.3687%2011.6418%2020.3687C11.4853%2020.3687%2011.2288%2020.2982%2010.8724%2020.1571C10.6302%2020.0629%2010.4127%2020.0159%2010.2205%2020.0159C9.85709%2020.0159%209.55793%2020.1128%209.32261%2020.307C9.0873%2020.5011%208.96982%2020.7479%208.96982%2021.0477C8.96982%2021.3297%209.07854%2021.559%209.29598%2021.7354C9.51342%2021.9118%209.80747%2022%2010.1778%2022C10.5342%2022%2010.8695%2021.938%2011.1829%2021.8146C11.4963%2021.6912%2011.8896%2021.4281%2012.3638%2021.0254C12.8377%2020.623%2013.4915%2019.9834%2014.3252%2019.1076C14.6458%2019.9425%2014.9235%2020.5493%2015.1588%2020.9285C15.3941%2021.3077%2015.6626%2021.581%2015.9658%2021.7486C16.2686%2021.9163%2016.648%2022%2017.1041%2022C17.5459%2022%2017.9946%2021.8678%2018.4506%2021.6033C19.0493%2021.2626%2019.6619%2020.6745%2020.289%2019.8399L19.9041%2019.6547C19.4769%2020.1484%2019.1595%2020.4572%2018.953%2020.5806C18.8177%2020.657%2018.6575%2020.6952%2018.4722%2020.6952C18.2514%2020.6952%2018.034%2020.5806%2017.8202%2020.3512C17.4568%2019.9633%2016.9724%2018.8873%2016.3667%2017.1238C16.9081%2016.3362%2017.3642%2015.8218%2017.7348%2015.5807C18.0055%2015.4044%2018.2908%2015.3162%2018.59%2015.3162C18.7042%2015.3162%2018.9089%2015.3502%2019.2047%2015.4176C19.4999%2015.4853%2019.7622%2015.519%2019.9902%2015.519C20.3036%2015.519%2020.5656%2015.4293%2020.7757%2015.2499C20.9855%2015.0706%2021.0909%2014.84%2021.0909%2014.5577C21.0909%2014.2579%2020.9855%2014.0199%2020.7757%2013.8435C20.5652%2013.6671%2020.2642%2013.5789%2019.8724%2013.5789C19.5232%2013.5789%2019.1938%2013.6481%2018.8837%2013.786C18.574%2013.9241%2018.1803%2014.2227%2017.7027%2014.6811C17.3463%2015.0221%2016.8191%2015.6186%2016.1208%2016.471C15.8428%2015.4188%2015.3653%2014.4551%2014.6885%2013.5789Z%22%20fill%3D%22currentColor%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E\"}]],\"primaryKeys\":[],\"objectDisplayName\":\"Download File from Record Field\",\"baseObject\":null,\"eventMode\":null,\"eventOperation\":null,\"language\":\"en-US\",\"hasBreakingChanges\":false,\"fieldsContainer\":{\"outputTypeDefinition\":\"{\\\"Response\\\":octet-stream}\",\"outputJsonSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"Response\":{\"title\":\"Response\",\"$ref\":\"#/definitions/Response\"}},\"definitions\":{\"Response\":{\"type\":\"object\",\"properties\":{}}}},\"hasFileOutput\":true,\"populateOutputFields\":true,\"inputFields\":[{\"typeScriptDefinition\":null,\"id\":\"entityName\",\"name\":\"entityName\",\"displayName\":\"Entity\",\"description\":\"The entity name.\",\"type\":\"string\",\"sortOrder\":1,\"primaryKey\":false,\"lookup\":{\"objectName\":\"system\",\"lookupNames\":[\"displayName\"],\"lookupValue\":\"name\",\"path\":\"/standard-objects-hybrid\"},\"design\":{\"loadByDefault\":true,\"isMultiSelect\":false,\"enableUserOverride\":false,\"isHidden\":false,\"position\":\"primary\",\"validation\":false},\"fieldActions\":[],\"searchable\":false,\"searchableOperators\":null,\"searchableNames\":null,\"required\":true,\"request\":true,\"response\":false,\"responseCurated\":false,\"fieldLocation\":\"path\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":true,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null},{\"typeScriptDefinition\":null,\"id\":\"_fieldName\",\"name\":\"_fieldName\",\"displayName\":\"Field\",\"type\":\"string\",\"sortOrder\":2,\"primaryKey\":false,\"enum\":[{\"name\":\"InvoiceRecipt\",\"value\":\"InvoiceRecipt\"}],\"design\":{\"isHidden\":false,\"position\":\"primary\"},\"fieldActions\":null,\"searchable\":false,\"searchableJoins\":null,\"required\":true,\"request\":true,\"response\":false,\"responseCurated\":false,\"fieldLocation\":\"body\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":false,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null},{\"typeScriptDefinition\":null,\"id\":\"recordId\",\"name\":\"recordId\",\"displayName\":\"Record ID\",\"description\":\"Enter record ID to download the file from\",\"type\":\"string\",\"sortOrder\":3,\"primaryKey\":false,\"design\":{\"loadByDefault\":false,\"isMultiSelect\":false,\"enableUserOverride\":false,\"isHidden\":false,\"position\":\"primary\",\"validation\":false},\"fieldActions\":null,\"searchable\":false,\"searchableOperators\":null,\"searchableNames\":null,\"required\":true,\"request\":true,\"response\":false,\"responseCurated\":false,\"fieldLocation\":\"query\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":false,\"isMethodParameter\":true,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"String\",\"assemblyQualifiedName\":\"String\",\"isValueType\":true},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null}],\"outputFields\":[{\"typeScriptDefinition\":\"{ \\\"ID\\\": string; \\\"FullName\\\"?: string; \\\"MimeType\\\"?: string; \\\"Metadata\\\"?: Record<string, unknown>; }\",\"id\":\"Response\",\"name\":\"Response\",\"displayName\":\"File resource\",\"description\":\"Downloaded file \",\"type\":\"octet-stream\",\"sortOrder\":4,\"primaryKey\":false,\"fieldActions\":null,\"searchable\":false,\"searchableJoins\":null,\"required\":false,\"request\":true,\"response\":true,\"responseCurated\":true,\"fieldLocation\":\"output\",\"onCanvas\":null,\"isJitField\":false,\"isFieldActionParent\":false,\"isMainResponseField\":true,\"isMethodParameter\":false,\"isBackgroundField\":false,\"filterTree\":null,\"filterNeedsRefresh\":null,\"arrayInputPaths\":null,\"clrType\":{\"_elementType\":null,\"_isNullable\":false,\"isArray\":false,\"genericTypeArguments\":[],\"fullName\":null,\"name\":\"IResource\",\"assemblyQualifiedName\":\"IResource\",\"isValueType\":false},\"forceExpressionEditor\":false,\"requiredGroups\":null,\"disableExpressions\":false,\"backingField\":null,\"searchableDisplayName\":null,\"selectedResourceId\":null}],\"jitTypeNeedsRefresh\":false,\"jitInputField\":null,\"inputMode\":null,\"searchableFields\":[],\"hasUnifiedTypes\":false,\"jitTypeHash\":null}}}","uiPathActivityTypeId":"959ed8ed-4af5-3c7f-92e2-43c6b6c23b66","errorState":{"issues":[]}},"activityMetadata":{"activity":{"isAppActivity":false,"packageId":72495,"svgIconUrl":"icons/98381fa079bbcf73264f551006d6ef7580fb53992f3d9f94361eb5d9e06040cb.svg","displayName":"Download File from Record Field","assemblyQualifiedName":"UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.27.0.0, Culture=neutral, PublicKeyToken=null","description":"Download a file from a specified field of an entity record in UiPath Data Fabric.","category":"UiPath Data Fabric","activityColor":"#E56D5C","configuration":{"connectorKey":"uipath-uipath-dataservice","objectName":"DownloadFileFromRecordFieldV2","httpMethod":"POST","activityType":"Curated","version":"1.0.0","supportsStreaming":false,"subType":"standard"},"uiPathActivityTypeId":"959ed8ed-4af5-3c7f-92e2-43c6b6c23b66","isExperimental":false,"helpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-uipath-dataservice-Download-File-From-Record-Field","isEnabled":true,"targetPlatform":"CrossPlatform","isAdvanced":false,"isRestricted":false,"tags":[""]}},"inputMetadata":{},"telemetryData":{"connectorKey":"uipath-uipath-dataservice","connectorName":"UiPath Data Fabric","operationType":"retrieve","objectName":"DownloadFileFromRecordFieldV2","objectDisplayName":"Download File from Record Field","primaryKeyName":""},"bindings":[]}]]></uipath:input>
+            <uipath:input name="activityConfigurationVersion" type="string" value="v2" />
+          </uipath:context>
+          <uipath:input name="pathParameters" type="json" target="pathParameters"><![CDATA[{"entityName":"DPDPOC"}]]></uipath:input>
+          <uipath:input name="queryParameters" type="json" target="queryParameters"><![CDATA[{"recordId":"=Guid.Parse(vars.inRecordId)"}]]></uipath:input>
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"_fieldName":"InvoiceRecipt"}]]></uipath:input>
+          <uipath:output name="response" type="file" source="=response" var="response3" target="=orchestrator.JobAttachments" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_0Eua22-Activity_y76TLm</bpmn:incoming>
+      <bpmn:outgoing>edge_v2PXzE</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sequenceFlow id="edge_UmnXHA" sourceRef="Event_start" targetRef="Activity_sNRNNt" />
+    <bpmn:sequenceFlow id="edge_dRmY7p" name="Attachment is Missing" sourceRef="Gateway_0Eua22" targetRef="Activity_setNoInvoice">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.response.InvoiceRecipt === null || vars.response.InvoiceRecipt === undefined</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_HBr2gT" sourceRef="Activity_CyTQFO" targetRef="Activity_CV3Wcf" />
+    <bpmn:sequenceFlow id="edge_setNoInvoice-CV3Wcf" sourceRef="Activity_setNoInvoice" targetRef="Activity_CV3Wcf" />
+    <bpmn:sequenceFlow id="edge_5nc4vu" sourceRef="Activity_CV3Wcf" targetRef="Activity_5a49Ni" />
+    <bpmn:association id="edge_Activity_CyTQFO-Text_YCgdhf" sourceRef="Activity_CyTQFO" targetRef="Text_YCgdhf" />
+    <bpmn:association id="edge_Activity_CV3Wcf-Text_xpHVbR" sourceRef="Activity_CV3Wcf" targetRef="Text_xpHVbR" />
+    <bpmn:association id="edge_Activity_5a49Ni-Text_irfW9n" sourceRef="Activity_5a49Ni" targetRef="Text_irfW9n" />
+    <bpmn:sequenceFlow id="edge_jcrw50" sourceRef="Activity_5a49Ni" targetRef="Activity_d2mGAD" />
+    <bpmn:sequenceFlow id="edge_Activity_saveDF-Event_SrMwa9" sourceRef="Activity_saveDF" targetRef="Event_SrMwa9" />
+    <bpmn:sequenceFlow id="edge_Activity_d2mGAD-Activity_saveDF" sourceRef="Activity_d2mGAD" targetRef="Activity_saveDF" />
+    <bpmn:association id="edge_Activity_d2mGAD-Text_rmBJiT" sourceRef="Activity_d2mGAD" targetRef="Text_rmBJiT" />
+    <bpmn:sequenceFlow id="edge_7vs8Ug" sourceRef="Activity_sNRNNt" targetRef="Gateway_0Eua22" />
+    <bpmn:sequenceFlow id="edge_Gateway_0Eua22-Activity_y76TLm" name="Attachment Present" sourceRef="Gateway_0Eua22" targetRef="Activity_y76TLm">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.response &amp;&amp; vars.response.InvoiceRecipt &amp;&amp; vars.response.InvoiceRecipt.Name &amp;&amp; vars.response.InvoiceRecipt.Name.trim() !== ''</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_v2PXzE" sourceRef="Activity_y76TLm" targetRef="Activity_CyTQFO" />
+    <bpmn:textAnnotation id="Text_YCgdhf">
+      <bpmn:text>Check attached document</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_xpHVbR">
+      <bpmn:text>Analyze Form  Entry Data</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_irfW9n">
+      <bpmn:text>Anayzle declared service prices in region</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_rmBJiT">
+      <bpmn:text>Analysie whole dataset</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="S_Event_start" bpmnElement="Event_start">
+        <dc:Bounds x="176" y="198" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="176" y="239" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_0Eua22" bpmnElement="Gateway_0Eua22">
+        <dc:Bounds x="464" y="191" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="464" y="246" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_CyTQFO" bpmnElement="Activity_CyTQFO">
+        <dc:Bounds x="720" y="176" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="720" y="261" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_setNoInvoice" bpmnElement="Activity_setNoInvoice">
+        <dc:Bounds x="560" y="322.8524843921977" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="560" y="407.8524843921977" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_CV3Wcf" bpmnElement="Activity_CV3Wcf">
+        <dc:Bounds x="720" y="322.8524843921977" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="720" y="407.8524843921977" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_5a49Ni" bpmnElement="Activity_5a49Ni">
+        <dc:Bounds x="924.3532166224905" y="322.8524843921977" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="924.3532166224905" y="407.8524843921977" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_YCgdhf" bpmnElement="Text_YCgdhf">
+        <dc:Bounds x="720.3315935537389" y="30.39157650938825" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="720.3315935537389" y="115.39157650938824" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_xpHVbR" bpmnElement="Text_xpHVbR">
+        <dc:Bounds x="716.6423926837161" y="470.33974181369314" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="716.6423926837161" y="555.3397418136931" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_irfW9n" bpmnElement="Text_irfW9n">
+        <dc:Bounds x="922.0182811690671" y="472.22473093840995" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="922.0182811690671" y="557.22473093841" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_d2mGAD" bpmnElement="Activity_d2mGAD">
+        <dc:Bounds x="1142.9742982056277" y="322.8524843921977" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1142.9742982056277" y="407.8524843921977" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_saveDF" bpmnElement="Activity_saveDF">
+        <dc:Bounds x="1290" y="322.8524843921977" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Event_SrMwa9" bpmnElement="Event_SrMwa9">
+        <dc:Bounds x="1630" y="344.8524843921977" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1290.9742982056277" y="385.8524843921977" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_rmBJiT" bpmnElement="Text_rmBJiT">
+        <dc:Bounds x="1141.9742982056277" y="179.8524843921977" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1141.9742982056277" y="264.8524843921977" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_sNRNNt" bpmnElement="Activity_sNRNNt">
+        <dc:Bounds x="304" y="176" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="304" y="261" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_y76TLm" bpmnElement="Activity_y76TLm">
+        <dc:Bounds x="560" y="176" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="560" y="261" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_UmnXHA" bpmnElement="edge_UmnXHA">
+        <di:waypoint x="212" y="216" />
+        <di:waypoint x="304" y="216" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_dRmY7p" bpmnElement="edge_dRmY7p">
+        <di:waypoint x="489" y="241" />
+        <di:waypoint x="489" y="362.8524843921977" />
+        <di:waypoint x="560" y="362.8524843921977" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_setNoInvoice-CV3Wcf" bpmnElement="edge_setNoInvoice-CV3Wcf">
+        <di:waypoint x="660" y="362.8524843921977" />
+        <di:waypoint x="720" y="362.8524843921977" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_HBr2gT" bpmnElement="edge_HBr2gT">
+        <di:waypoint x="770" y="256" />
+        <di:waypoint x="770" y="322.8524843921977" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_5nc4vu" bpmnElement="edge_5nc4vu">
+        <di:waypoint x="820" y="362.8524843921977" />
+        <di:waypoint x="924.3532166224905" y="362.8524843921977" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_CyTQFO-Text_YCgdhf" bpmnElement="edge_Activity_CyTQFO-Text_YCgdhf">
+        <di:waypoint x="770.091091860152" y="176" />
+        <di:waypoint x="770.2405016935869" y="110.39157650938824" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_CV3Wcf-Text_xpHVbR" bpmnElement="edge_Activity_CV3Wcf-Text_xpHVbR">
+        <di:waypoint x="769.0893837542349" y="402.8524843921977" />
+        <di:waypoint x="767.5530089294813" y="470.33974181369314" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_5a49Ni-Text_irfW9n" bpmnElement="edge_Activity_5a49Ni-Text_irfW9n">
+        <di:waypoint x="973.7279504147681" y="402.8524843921977" />
+        <di:waypoint x="972.6435473767896" y="472.22473093840995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_jcrw50" bpmnElement="edge_jcrw50">
+        <di:waypoint x="1024.3532166224904" y="362.8524843921977" />
+        <di:waypoint x="1142.9742982056277" y="362.8524843921977" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_d2mGAD-Activity_saveDF" bpmnElement="edge_Activity_d2mGAD-Activity_saveDF">
+        <di:waypoint x="1242.9742982056277" y="362.8524843921977" />
+        <di:waypoint x="1290" y="362.8524843921977" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_saveDF-Event_SrMwa9" bpmnElement="edge_Activity_saveDF-Event_SrMwa9">
+        <di:waypoint x="1390" y="362.8524843921977" />
+        <di:waypoint x="1450" y="362.8524843921977" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_d2mGAD-Text_rmBJiT" bpmnElement="edge_Activity_d2mGAD-Text_rmBJiT">
+        <di:waypoint x="1192.6945779259074" y="322.8524843921977" />
+        <di:waypoint x="1192.254018485348" y="259.8524843921977" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_7vs8Ug" bpmnElement="edge_7vs8Ug">
+        <di:waypoint x="404" y="216" />
+        <di:waypoint x="464" y="216" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_0Eua22-Activity_y76TLm" bpmnElement="edge_Gateway_0Eua22-Activity_y76TLm">
+        <di:waypoint x="514" y="216" />
+        <di:waypoint x="560" y="216" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_v2PXzE" bpmnElement="edge_v2PXzE">
+        <di:waypoint x="660" y="216" />
+        <di:waypoint x="720" y="216" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

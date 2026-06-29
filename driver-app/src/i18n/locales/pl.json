@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "code": "pl",
+    "name": "Polish",
+    "nativeName": "Polski"
+  },
+  "strings": {
+    "common": {
+      "save": "Zapisz",
+      "cancel": "Anuluj",
+      "close": "Zamknij",
+      "refresh": "Odśwież",
+      "loading": "Ładowanie…",
+      "error": "Błąd",
+      "select": "— wybierz —",
+      "dash": "—",
+      "required": "*"
+    },
+    "settings": {
+      "title": "Ustawienia",
+      "language": "Język interfejsu",
+      "languageHint": "Wybierz język lub dodaj własny plik JSON (UTF-8).",
+      "upload": "Dodaj język z pliku",
+      "uploadHint": "Jeden plik JSON na język (meta + strings). Po dodaniu język pojawi się na liście.",
+      "removeCustom": "Usuń",
+      "importSuccess": "Dodano język: {name}",
+      "importError": "Nie udało się wczytać pliku językowego.",
+      "builtin": "wbudowany",
+      "custom": "własny",
+      "download": "Pobierz",
+      "edit": "Edytuj",
+      "downloadCurrent": "Pobierz bieżący język (JSON)",
+      "editCurrent": "Edytuj bieżący język",
+      "editorTitle": "Edycja języka: {code}",
+      "editorHint": "Zmień teksty w JSON (UTF-8). Po zapisie interfejs odświeży się automatycznie. Edycja języka wbudowanego zapisuje lokalną kopię w przeglądarce.",
+      "saveAndApply": "Zapisz i odśwież interfejs",
+      "saveSuccess": "Zapisano język {code} — interfejs został zaktualizowany.",
+      "saveError": "Nie udało się zapisać pliku językowego."
+    },
+    "brand": {
+      "express": "EXPRESS"
+    },
+    "app": {
+      "title": "Driver Expense Manager",
+      "subtitle": "Zgłaszanie kosztów floty",
+      "badge": "Enterprise · Data Fabric",
+      "footer": "Xelto Express · Driver Expense Manager · UiPath Coded Web App",
+      "entity": "Encja: DPD_POC"
+    },
+    "banner": {
+      "ctxError": "Nie udało się załadować encji DPD_POC: {error}",
+      "correctionMode": "Tryb poprawki zgłoszenia — edycja odblokowana dla rekordu {id}",
+      "notification": "Nowa wiadomość od Fleet Managera — otwórz powiadomienie i popraw zgłoszenie {id}",
+      "submitSuccessWithInvoice": "Zgłoszenie zapisane (ID: {id}). Faktura została dołączona.",
+      "submitSuccess": "Zgłoszenie zapisane (ID: {id}).",
+      "correctionSaved": "Poprawka zapisana."
+    },
+    "form": {
+      "panelTitle": "Nowe zgłoszenie kosztu",
+      "panelSub": "Wypełnij formularz i dołącz fakturę — rekord trafi do DPD_POC do weryfikacji przez managera floty.",
+      "successTitle": "Zgłoszenie przyjęte",
+      "successRecord": "Numer rekordu: {id}",
+      "sectionVehicle": "Pojazd",
+      "sectionInvoice": "Dane faktury",
+      "sectionService": "Szczegóły usługi",
+      "sectionAttachment": "Załącznik",
+      "carRegistration": "Numer rejestracyjny",
+      "carRegistrationHint": "Np. WA 12345",
+      "carRegistrationPlaceholder": "WA 12345",
+      "companyName": "Nazwa firmy",
+      "companyPlaceholder": "Nazwa wystawcy faktury",
+      "taxId": "NIP",
+      "taxIdHint": "10 cyfr",
+      "serviceName": "Nazwa usługi",
+      "serviceNamePlaceholder": "Np. Tankowanie, myjnia",
+      "serviceType": "Typ usługi",
+      "serviceDescription": "Opis usługi",
+      "serviceDescriptionHint": "Opcjonalny opis dla managera floty",
+      "serviceDescriptionPlaceholder": "Krótki opis wykonanej usługi…",
+      "netPrice": "Kwota netto (PLN)",
+      "netPricePlaceholder": "0,00",
+      "invoiceFile": "Faktura / paragon",
+      "invoiceFileHint": "PDF, JPG lub PNG — max. 10 MB",
+      "filePlaceholder": "Przeciągnij plik lub kliknij, aby wybrać",
+      "resetCreate": "Wyczyść formularz",
+      "resetEdit": "Cofnij zmiany",
+      "submitCreate": "Wyślij zgłoszenie",
+      "submitEdit": "Zapisz poprawkę",
+      "submitting": "Zapisywanie…"
+    },
+    "tips": {
+      "title": "Wskazówki",
+      "item1": "Dołącz czytelną fakturę lub paragon (PDF zalecany).",
+      "item2": "NIP powinien odpowiadać wystawcy dokumentu.",
+      "item3": "Powiadomienia pokazują wiadomości i prośby o poprawkę od Fleet Managera.",
+      "item4": "Po poprawie zgłoszenia status zmienia się na Driver Corrected — manager zobaczy to w Fleet Manager.",
+      "item5": "Archiwum pokazuje statusy: Pending (niebieski), Flagged (żółty), Approved (zielony), Rejected (czerwony), Fraud (ciemny + tag).",
+      "item6": "Język interfejsu: kliknij ⚙ Ustawienia (góra po prawej) — PL/EN lub wgraj własny plik JSON."
+    },
+    "notifications": {
+      "title": "Powiadomienia",
+      "subtitleAll": "Wiadomości i prośby o poprawkę od managera floty",
+      "subtitleFiltered": "Prośby o poprawkę (wszystkie pojazdy) oraz wiadomości dla {registration}",
+      "collapse": "Zwiń powiadomienia",
+      "expand": "Rozwiń powiadomienia",
+      "loading": "Ładowanie powiadomień…",
+      "empty": "Brak otwartych wiadomości od managera floty.",
+      "typeCorrection": "Poprawka zgłoszenia",
+      "typeInfo": "Wiadomość",
+      "actionCorrection": "Kliknij, aby poprawić zgłoszenie",
+      "actionInfo": "Kliknij, aby zobaczyć zgłoszenie",
+      "defaultCorrection": "Fleet Manager poprosił o poprawę tego zgłoszenia.",
+      "defaultInfo": "Masz wiadomość od managera floty."
+    },
+    "archive": {
+      "title": "Archiwum zgłoszeń",
+      "subtitle": "Historia zgłoszeń kosztów — kliknij kartę, aby zobaczyć szczegóły",
+      "subtitleFiltered": "Filtrowane po rejestracji: {registration}",
+      "searchPlaceholder": "Szukaj po usłudze, firmie, NIP, ID…",
+      "collapse": "Zwiń archiwum",
+      "expand": "Rozwiń archiwum",
+      "loading": "Ładowanie archiwum…",
+      "empty": "Brak zgłoszeń w archiwum.",
+      "emptyFiltered": "Brak zgłoszeń dla tej rejestracji.",
+      "showMore": "Pokaż więcej ({count})",
+      "correctionHint": "Wymagana poprawka — kliknij, aby edytować",
+      "recordId": "ID: {id}",
+      "filters": "Filtruj status",
+      "clearFilters": "Wyczyść filtry ({count})",
+      "searchLabel": "Szukaj w archiwum",
+      "clearSearch": "Wyczyść",
+      "noResults": "Brak wyników dla wybranych filtrów.",
+      "showMoreRemaining": "Pokaż więcej ({count} pozostało)",
+      "subtitleFilteredLong": "Historia kosztów pojazdu {registration}",
+      "subtitleAllLong": "Wszystkie zgłoszenia z Data Fabric — statusy kolorami zgodnie z Fleet Manager"
+    },
+    "status": {
+      "pending": "Pending",
+      "flagged": "Flagged",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "fraud": "Fraud",
+      "fraudTag": "FRAUD"
+    },
+    "modal": {
+      "detailsTitle": "Szczegóły zgłoszenia",
+      "editTitle": "Popraw zgłoszenie",
+      "correctionBanner": "Tryb poprawki — Fleet Manager poprosił o korektę tego zgłoszenia.",
+      "close": "Zamknij",
+      "cancel": "Anuluj",
+      "fields": {
+        "carRegistration": "Rejestracja",
+        "companyName": "Firma",
+        "taxId": "NIP",
+        "serviceName": "Usługa",
+        "serviceDescription": "Opis usługi",
+        "netPrice": "Kwota netto",
+        "status": "Status",
+        "date": "Data",
+        "recordId": "ID rekordu"
+      }
+    },
+    "attachment": {
+      "title": "Załącznik",
+      "loading": "Ładowanie podglądu…",
+      "missing": "Brak załącznika.",
+      "download": "Pobierz"
+    },
+    "auth": {
+      "title": "Driver Expense Manager",
+      "subtitle": "Zaloguj się kontem UiPath, aby zgłaszać koszty floty.",
+      "login": "Zaloguj przez UiPath",
+      "loggingIn": "Logowanie…",
+      "redirectUri": "Redirect URI (OAuth)",
+      "oauthError": "Błąd logowania OAuth",
+      "dismiss": "Zamknij komunikat",
+      "configMissing": "Brak konfiguracji OAuth w buildzie",
+      "stagingPortal": "Portal staging"
+    }
+  }
+}

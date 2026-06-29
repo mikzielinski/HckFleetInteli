@@ -1,0 +1,74 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "1b276555-bec8-421b-ad71-ac4c0f80bf6b",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "RelatedCostRecordID": {
+            "type": "string",
+            "description": "value of recordId"
+          },
+          "FlagType": {
+            "type": "string",
+            "description": "\"Fraud\" if AUTO-REJECT, \"Review\" if MANUAL-REVIEW"
+          },
+          "FlagStatus": {
+            "type": "string",
+            "description": "\"Open\"",
+            "x-default-expression": "\"Open\"",
+            "default": "Open"
+          },
+          "Severity": {
+            "type": "string",
+            "description": "value of riskLevel (critical/high/medium)"
+          },
+          "AIConfidenceScore": {
+            "type": "string",
+            "description": "value of combinedScore as string"
+          },
+          "Description": {
+            "type": "string",
+            "description": "value of fleetManagerNote"
+          },
+          "AssignedTo": {
+            "type": "string",
+            "x-default-expression": "\"Fleet Manager\"",
+            "default": "Fleet Manager"
+          },
+          "FilagedatDate": {
+            "type": "string",
+            "description": "Today's date in YYYY-MM-DD format"
+          },
+          "FlagID": {
+            "type": "string"
+          },
+          "recordID": {
+            "type": "string",
+            "description": "Main cost record ID cfrom DPDPOC"
+          },
+          "CarRegistraction": {
+            "type": "string",
+            "description": "The actual vehicle registration number from the expense submission,  e.g. WR145DPD. Pass the real value, not a placeholder."
+          },
+          "RequiresAction": {
+            "type": "string",
+            "description": "One concrete action sentence for the Fleet Manager describing  the immediate next step required, based on the primary detected  anomaly. Example: \"Contact driver and request corrected invoice  matching the declared service type.\""
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "CreatedRecordID": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

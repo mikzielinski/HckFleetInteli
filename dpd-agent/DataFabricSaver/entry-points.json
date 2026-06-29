@@ -1,0 +1,138 @@
+{
+    "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+    "$id": "entry-points.json",
+    "entryPoints": [
+        {
+            "filePath": "agent",
+            "uniqueId": "4967adf4-f947-47dc-a5f5-ebd120bde8e3",
+            "type": "agent",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "recordId": {
+                        "description": "DPDPOC record GUID",
+                        "title": "Recordid",
+                        "type": "string"
+                    },
+                    "decision": {
+                        "description": "AUTO-APPROVE | AUTO-REJECT | MANUAL-REVIEW",
+                        "title": "Decision",
+                        "type": "string"
+                    },
+                    "combinedScore": {
+                        "default": "0",
+                        "title": "Combinedscore",
+                        "type": "string"
+                    },
+                    "riskLevel": {
+                        "default": "low",
+                        "title": "Risklevel",
+                        "type": "string"
+                    },
+                    "fleetManagerNote": {
+                        "default": "",
+                        "title": "Fleetmanagernote",
+                        "type": "string"
+                    },
+                    "carRegistrationNum": {
+                        "default": "",
+                        "title": "Carregistrationnum",
+                        "type": "string"
+                    },
+                    "validationStatus": {
+                        "default": "",
+                        "description": "Invoice validation status; no_attachment blocks AUTO-APPROVE save",
+                        "title": "Validationstatus",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "recordId",
+                    "decision"
+                ]
+            },
+            "output": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "title": "Success",
+                        "type": "boolean"
+                    },
+                    "pocUpdateTime": {
+                        "default": "",
+                        "title": "Pocupdatetime",
+                        "type": "string"
+                    },
+                    "flagRecordId": {
+                        "default": "",
+                        "title": "Flagrecordid",
+                        "type": "string"
+                    },
+                    "message": {
+                        "default": "",
+                        "title": "Message",
+                        "type": "string"
+                    },
+                    "appliedStatus": {
+                        "default": "",
+                        "description": "DPDPOC Status written after analysis (Rejected/Under Review/Approved)",
+                        "title": "Appliedstatus",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "success"
+                ]
+            },
+            "graph": {
+                "nodes": [
+                    {
+                        "id": "__start__",
+                        "name": "__start__",
+                        "type": "__start__",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "save",
+                        "name": "save",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "output",
+                        "name": "output",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "__end__",
+                        "name": "__end__",
+                        "type": "__end__",
+                        "subgraph": null,
+                        "metadata": {}
+                    }
+                ],
+                "edges": [
+                    {
+                        "source": "__start__",
+                        "target": "save",
+                        "label": null
+                    },
+                    {
+                        "source": "save",
+                        "target": "output",
+                        "label": null
+                    },
+                    {
+                        "source": "output",
+                        "target": "__end__",
+                        "label": null
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DataFabricSaver",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "d227619b-9163-41e8-abc9-ad3e73fea000",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "DataFabricSaver"
+    },
+    "locks": [],
+    "key": "331ec6e7-dce4-4a6a-8856-af993f196725",
+    "files": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "ixp",
+      "key": "InvoiceData",
+      "value": {
+        "name": {
+          "defaultValue": "InvoiceData",
+          "isExpression": false,
+          "displayName": "IXP project name"
+        },
+        "version": {
+          "defaultValue": "live",
+          "isExpression": false,
+          "displayName": "IXP project version"
+        }
+      },
+      "metadata": {
+        "bindingsVersion": "2.2"
+      }
+    }
+  ]
+}

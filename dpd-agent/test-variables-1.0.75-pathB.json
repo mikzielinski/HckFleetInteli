@@ -1,0 +1,453 @@
+﻿{
+  "Result": "Success",
+  "Code": "InstanceVariables",
+  "Data": {
+    "Elements": [
+      {
+        "ElementId": "Event_start",
+        "ElementRunId": "4e70d8dd-76a1-4089-acf6-c33a8db3bc95",
+        "IsMarker": false,
+        "Inputs": {},
+        "InputDefinitions": {},
+        "Outputs": {}
+      },
+      {
+        "ElementId": "Activity_sNRNNt",
+        "ElementRunId": "2c09c149-97a5-474d-8b26-1f8383557fc3",
+        "IsMarker": false,
+        "Inputs": {
+          "PathParameters": {
+            "EntityName": "DPDPOC"
+          },
+          "QueryParameters": {
+            "RecordId": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+            "ExpansionLevel": 3
+          }
+        },
+        "InputDefinitions": {},
+        "Outputs": {
+          "Response": {
+            "Status": "Pending",
+            "CreatedBy": {
+              "Type": 0,
+              "Email": "mikzielinski@gmail.com",
+              "IsActive": true,
+              "CreateTime": "2026-05-08T08:23:46.45+00:00",
+              "UpdateTime": "2026-05-08T08:23:46.45+00:00",
+              "Id": "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+              "Name": "Mikolaj Zieli\u0144ski"
+            },
+            "GrossPrice": 555.15,
+            "ServiceDescription": "Vehicle Repair reported during daily route operation.",
+            "Amount": "9",
+            "CreateTime": "2026-05-08T09:42:13.7883429+00:00",
+            "TaxID": "8943125541",
+            "CompanyName": "Quick Tire Service",
+            "UpdatedBy": {
+              "Type": 0,
+              "Email": "mikzielinski@gmail.com",
+              "IsActive": true,
+              "CreateTime": "2026-05-08T08:23:46.45+00:00",
+              "UpdateTime": "2026-05-08T08:23:46.45+00:00",
+              "Id": "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+              "Name": "Mikolaj Zieli\u0144ski"
+            },
+            "RecordOwner": {
+              "Type": 0,
+              "Email": "mikzielinski@gmail.com",
+              "IsActive": true,
+              "CreateTime": "2026-05-08T08:23:46.45+00:00",
+              "UpdateTime": "2026-05-08T08:23:46.45+00:00",
+              "Id": "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+              "Name": "Mikolaj Zieli\u0144ski"
+            },
+            "CarRegistration": "WR111DPD",
+            "NetPrice": "451.34",
+            "ServiceName": "Vehicle Repair",
+            "UpdateTime": "2026-06-15T09:26:57.1351953+00:00",
+            "Id": "eaf339f7-3815-4b97-b7fb-019e06f75842"
+          }
+        }
+      },
+      {
+        "ElementId": "Activity_setNoInvoice",
+        "ElementRunId": "8831c183-036c-443e-a30f-4af8100cf6a7",
+        "IsMarker": false,
+        "Inputs": {},
+        "InputDefinitions": {},
+        "Outputs": {}
+      },
+      {
+        "ElementId": "Activity_CV3Wcf",
+        "ElementRunId": "1885e40d-e8ed-45ef-b462-3a3b656e97d6",
+        "IsMarker": false,
+        "Inputs": {
+          "JobArguments": {
+            "JsonData": "{\"Status\":\"Pending\",\"CreatedBy\":{\"Type\":0,\"Email\":\"mikzielinski@gmail.com\",\"IsActive\":true,\"CreateTime\":\"2026-05-08T08:23:46.45+00:00\",\"UpdateTime\":\"2026-05-08T08:23:46.45+00:00\",\"Id\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Name\":\"Mikolaj Zieli\u0144ski\"},\"GrossPrice\":555.15,\"ServiceDescription\":\"Vehicle Repair reported during daily route operation.\",\"Amount\":\"9\",\"CreateTime\":\"2026-05-08T09:42:13.7883429+00:00\",\"TaxID\":\"8943125541\",\"CompanyName\":\"Quick Tire Service\",\"UpdatedBy\":{\"Type\":0,\"Email\":\"mikzielinski@gmail.com\",\"IsActive\":true,\"CreateTime\":\"2026-05-08T08:23:46.45+00:00\",\"UpdateTime\":\"2026-05-08T08:23:46.45+00:00\",\"Id\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Name\":\"Mikolaj Zieli\u0144ski\"},\"RecordOwner\":{\"Type\":0,\"Email\":\"mikzielinski@gmail.com\",\"IsActive\":true,\"CreateTime\":\"2026-05-08T08:23:46.45+00:00\",\"UpdateTime\":\"2026-05-08T08:23:46.45+00:00\",\"Id\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Name\":\"Mikolaj Zieli\u0144ski\"},\"CarRegistration\":\"WR111DPD\",\"NetPrice\":\"451.34\",\"ServiceName\":\"Vehicle Repair\",\"UpdateTime\":\"2026-06-15T09:26:57.1351953+00:00\",\"Id\":\"eaf339f7-3815-4b97-b7fb-019e06f75842\"}"
+          }
+        },
+        "InputDefinitions": {},
+        "Outputs": {
+          "AnomalyScore": "0",
+          "Id": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+          "Summary": "No metadata anomaly detected: Vehicle Repair amount and net price are within expected ranges, with no description or file-type issues; risk is low (score 0).",
+          "CarRegistrationNum": "WR111DPD",
+          "Amount": "9",
+          "NetPrice": "451.34",
+          "AnomalyRisk": "low",
+          "ServiceName": "Vehicle Repair"
+        }
+      },
+      {
+        "ElementId": "Activity_5a49Ni",
+        "ElementRunId": "27292137-55ac-4c7d-9e3d-7d1085d4b892",
+        "IsMarker": false,
+        "Inputs": {
+          "JobArguments": {
+            "ServiceName": "Vehicle Repair",
+            "ServiceAmount": "9",
+            "ServiceNetPrice": "451.34",
+            "ServiceAdress": "N/A",
+            "Id": "eaf339f7-3815-4b97-b7fb-019e06f75842"
+          }
+        },
+        "InputDefinitions": {},
+        "Outputs": {
+          "Summary": "Declared vehicle repair amount of 451.34 PLN could not be validated via web search results, so fallback market range was applied with no anomaly detected.",
+          "PriceAnomalySeverit": "none",
+          "MarketPriceMax": "3000",
+          "PriceAnomalyScore": "0",
+          "PriceDeviationPercent": "0"
+        }
+      },
+      {
+        "ElementId": "Activity_d2mGAD",
+        "ElementRunId": "24e07b9b-41d2-4202-ada1-9a08d2c3bc87",
+        "IsMarker": false,
+        "Inputs": {
+          "JobArguments": {
+            "IsValid": "false",
+            "ValidationStatus": "no_attachment",
+            "ValidationChecks": "[{\"name\":\"Document Presence\",\"status\":\"failed\",\"critical\":true,\"message\":\"No invoice file attachment on the expense record. Invoice validation was not performed.\"}]",
+            "InvoiceSummary": "No invoice attachment was provided on this expense record. Invoice document validation was skipped; decision relies on form metadata and price check.",
+            "InvoiceVendorAddress": "N/A",
+            "InvoiceVendorCity": "N/A",
+            "Id": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+            "ServiceName": "Vehicle Repair",
+            "NetPrice": "451.34",
+            "AnomalyRisk": "low",
+            "FormSummary": "No metadata anomaly detected: Vehicle Repair amount and net price are within expected ranges, with no description or file-type issues; risk is low (score 0).",
+            "PriceAnomalySeverity": "none",
+            "PriceDeviationPercent": "0",
+            "PriceAnomalyScore": "0",
+            "MarketPriceMax": "3000",
+            "PriceSummary": "Declared vehicle repair amount of 451.34 PLN could not be validated via web search results, so fallback market range was applied with no anomaly detected.",
+            "AnomalyScore": "0",
+            "CarRegistrationNum": "WR111DPD"
+          }
+        },
+        "InputDefinitions": {},
+        "Outputs": {
+          "RiskLevel": "low",
+          "RecordId": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+          "CombinedScore": "25",
+          "Decision": "AUTO-APPROVE",
+          "FleetManagerNote": "No invoice attachment was provided for this 451.34 PLN vehicle repair claim, so the decision is based on the submitted form and price check only. The declared amount shows no detected price deviation (0%) and the form analysis found no metadata anomalies. Request the missing invoice from the driver and approve only after document follow-up if required by policy.",
+          "Escalate": "false"
+        }
+      },
+      {
+        "ElementId": "Activity_saveDF",
+        "ElementRunId": "5931a713-6837-4c76-bbb6-6b65d6428614",
+        "IsMarker": false,
+        "Inputs": {
+          "JobArguments": {
+            "RecordId": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+            "Decision": "AUTO-APPROVE",
+            "CombinedScore": "25",
+            "RiskLevel": "low",
+            "FleetManagerNote": "No invoice attachment was provided for this 451.34 PLN vehicle repair claim, so the decision is based on the submitted form and price check only. The declared amount shows no detected price deviation (0%) and the form analysis found no metadata anomalies. Request the missing invoice from the driver and approve only after document follow-up if required by policy.",
+            "CarRegistrationNum": "WR111DPD"
+          }
+        },
+        "InputDefinitions": {},
+        "Outputs": {
+          "FlagRecordId": "",
+          "Message": "Saved to Data Fabric",
+          "PocUpdateTime": "2026-06-28T22:30:37.9396124+00:00",
+          "Success": true
+        }
+      },
+      {
+        "ElementId": "Event_SrMwa9",
+        "ElementRunId": "d4c5b472-e1c3-4178-9d05-8e1c549f57a8",
+        "IsMarker": false,
+        "Inputs": {},
+        "InputDefinitions": {},
+        "Outputs": {}
+      }
+    ],
+    "Globals": {
+      "AnomalyScore": "0",
+      "Summary2": "No metadata anomaly detected: Vehicle Repair amount and net price are within expected ranges, with no description or file-type issues; risk is low (score 0).",
+      "Id": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+      "Summary": "No invoice attachment was provided on this expense record. Invoice document validation was skipped; decision relies on form metadata and price check.",
+      "CarRegistrationNum": "WR111DPD",
+      "PriceAnomalySeverit": "none",
+      "InvoiceVendorAddress": "N/A",
+      "RiskLevel": "low",
+      "Error6": null,
+      "Id2": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+      "MarketPriceMax": "3000",
+      "RecordId": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+      "Amount": "9",
+      "CombinedScore": "25",
+      "InvoiceVendorCity": "N/A",
+      "Decision": "AUTO-APPROVE",
+      "UpdatedById": "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+      "ErrorSaveDF": null,
+      "Error3": null,
+      "IsValid": false,
+      "PriceAnomalyScore": "0",
+      "Error5": null,
+      "Error": null,
+      "Response3": null,
+      "SavePocUpdateTime": "2026-06-28T22:30:37.9396124+00:00",
+      "Summary3": "Declared vehicle repair amount of 451.34 PLN could not be validated via web search results, so fallback market range was applied with no anomaly detected.",
+      "SaveSuccess": true,
+      "PriceDeviationPercent": "0",
+      "ValidationStatus": "no_attachment",
+      "ValidationChecks": "[{\"name\":\"Document Presence\",\"status\":\"failed\",\"critical\":true,\"message\":\"No invoice file attachment on the expense record. Invoice validation was not performed.\"}]",
+      "CreatedById": "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+      "Error4": null,
+      "FleetManagerNote": "No invoice attachment was provided for this 451.34 PLN vehicle repair claim, so the decision is based on the submitted form and price check only. The declared amount shows no detected price deviation (0%) and the form analysis found no metadata anomalies. Request the missing invoice from the driver and approve only after document follow-up if required by policy.",
+      "SaveFlagRecordId": "",
+      "NetPrice": "451.34",
+      "Escalate": "false",
+      "InRecordId": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+      "AnomalyRisk": "low",
+      "Error2": null,
+      "Response": {
+        "Status": "Pending",
+        "CreatedBy": {
+          "Type": 0,
+          "Email": "mikzielinski@gmail.com",
+          "IsActive": true,
+          "CreateTime": "2026-05-08T08:23:46.45+00:00",
+          "UpdateTime": "2026-05-08T08:23:46.45+00:00",
+          "Id": "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+          "Name": "Mikolaj Zieli\u0144ski"
+        },
+        "GrossPrice": 555.15,
+        "ServiceDescription": "Vehicle Repair reported during daily route operation.",
+        "Amount": "9",
+        "CreateTime": "2026-05-08T09:42:13.7883429+00:00",
+        "TaxID": "8943125541",
+        "CompanyName": "Quick Tire Service",
+        "UpdatedBy": {
+          "Type": 0,
+          "Email": "mikzielinski@gmail.com",
+          "IsActive": true,
+          "CreateTime": "2026-05-08T08:23:46.45+00:00",
+          "UpdateTime": "2026-05-08T08:23:46.45+00:00",
+          "Id": "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+          "Name": "Mikolaj Zieli\u0144ski"
+        },
+        "RecordOwner": {
+          "Type": 0,
+          "Email": "mikzielinski@gmail.com",
+          "IsActive": true,
+          "CreateTime": "2026-05-08T08:23:46.45+00:00",
+          "UpdateTime": "2026-05-08T08:23:46.45+00:00",
+          "Id": "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+          "Name": "Mikolaj Zieli\u0144ski"
+        },
+        "CarRegistration": "WR111DPD",
+        "NetPrice": "451.34",
+        "ServiceName": "Vehicle Repair",
+        "UpdateTime": "2026-06-15T09:26:57.1351953+00:00",
+        "Id": "eaf339f7-3815-4b97-b7fb-019e06f75842"
+      },
+      "ServiceName": "Vehicle Repair",
+      "RecordOwnerId": "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+      "SaveMessage": "Saved to Data Fabric"
+    },
+    "InstanceId": "bfd0bf7d-80e1-46a0-b61a-3c08b5406160",
+    "WorkflowId": "bfd0bf7d-80e1-46a0-b61a-3c08b5406160/BpmnGenericWorkflow",
+    "ParentElementId": null,
+    "GlobalDefinitions": {
+      "AnomalyScore": {
+        "Name": "anomalyScore",
+        "Type": "string"
+      },
+      "Summary2": {
+        "Name": "summary",
+        "Type": "string"
+      },
+      "Id": {
+        "Name": "id",
+        "Type": "string"
+      },
+      "Summary": {
+        "Name": "summary",
+        "Type": "string"
+      },
+      "CarRegistrationNum": {
+        "Name": "carRegistrationNum",
+        "Type": "string"
+      },
+      "PriceAnomalySeverit": {
+        "Name": "priceAnomalySeverit",
+        "Type": "string"
+      },
+      "InvoiceVendorAddress": {
+        "Name": "invoiceVendorAddress",
+        "Type": "string"
+      },
+      "RiskLevel": {
+        "Name": "riskLevel",
+        "Type": "string"
+      },
+      "Error6": {
+        "Name": "Error",
+        "Type": "jsonSchema"
+      },
+      "Id2": {
+        "Name": "Id",
+        "Type": "string"
+      },
+      "MarketPriceMax": {
+        "Name": "marketPriceMax",
+        "Type": "string"
+      },
+      "RecordId": {
+        "Name": "recordId",
+        "Type": "string"
+      },
+      "Amount": {
+        "Name": "amount",
+        "Type": "string"
+      },
+      "CombinedScore": {
+        "Name": "combinedScore",
+        "Type": "string"
+      },
+      "InvoiceVendorCity": {
+        "Name": "invoiceVendorCity",
+        "Type": "string"
+      },
+      "Decision": {
+        "Name": "decision",
+        "Type": "string"
+      },
+      "UpdatedById": {
+        "Name": "UpdatedBy.Id",
+        "Type": "string"
+      },
+      "ErrorSaveDF": {
+        "Name": "Error",
+        "Type": "jsonSchema"
+      },
+      "Error3": {
+        "Name": "Error",
+        "Type": "jsonSchema"
+      },
+      "IsValid": {
+        "Name": "isValid",
+        "Type": "boolean"
+      },
+      "PriceAnomalyScore": {
+        "Name": "priceAnomalyScore",
+        "Type": "string"
+      },
+      "Error5": {
+        "Name": "Error",
+        "Type": "jsonSchema"
+      },
+      "Error": {
+        "Name": "Error",
+        "Type": "jsonSchema"
+      },
+      "Response3": {
+        "Name": "response",
+        "Type": "file"
+      },
+      "SavePocUpdateTime": {
+        "Name": "pocUpdateTime",
+        "Type": "string"
+      },
+      "Summary3": {
+        "Name": "summary",
+        "Type": "string"
+      },
+      "SaveSuccess": {
+        "Name": "success",
+        "Type": "boolean"
+      },
+      "PriceDeviationPercent": {
+        "Name": "priceDeviationPercent",
+        "Type": "string"
+      },
+      "ValidationStatus": {
+        "Name": "validationStatus",
+        "Type": "string"
+      },
+      "ValidationChecks": {
+        "Name": "validationChecks",
+        "Type": "string"
+      },
+      "CreatedById": {
+        "Name": "CreatedBy.Id",
+        "Type": "string"
+      },
+      "Error4": {
+        "Name": "Error",
+        "Type": "jsonSchema"
+      },
+      "FleetManagerNote": {
+        "Name": "fleetManagerNote",
+        "Type": "string"
+      },
+      "SaveFlagRecordId": {
+        "Name": "flagRecordId",
+        "Type": "string"
+      },
+      "NetPrice": {
+        "Name": "netPrice",
+        "Type": "string"
+      },
+      "Escalate": {
+        "Name": "escalate",
+        "Type": "string"
+      },
+      "InRecordId": {
+        "Name": "InRecord_Id",
+        "Type": "string"
+      },
+      "AnomalyRisk": {
+        "Name": "anomalyRisk",
+        "Type": "string"
+      },
+      "Error2": {
+        "Name": "Error",
+        "Type": "jsonSchema"
+      },
+      "Response": {
+        "Name": "response",
+        "Type": "jsonSchema"
+      },
+      "ServiceName": {
+        "Name": "serviceName",
+        "Type": "string"
+      },
+      "RecordOwnerId": {
+        "Name": "RecordOwner.Id",
+        "Type": "string"
+      },
+      "SaveMessage": {
+        "Name": "message",
+        "Type": "string"
+      }
+    }
+  }
+}

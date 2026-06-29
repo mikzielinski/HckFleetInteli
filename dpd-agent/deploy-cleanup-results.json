@@ -1,0 +1,176 @@
+[
+    {
+        "Name":  "DPDDataInvestigator-1.0.71",
+        "Version":  "1.0.71",
+        "FolderKey":  "6eabb399-ab32-426e-8f18-b5e9a6ad03e7",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.70",
+        "Version":  "1.0.70",
+        "FolderKey":  "62078385-edb1-46ac-8a14-c0e458145812",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.69",
+        "Version":  "1.0.69",
+        "FolderKey":  "69ec62ff-a76d-46ae-a99d-39dbdc295acf",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.63",
+        "Version":  "1.0.63",
+        "FolderKey":  "ff5b6f9f-9a58-4223-a2d6-74344f060433",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.62",
+        "Version":  "1.0.62",
+        "FolderKey":  "5c857b47-08cb-43a4-abe2-bc7269405245",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.61",
+        "Version":  "1.0.61",
+        "FolderKey":  "6b426070-6991-46a7-b5a9-44690c2f8e44",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.60",
+        "Version":  "1.0.60",
+        "FolderKey":  "9d4950de-c1c2-4a24-98dd-bbf3d31ace2b",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.59",
+        "Version":  "1.0.59",
+        "FolderKey":  "23a17c12-0c20-4613-8b77-6a83c1e2949b",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.58",
+        "Version":  "1.0.58",
+        "FolderKey":  "b15810de-df95-4c18-a7b3-e731bba74710",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.57",
+        "Version":  "1.0.57",
+        "FolderKey":  "64388f8f-cbbe-4b5f-b3bc-996c6d88c360",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.56",
+        "Version":  "1.0.56",
+        "FolderKey":  "33fde65d-7655-4751-b726-28e4f624f2f2",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.55",
+        "Version":  "1.0.55",
+        "FolderKey":  "bfe12b6b-f2ae-481b-b78a-22b52042aacb",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.54",
+        "Version":  "1.0.54",
+        "FolderKey":  "46b4f4b4-5207-42b9-a465-d62b83087298",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.53",
+        "Version":  "1.0.53",
+        "FolderKey":  "1a1437d2-ac45-4621-b731-665fcb2f0422",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.52",
+        "Version":  "1.0.52",
+        "FolderKey":  "556362ba-2674-4295-ba0a-0d1963b79838",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.51",
+        "Version":  "1.0.51",
+        "FolderKey":  "9cf301e8-4f2b-4b3c-b571-fb1e4ea24564",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.50",
+        "Version":  "1.0.50",
+        "FolderKey":  "3ceb65d9-807d-4eae-ad24-deca8e288cc0",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.49",
+        "Version":  "1.0.49",
+        "FolderKey":  "74254a85-6b6c-4232-a272-2bdf0c1abbfe",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.48",
+        "Version":  "1.0.48",
+        "FolderKey":  "e9b617a9-0019-4d81-9ce9-c0b8245a0a79",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.47",
+        "Version":  "1.0.47",
+        "FolderKey":  "33067254-e261-4051-8cef-82b79a8d5996",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.46",
+        "Version":  "1.0.46",
+        "FolderKey":  "026b5645-fd0d-4bc0-8846-5e6b9fc1e3d6",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.45",
+        "Version":  "1.0.45",
+        "FolderKey":  "e67211ce-4d23-422a-97f5-e48295fb0514",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.44",
+        "Version":  "1.0.44",
+        "FolderKey":  "c4b3c3a3-753c-4a09-a11b-2a8f08e026a2",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.43",
+        "Version":  "1.0.43",
+        "FolderKey":  "679c3d7d-3c3b-4e67-bec0-76f1c15b0485",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.42",
+        "Version":  "1.0.42",
+        "FolderKey":  "089b4144-e919-4605-9655-4ca7affde4ac",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.41",
+        "Version":  "1.0.41",
+        "FolderKey":  "7cfd2ac4-127d-4d17-805f-19e719135473",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-1.0.40",
+        "Version":  "1.0.40",
+        "FolderKey":  "64a9ef5f-1db0-45d1-903f-962c63f7b92e",
+        "Status":  "FAIL"
+    },
+    {
+        "Name":  "DPDDataInvestigator-v2",
+        "Version":  "1.0.39",
+        "FolderKey":  "ae2d6634-f9fe-4eb2-a80c-9087d0d671eb",
+        "Status":  "OK"
+    },
+    {
+        "Name":  "DPDDataInvestigator",
+        "Version":  "1.0.39",
+        "FolderKey":  "f7329e8c-ec2e-4802-a7a8-be7fdebfb8aa",
+        "Status":  "FAIL"
+    }
+]

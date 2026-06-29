@@ -1,0 +1,38 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DPDInvoices",
+    "kind": "index",
+    "apiVersion": "ecs.uipath.com/v2",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "DPDInv",
+        "kind": "bucket"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "DPDInvoices",
+      "description": "",
+      "storageBucketReference": {
+        "name": "DPDInv",
+        "key": "4c59044c-082b-4d31-82de-a69652ddc5bb",
+        "folderKey": "e58b81fa-0e40-419c-a25d-21db29d0f310"
+      },
+      "fileNameGlob": "All",
+      "dataSourceType": "StorageBucket",
+      "includeSubfolders": true,
+      "ingestionType": "Advanced",
+      "encrypted": false
+    },
+    "locks": [],
+    "key": "a2ab844a-466f-4014-f5b4-08deb0136419",
+    "files": []
+  }
+}

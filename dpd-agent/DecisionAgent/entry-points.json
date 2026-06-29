@@ -1,0 +1,118 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "db8e7a5a-8a3b-4140-acd9-bc5c561e0402",
+      "input": {
+        "type": "object",
+        "properties": {
+          "isValid": {
+            "type": "string",
+            "description": "Boolean result of invoice validation from DPD Attachment \nChecking Agent. \"true\" only when all critical checks passed.\nUsed in AUTO-APPROVE decision rule."
+          },
+          "validationStatus": {
+            "type": "string",
+            "description": "Invoice validation outcome from DPD Attachment Checking Agent.\nValues: \"passed\", \"warning\", \"failed\"\nUsed in decision rules and combined score calculation."
+          },
+          "validationChecks": {
+            "type": "string",
+            "description": "JSON string array of validation check objects from invoice agent.\nEach object has: name, status, critical, message.\nParsed by Decision Agent to count failures and detect tax ID mismatch."
+          },
+          "invoiceSummary": {
+            "type": "string",
+            "description": "One-sentence invoice validation result from DPD Attachment Checking Agent.\nUsed in fleetManagerNote and decisionReasons."
+          },
+          "invoiceVendorAddress": {
+            "type": "string",
+            "description": "Full vendor address extracted from invoice document.\nExample: \"Al. Jerozolimskie 181B 02-222 Warszawa\"\nUsed for context in fleet manager note."
+          },
+          "invoiceVendorCity": {
+            "type": "string",
+            "description": "City extracted from invoice vendor address.\nExample: \"Warszawa\"\nUsed for geographic context in fleet manager note."
+          },
+          "id": {
+            "type": "string",
+            "description": "Record identifier of the DPDPOC expense entry.\nUsed to populate recordId in the decision output."
+          },
+          "serviceName": {
+            "type": "string",
+            "description": "Declared service type from the driver expense form.\nExample: \"Parking Fee\", \"Fuel\""
+          },
+          "netPrice": {
+            "type": "string",
+            "description": "Declared net amount in PLN from the driver expense form.\nUsed for context in fleet manager note."
+          },
+          "anomalyRisk": {
+            "type": "string",
+            "description": "Metadata anomaly risk level from FormInvestigator.\nValues: \"low\", \"medium\", \"high\""
+          },
+          "formSummary": {
+            "type": "string",
+            "description": "One-sentence metadata anomaly result from FormInvestigator.\nUsed in fleetManagerNote and decisionReasons."
+          },
+          "priceAnomalySeverity": {
+            "type": "string",
+            "description": "Severity of price anomaly from market comparison.\nValues: \"none\", \"low\", \"medium\", \"high\", \"critical\""
+          },
+          "priceDeviationPercent": {
+            "type": "string",
+            "description": "Percentage deviation of declared price above market maximum.\nExample: 550.41 means 550% above market max."
+          },
+          "priceAnomalyScore": {
+            "type": "string",
+            "description": "Price anomaly score: 0, 5, 10, 20, or 40.\nUsed in combined fraud score calculation."
+          },
+          "marketPriceMax": {
+            "type": "string",
+            "description": "Market maximum price in PLN for the declared service type.\nExample: 150 for parking, 800 for fuel."
+          },
+          "priceSummary": {
+            "type": "string",
+            "description": "One-sentence price check result from Price Intelligence Agent."
+          },
+          "anomalyScore": {
+            "type": "string",
+            "description": "Metadata anomaly score from FormInvestigator agent.\nNumeric string representing detected anomaly severity.\nRange: 0–200. Parse as integer before use in scoring.\nformScore = anomalyScore * 0.5"
+          },
+          "carRegistrationNum": {
+            "type": "string",
+            "description": "The actual vehicle registration number from the expense submission, passed from FormInvestigator or the DPDPOC record. Example: \"WR145DPD\"."
+          }
+        },
+        "title": "Inputs"
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "description": "Final fraud detection decision.\nValues: \"AUTO-APPROVE\", \"MANUAL-REVIEW\", \"AUTO-REJECT\"\nUsed to trigger downstream actions in Maestro flow."
+          },
+          "escalate": {
+            "type": "string",
+            "description": "Escalation flag. \"true\" if decision is AUTO-REJECT or \ncombinedScore >= 200. \"false\" otherwise.\nUsed to trigger manager notification in Maestro flow."
+          },
+          "combinedScore": {
+            "type": "string",
+            "description": "Combined fraud risk score aggregated from invoice validation,\nmetadata anomaly and price check results. Range: 0–300.\nStored in DPD_VehicleFlags as AIConfidenceScore."
+          },
+          "riskLevel": {
+            "type": "string",
+            "description": "Overall risk level based on combinedScore.\nValues: \"low\", \"medium\", \"high\", \"critical\"\nStored in DPD_VehicleFlags as Severity."
+          },
+          "fleetManagerNote": {
+            "type": "string",
+            "description": "2-3 sentence plain language summary for the Fleet Manager\ndescribing the most important fraud signals detected.\nDisplayed in Fleet Manager App."
+          },
+          "recordId": {
+            "type": "string",
+            "description": "DPDPOC record identifier passed through for Data Service \nwrite-back to DPD_VehicleFlags entity."
+          }
+        }
+      }
+    }
+  ]
+}

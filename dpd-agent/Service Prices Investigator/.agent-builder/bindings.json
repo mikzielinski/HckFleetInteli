@@ -1,0 +1,22 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "connection",
+      "key": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d",
+      "value": {
+        "connectionId": {
+          "defaultValue": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d",
+          "isExpression": false,
+          "displayName": "Connection ID"
+        }
+      },
+      "metadata": {
+        "connector": "uipath-uipath-airdk",
+        "useConnectionService": "true",
+        "bindingsVersion": "2.2",
+        "solutionsSupport": "true"
+      }
+    }
+  ]
+}

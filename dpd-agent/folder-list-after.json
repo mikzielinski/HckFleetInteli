@@ -1,0 +1,22 @@
+﻿{
+  "Result": "Success",
+  "Code": "FolderList",
+  "Pagination": {
+    "Returned": 1,
+    "Limit": 200,
+    "Offset": 0,
+    "HasMore": false
+  },
+  "Data": [
+    {
+      "Key": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+      "Name": "DPDDataInvestigator 29",
+      "Path": "Shared/DPDDataInvestigator 29",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    }
+  ]
+}

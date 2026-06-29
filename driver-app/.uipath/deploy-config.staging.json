@@ -1,0 +1,15 @@
+{
+  "organization": "mzpocevylrxu",
+  "organizationId": "c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2",
+  "tenant": "DefaultTenant",
+  "tenantId": "545f9d31-8f94-4c22-9476-9f91417cc156",
+  "folderKey": "eea56026-1e4f-4d2d-81f3-b487bf2f795b",
+  "folderName": "Shared/DPDCarInvestigator",
+  "studioProjectId": "d4ce6c5b-1d51-4b4f-b26d-b039fa98b260",
+  "packageName": "dpdcarinvestigatorappv2dpddriverexpense",
+  "packageDisplayName": "DPDCarInvestigator.AppV2.DPDDriverExpense",
+  "routingName": "dpddriver",
+  "hostedUrl": "https://mzpocevylrxu.staging.uipath.host/dpddriver/",
+  "authority": "https://staging.uipath.com/identity_",
+  "apiBaseUrl": "https://staging.api.uipath.com"
+}

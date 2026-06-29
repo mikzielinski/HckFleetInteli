@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "nativeName": "English"
+  },
+  "strings": {
+    "common": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "close": "Close",
+      "refresh": "Refresh",
+      "loading": "Loading…",
+      "error": "Error",
+      "select": "— select —",
+      "dash": "—",
+      "required": "*"
+    },
+    "settings": {
+      "title": "Settings",
+      "language": "Interface language",
+      "languageHint": "Choose a language or upload a custom JSON file (UTF-8).",
+      "upload": "Add language from file",
+      "uploadHint": "One JSON file per language (meta + strings). New languages appear in the list immediately.",
+      "removeCustom": "Remove",
+      "importSuccess": "Language added: {name}",
+      "importError": "Could not load the language file.",
+      "builtin": "built-in",
+      "custom": "custom",
+      "download": "Download",
+      "edit": "Edit",
+      "downloadCurrent": "Download current language (JSON)",
+      "editCurrent": "Edit current language",
+      "editorTitle": "Edit language: {code}",
+      "editorHint": "Edit strings in JSON (UTF-8). After save the interface refreshes automatically. Editing a built-in language saves a local copy in the browser.",
+      "saveAndApply": "Save and refresh interface",
+      "saveSuccess": "Saved language {code} — interface updated.",
+      "saveError": "Could not save language file."
+    },
+    "brand": {
+      "express": "EXPRESS"
+    },
+    "app": {
+      "title": "Driver Expense Manager",
+      "subtitle": "Fleet cost submissions",
+      "badge": "Enterprise · Data Fabric",
+      "footer": "Xelto Express · Driver Expense Manager · UiPath Coded Web App",
+      "entity": "Entity: DPD_POC"
+    },
+    "banner": {
+      "ctxError": "Failed to load DPD_POC entity: {error}",
+      "correctionMode": "Correction mode — editing enabled for record {id}",
+      "notification": "New message from Fleet Manager — open the notification and correct submission {id}",
+      "submitSuccessWithInvoice": "Submission saved (ID: {id}). Invoice attached.",
+      "submitSuccess": "Submission saved (ID: {id}).",
+      "correctionSaved": "Correction saved."
+    },
+    "form": {
+      "panelTitle": "New cost submission",
+      "panelSub": "Complete the form and attach an invoice — the record goes to DPD_POC for fleet manager review.",
+      "successTitle": "Submission received",
+      "successRecord": "Record number: {id}",
+      "sectionVehicle": "Vehicle",
+      "sectionInvoice": "Invoice details",
+      "sectionService": "Service details",
+      "sectionAttachment": "Attachment",
+      "carRegistration": "Registration number",
+      "carRegistrationHint": "E.g. WA 12345",
+      "carRegistrationPlaceholder": "WA 12345",
+      "companyName": "Company name",
+      "companyPlaceholder": "Invoice issuer name",
+      "taxId": "Tax ID",
+      "taxIdHint": "10 digits",
+      "serviceName": "Service name",
+      "serviceNamePlaceholder": "E.g. fuel, car wash",
+      "serviceType": "Service type",
+      "serviceDescription": "Service description",
+      "serviceDescriptionHint": "Optional note for the fleet manager",
+      "serviceDescriptionPlaceholder": "Short description of the service…",
+      "netPrice": "Net amount (PLN)",
+      "netPricePlaceholder": "0.00",
+      "invoiceFile": "Invoice / receipt",
+      "invoiceFileHint": "PDF, JPG or PNG — max. 10 MB",
+      "filePlaceholder": "Drag a file or click to browse",
+      "resetCreate": "Clear form",
+      "resetEdit": "Undo changes",
+      "submitCreate": "Submit",
+      "submitEdit": "Save correction",
+      "submitting": "Saving…"
+    },
+    "tips": {
+      "title": "Tips",
+      "item1": "Attach a readable invoice or receipt (PDF recommended).",
+      "item2": "Tax ID should match the document issuer.",
+      "item3": "Notifications show messages and correction requests from Fleet Manager.",
+      "item4": "After correction the status becomes Driver Corrected — visible in Fleet Manager.",
+      "item5": "Archive statuses: Pending (blue), Flagged (yellow), Approved (green), Rejected (red), Fraud (dark + tag).",
+      "item6": "Interface language: click ⚙ Settings (top right) — PL/EN or upload your own JSON file."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "subtitleAll": "Messages and correction requests from the fleet manager",
+      "subtitleFiltered": "Correction requests (all vehicles) and messages for {registration}",
+      "collapse": "Collapse notifications",
+      "expand": "Expand notifications",
+      "loading": "Loading notifications…",
+      "empty": "No open messages from the fleet manager.",
+      "typeCorrection": "Submission correction",
+      "typeInfo": "Message",
+      "actionCorrection": "Click to correct the submission",
+      "actionInfo": "Click to view the submission",
+      "defaultCorrection": "Fleet Manager requested a correction for this submission.",
+      "defaultInfo": "You have a message from the fleet manager."
+    },
+    "archive": {
+      "title": "Submission archive",
+      "subtitle": "Cost submission history — click a card for details",
+      "subtitleFiltered": "Filtered by registration: {registration}",
+      "searchPlaceholder": "Search service, company, tax ID, record ID…",
+      "collapse": "Collapse archive",
+      "expand": "Expand archive",
+      "loading": "Loading archive…",
+      "empty": "No submissions in the archive.",
+      "emptyFiltered": "No submissions for this registration.",
+      "showMore": "Show more ({count})",
+      "correctionHint": "Correction required — click to edit",
+      "recordId": "ID: {id}",
+      "filters": "Filter by status",
+      "clearFilters": "Clear filters ({count})",
+      "searchLabel": "Search archive",
+      "clearSearch": "Clear",
+      "noResults": "No results for the selected filters.",
+      "showMoreRemaining": "Show more ({count} remaining)",
+      "subtitleFilteredLong": "Cost history for vehicle {registration}",
+      "subtitleAllLong": "All submissions from Data Fabric — status colors match Fleet Manager"
+    },
+    "status": {
+      "pending": "Pending",
+      "flagged": "Flagged",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "fraud": "Fraud",
+      "fraudTag": "FRAUD"
+    },
+    "modal": {
+      "detailsTitle": "Submission details",
+      "editTitle": "Correct submission",
+      "correctionBanner": "Correction mode — Fleet Manager requested changes to this submission.",
+      "close": "Close",
+      "cancel": "Cancel",
+      "fields": {
+        "carRegistration": "Registration",
+        "companyName": "Company",
+        "taxId": "Tax ID",
+        "serviceName": "Service",
+        "serviceDescription": "Description",
+        "netPrice": "Net amount",
+        "status": "Status",
+        "date": "Date",
+        "recordId": "Record ID"
+      }
+    },
+    "attachment": {
+      "title": "Attachment",
+      "loading": "Loading preview…",
+      "missing": "No attachment.",
+      "download": "Download"
+    },
+    "auth": {
+      "title": "Driver Expense Manager",
+      "subtitle": "Sign in with your UiPath account to submit fleet costs.",
+      "login": "Sign in with UiPath",
+      "loggingIn": "Signing in…",
+      "redirectUri": "Redirect URI (OAuth)",
+      "oauthError": "OAuth login error",
+      "dismiss": "Dismiss",
+      "configMissing": "OAuth configuration missing in build",
+      "stagingPortal": "Staging portal"
+    }
+  }
+}

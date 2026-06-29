@@ -1,0 +1,182 @@
+﻿{
+  "Result": "Success",
+  "Code": "FolderList",
+  "Pagination": {
+    "Returned": 17,
+    "Limit": 200,
+    "Offset": 0,
+    "HasMore": false
+  },
+  "Data": [
+    {
+      "Key": "f7329e8c-ec2e-4802-a7a8-be7fdebfb8aa",
+      "Name": "DPDDataInvestigator (Recovered)",
+      "Path": "Shared/DPDDataInvestigator (Recovered)",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "64a9ef5f-1db0-45d1-903f-962c63f7b92e",
+      "Name": "DPDDataInvestigator 2",
+      "Path": "Shared/DPDDataInvestigator 2",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "7cfd2ac4-127d-4d17-805f-19e719135473",
+      "Name": "DPDDataInvestigator 3",
+      "Path": "Shared/DPDDataInvestigator 3",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "089b4144-e919-4605-9655-4ca7affde4ac",
+      "Name": "DPDDataInvestigator 4",
+      "Path": "Shared/DPDDataInvestigator 4",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "679c3d7d-3c3b-4e67-bec0-76f1c15b0485",
+      "Name": "DPDDataInvestigator 5",
+      "Path": "Shared/DPDDataInvestigator 5",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "c4b3c3a3-753c-4a09-a11b-2a8f08e026a2",
+      "Name": "DPDDataInvestigator 6",
+      "Path": "Shared/DPDDataInvestigator 6",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "e67211ce-4d23-422a-97f5-e48295fb0514",
+      "Name": "DPDDataInvestigator 7",
+      "Path": "Shared/DPDDataInvestigator 7",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "026b5645-fd0d-4bc0-8846-5e6b9fc1e3d6",
+      "Name": "DPDDataInvestigator 8",
+      "Path": "Shared/DPDDataInvestigator 8",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "33067254-e261-4051-8cef-82b79a8d5996",
+      "Name": "DPDDataInvestigator 9",
+      "Path": "Shared/DPDDataInvestigator 9",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "3ceb65d9-807d-4eae-ad24-deca8e288cc0",
+      "Name": "DPDDataInvestigator 12",
+      "Path": "Shared/DPDDataInvestigator 12",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "1a1437d2-ac45-4621-b731-665fcb2f0422",
+      "Name": "DPDDataInvestigator 15",
+      "Path": "Shared/DPDDataInvestigator 15",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "bfe12b6b-f2ae-481b-b78a-22b52042aacb",
+      "Name": "DPDDataInvestigator 17",
+      "Path": "Shared/DPDDataInvestigator 17",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "64388f8f-cbbe-4b5f-b3bc-996c6d88c360",
+      "Name": "DPDDataInvestigator 19",
+      "Path": "Shared/DPDDataInvestigator 19",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "b15810de-df95-4c18-a7b3-e731bba74710",
+      "Name": "DPDDataInvestigator 20",
+      "Path": "Shared/DPDDataInvestigator 20",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "9d4950de-c1c2-4a24-98dd-bbf3d31ace2b",
+      "Name": "DPDDataInvestigator 22",
+      "Path": "Shared/DPDDataInvestigator 22",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "5c857b47-08cb-43a4-abe2-bc7269405245",
+      "Name": "DPDDataInvestigator 24",
+      "Path": "Shared/DPDDataInvestigator 24",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    },
+    {
+      "Key": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+      "Name": "DPDDataInvestigator 29",
+      "Path": "Shared/DPDDataInvestigator 29",
+      "Description": "",
+      "Type": "Solution",
+      "ParentKey": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+      "FeedType": "Processes",
+      "PermissionModel": "FineGrained"
+    }
+  ]
+}

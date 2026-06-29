@@ -1,0 +1,32 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator.1.0.76.nupkg",
+      "fileReference": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator_1.0.76",
+      "name": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator"
+    },
+    "locks": [],
+    "key": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator:1.0.76",
+    "files": [
+      {
+        "key": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator_1.0.76",
+        "name": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator.1.0.76.nupkg",
+        "url": "https://staging.uipath.com/mzpocevylrxu/DefaultTenant/orchestrator_/odata/Processes/UiPath.Server.Configuration.OData.DownloadPackage(key='9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator:1.0.76')?feedId=c85c826b-4e29-4b0a-bafc-236c5374d65b",
+        "kind": "Package",
+        "version": "1.0.76"
+      }
+    ]
+  }
+}

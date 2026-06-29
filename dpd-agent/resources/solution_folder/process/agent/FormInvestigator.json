@@ -1,0 +1,39 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "FormInvestigator",
+    "kind": "process",
+    "type": "agent",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "548ae3d7-6d62-4d48-8476-e77274f5e99b",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "FormInvestigator"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Agent",
+      "name": "FormInvestigator",
+      "package": {
+        "key": "f876ea10-0072-4c97-bab0-cb9d1f2dd780"
+      },
+      "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.FormInvestigator",
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "11e4c1fc-c922-4ad5-8c29-7efe80ed9f02",
+    "files": []
+  }
+}

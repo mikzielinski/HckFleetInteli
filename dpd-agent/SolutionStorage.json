@@ -1,0 +1,29 @@
+{
+  "SolutionId": "9f89a51b-1702-413f-e1cb-08deace5cd1a",
+  "Projects": [
+    {
+      "ProjectId": "604a0823-619e-478e-86ca-00a6d5aca718",
+      "ProjectRelativePath": "DPDInvoiceValidation/project.uiproj"
+    },
+    {
+      "ProjectId": "e70ee2ea-7503-447f-87e6-0863e3845f44",
+      "ProjectRelativePath": "Agentic Process/project.uiproj"
+    },
+    {
+      "ProjectId": "ec091f6d-d0cf-456c-bf42-846d668d1584",
+      "ProjectRelativePath": "FormInvestigator/project.uiproj"
+    },
+    {
+      "ProjectId": "78e5a179-69ac-4df0-8467-f5e66a40d26f",
+      "ProjectRelativePath": "DecisionAgent/project.uiproj"
+    },
+    {
+      "ProjectId": "68f496e5-31c9-40a0-9f4e-fa4c25345218",
+      "ProjectRelativePath": "Service Prices Investigator/project.uiproj"
+    },
+    {
+      "ProjectId": "d227619b-9163-41e8-abc9-ad3e73fea000",
+      "ProjectRelativePath": "DataFabricSaver/project.uiproj"
+    }
+  ]
+}

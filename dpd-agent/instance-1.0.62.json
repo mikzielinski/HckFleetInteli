@@ -1,0 +1,42 @@
+{
+    "OrganizationId":  "c9ffe0f3-25c8-4539-a40f-1cb8e9248fd2",
+    "TenantId":  "545f9d31-8f94-4c22-9476-9f91417cc156",
+    "InstanceId":  "bd4be07c-e4db-46d7-afd3-6edfb7481b45",
+    "PackageKey":  "DPDDataInvestigator.agentic.Agentic.Process:1.0.62",
+    "PackageId":  "DPDDataInvestigator.agentic.Agentic.Process",
+    "PackageVersion":  "1.0.62",
+    "LatestRunId":  "019f0fca-30dc-7234-9a6e-4fc5e11d0ade",
+    "LatestRunStatus":  "Faulted",
+    "ProcessKey":  "225854ee-0f7a-4f85-b1fe-794162cbcaeb",
+    "FolderKey":  "5c857b47-08cb-43a4-abe2-bc7269405245",
+    "UserId":  3836446,
+    "InstanceDisplayName":  "Agentic Process-68323696",
+    "Source":  "Manual",
+    "StartedByUser":  "Unknown",
+    "CreatorUserKey":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+    "CreatedTimeUtc":  "2026-06-28T19:52:16.2216966Z",
+    "StartedTimeUtc":  "2026-06-28T19:52:18.4037278Z",
+    "CompletedTimeUtc":  null,
+    "InstanceRuns":  [
+                         {
+                             "RunId":  "019f0fca-30dc-7234-9a6e-4fc5e11d0ade",
+                             "Status":  "Faulted",
+                             "StartedTimeUtc":  "2026-06-28T19:52:18.4037278Z",
+                             "CompletedTimeUtc":  "0001-01-01T00:00:00",
+                             "Properties":  {
+
+                                            }
+                         }
+                     ],
+    "Incidents":  null,
+    "Cursors":  {
+                    "ElementIds":  [
+                                       "Activity_saveDF"
+                                   ]
+                },
+    "ExternalId":  "68323696",
+    "FeedId":  "c85c826b-4e29-4b0a-bafc-236c5374d65b",
+    "ProcessType":  "ProcessOrchestration",
+    "LicensingContext":  null,
+    "IsThrottled":  false
+}

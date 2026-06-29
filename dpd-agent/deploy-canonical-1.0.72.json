@@ -1,0 +1,22 @@
+{
+  "canonicalVersion": "1.0.72",
+  "deploymentName": "DPDDataInvestigator-1.0.72",
+  "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+  "folderPath": "Shared/DPDDataInvestigator 29",
+  "parentFolder": "Shared (e58b81fa-0e40-419c-a25d-21db29d0f310)",
+  "releaseKey": "6a044bd0-c1ea-4953-a292-653380fff89c",
+  "feedId": "c85c826b-4e29-4b0a-bafc-236c5374d65b",
+  "processKey": "DPDDataInvestigator.agentic.Agentic.Process:1.0.72",
+  "testRecordId": "4e72ce52-2113-4e16-89bd-019e06f75877",
+  "lastTestInstanceId": "fbd9f048-1709-4a23-a5ef-dc49b10e1e8f",
+  "lastTestStatus": "Completed",
+  "lastTestSaveSuccess": true,
+  "lastTestDecision": "AUTO-REJECT",
+  "cleanupSummary": {
+    "totalBefore": 30,
+    "uninstalledOk": 13,
+    "uninstallFailed": 16,
+    "remainingActive": 1,
+    "note": "Failed uninstalls left Inactive registry entries; delete orphan folders manually in Orchestrator UI if needed."
+  }
+}

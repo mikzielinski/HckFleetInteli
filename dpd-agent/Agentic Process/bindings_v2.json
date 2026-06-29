@@ -1,0 +1,144 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "process",
+      "key": "FormInvestigator",
+      "id": "processFormInvestigator",
+      "value": {
+        "name": {
+          "defaultValue": "FormInvestigator",
+          "isExpression": false,
+          "displayName": "Process name"
+        },
+        "folderPath": {
+          "defaultValue": "Shared/DPDDataInvestigator 29",
+          "isExpression": false,
+          "displayName": "Folder path"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Validate Form Entry",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "DPDInvoiceValidation",
+      "id": "processDPDInvoiceValidation",
+      "value": {
+        "name": {
+          "defaultValue": "DPDInvoiceValidation",
+          "isExpression": false,
+          "displayName": "Process name"
+        },
+        "folderPath": {
+          "defaultValue": "Shared/DPDDataInvestigator 29",
+          "isExpression": false,
+          "displayName": "Folder path"
+        }
+      },
+      "metadata": {
+        "ActivityName": "DPD Attachement Checking Agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "Service Prices Investigator",
+      "id": "processService Prices Investigator",
+      "value": {
+        "name": {
+          "defaultValue": "Service Prices Investigator",
+          "isExpression": false,
+          "displayName": "Process name"
+        },
+        "folderPath": {
+          "defaultValue": "Shared/DPDDataInvestigator 29",
+          "isExpression": false,
+          "displayName": "Folder path"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Check reported prices",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "DecisionAgent",
+      "id": "processDecisionAgent",
+      "value": {
+        "name": {
+          "defaultValue": "DecisionAgent",
+          "isExpression": false,
+          "displayName": "Process name"
+        },
+        "folderPath": {
+          "defaultValue": "Shared/DPDDataInvestigator 29",
+          "isExpression": false,
+          "displayName": "Folder path"
+        }
+      },
+      "metadata": {
+        "ActivityName": "DecisionAgent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "DataFabricSaver",
+      "id": "processDataFabricSaver",
+      "value": {
+        "name": {
+          "defaultValue": "DataFabricSaver",
+          "isExpression": false,
+          "displayName": "Process name"
+        },
+        "folderPath": {
+          "defaultValue": "Shared/DPDDataInvestigator 29",
+          "isExpression": false,
+          "displayName": "Folder path"
+        }
+      },
+      "metadata": {
+        "ActivityName": "DataFabricSaver",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "Connection",
+      "key": "f37da6da-f786-40ab-878e-80fc7edfaaa4",
+      "id": "Connectionf37da6da-f786-40ab-878e-80fc7edfaaa4",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "f37da6da-f786-40ab-878e-80fc7edfaaa4",
+          "isExpression": false,
+          "displayName": "uipath-uipath-dataservice connection"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Get Entity Record by ID",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "uipath-uipath-dataservice connection",
+        "UseConnectionService": "true",
+        "Connector": "uipath-uipath-dataservice"
+      }
+    }
+  ]
+}

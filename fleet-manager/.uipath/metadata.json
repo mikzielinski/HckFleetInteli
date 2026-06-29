@@ -1,0 +1,8 @@
+{
+  "name": "DPDCarInvestigator.AppV2.DPDAppMonitor",
+  "displayName": "DPDCarInvestigator.AppV2.DPDAppMonitor",
+  "version": "2.2.2",
+  "description": "DPD Fleet Manager",
+  "author": "UiPath Developer",
+  "contentType": "webapp"
+}

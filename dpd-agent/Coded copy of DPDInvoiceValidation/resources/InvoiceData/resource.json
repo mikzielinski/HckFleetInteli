@@ -1,0 +1,70 @@
+{
+  "$resourceType": "tool",
+  "id": "8e242800-442c-4591-b142-25862a5ae050",
+  "name": "InvoiceData",
+  "description": "Document-understanding (IXP) tool that reads a single invoice/receipt PDF and returns its extracted fields. Use this as the ONLY extraction step for DPD driver invoices.  Input: the invoice file reference from the DPDPOC record's \"InvoiceRecipt\" field (pass its Path, e.g. \"DPDPOC/<recordId>/InvoiceRecipt\", or its file Id). The tool resolves and reads the PDF from Data Fabric — do not pass JSON, a GUID, or raw text.  Output: extracted invoice data in three groups — - Invoice (header): Invoice Number, Date of Issue, Seller Name/Address/Tax ID/IBAN,   Client Name/Address/Tax ID - Invoice > Items (line items): Item Number, Description, Quantity, Unit of Measure,   Net Price, Net Worth, VAT Percentage, Gross Worth - Invoice > Summary (document totals): Net Worth Summary, VAT Amount Summary,   Gross Worth Summary, VAT Percentage Summary, Total Amount  Returns text fields only. Does not validate, score, or interpret the data — it only extracts.",
+  "location": "external",
+  "type": "ixp",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "attachment": {
+        "description": "",
+        "$ref": "#/definitions/job-attachment"
+      }
+    },
+    "required": [
+      "attachment"
+    ],
+    "definitions": {
+      "job-attachment": {
+        "type": "object",
+        "required": [
+          "ID"
+        ],
+        "x-uipath-resource-kind": "JobAttachment",
+        "properties": {
+          "ID": {
+            "type": "string",
+            "description": "Orchestrator attachment key"
+          },
+          "FullName": {
+            "type": "string",
+            "description": "File name"
+          },
+          "MimeType": {
+            "type": "string",
+            "description": "The MIME type of the content, such as \"application/json\" or \"image/png\""
+          },
+          "Metadata": {
+            "type": "object",
+            "description": "Dictionary<string, string> of metadata",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {}
+  },
+  "settings": {},
+  "properties": {
+    "projectName": "InvoiceData",
+    "versionTag": "live"
+  },
+  "guardrail": {
+    "policies": []
+  },
+  "isEnabled": true,
+  "argumentProperties": {
+    "$['attachment']": {
+      "variant": "argument",
+      "argumentPath": "$['fileInvoice']",
+      "isSensitive": false
+    }
+  }
+}

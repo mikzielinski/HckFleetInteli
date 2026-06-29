@@ -1,0 +1,39 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DecisionAgent",
+    "kind": "process",
+    "type": "agent",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "735f1959-eece-4bbc-99c7-ca4ff2b84cb1",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "DecisionAgent"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Agent",
+      "name": "DecisionAgent",
+      "package": {
+        "key": "600959fb-4591-4c9b-9688-3ad89fd9c567"
+      },
+      "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DecisionAgent",
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "5edb3eb8-3ba1-4426-9f27-985af9c65c31",
+    "files": []
+  }
+}

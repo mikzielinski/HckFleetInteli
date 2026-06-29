@@ -1,0 +1,74 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Service Prices Investigator_1",
+    "kind": "process",
+    "type": "agent",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "Package",
+        "name": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.Service.Prices.Investigator"
+      }
+    ],
+    "runtimeDependencies": [
+      {
+        "bindingType": "connection",
+        "bindingKey": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d",
+        "bindingValues": {
+          "connectionId": {
+            "defaultValue": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d",
+            "isExpression": false,
+            "displayName": "Connection ID"
+          }
+        },
+        "bindingMetadata": {
+          "connector": "uipath-uipath-airdk",
+          "useConnectionService": "true",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Connection",
+        "resourceKey": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d",
+        "resourceName": "UiPath GenAI Activities",
+        "folderKey": "e58b81fa-0e40-419c-a25d-21db29d0f310"
+      }
+    ],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Agent",
+      "agentMemory": false,
+      "targetRuntime": "pythonAgent",
+      "environmentVariables": "",
+      "name": "Service Prices Investigator_1",
+      "package": {
+        "name": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.Service.Prices.Investigator",
+        "key": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.Service.Prices.Investigator:1.0.76"
+      },
+      "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.Service.Prices.Investigator",
+      "packageVersion": "1.0.76",
+      "entryPointUniqueId": "3c67856c-9727-477d-82f9-37a7dbda8a80",
+      "entryPointName": "content/agent.json",
+      "inputArgumentsSchemaV2": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"ServiceName\": {\n      \"type\": \"string\",\n      \"description\": \"\"\n    },\n    \"ServiceAmount\": {\n      \"type\": \"string\"\n    },\n    \"ServiceNetPrice\": {\n      \"type\": \"string\"\n    },\n    \"ServiceAdress\": {\n      \"type\": \"string\"\n    },\n    \"Id\": {\n      \"type\": \"string\"\n    }\n  }\n}",
+      "outputArgumentsSchemaV2": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"priceAnomalySeverit\": {\n      \"type\": \"string\",\n      \"description\": \"Severity of the price anomaly detected by market comparison.\\nValues: \\\"none\\\", \\\"low\\\", \\\"medium\\\", \\\"high\\\", \\\"critical\\\"\\nUsed by Decision Agent for combined risk assessment.\"\n    },\n    \"priceDeviationPercent\": {\n      \"type\": \"string\",\n      \"description\": \"Percentage by which the declared netPrice exceeds the market \\nmaximum price for the declared service type.\\nExample: 550.41 means declared price is 550% above market max.\\n0 if within range. Used by Decision Agent for scoring.\"\n    },\n    \"priceAnomalyScore\": {\n      \"type\": \"string\",\n      \"description\": \"Anomaly score based on price deviation from market range.\\nValues: 0 (none), 5 (low), 10 (medium), 20 (high), 40 (critical)\\nUsed by Decision Agent for combined fraud risk scoring.\"\n    },\n    \"marketPriceMax\": {\n      \"type\": \"string\",\n      \"description\": \"Maximum market price retrieved from web search or fallback \\nranges for the declared service type in PLN.\\nUsed by Decision Agent to contextualize the deviation.\\nExample: 150 for parking, 800 for fuel.\"\n    },\n    \"summary\": {\n      \"type\": \"string\",\n      \"description\": \"One-sentence summary of the market price check result.\\nDescribes declared amount vs market range and anomaly severity.\\nUsed by Decision Agent for final report generation.\"\n    }\n  }\n}",
+      "hiddenForAttendedUser": false,
+      "alwaysRunning": false,
+      "autoStartProcess": false,
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "entryPoints": "[{\"UniqueId\":\"3c67856c-9727-477d-82f9-37a7dbda8a80\",\"Path\":\"content/agent.json\",\"DisplayName\":null,\"InputArguments\":\"{\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"ServiceName\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"\\\"\\n    },\\n    \\\"ServiceAmount\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"ServiceNetPrice\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"ServiceAdress\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    },\\n    \\\"Id\\\": {\\n      \\\"type\\\": \\\"string\\\"\\n    }\\n  }\\n}\",\"OutputArguments\":\"{\\n  \\\"type\\\": \\\"object\\\",\\n  \\\"properties\\\": {\\n    \\\"priceAnomalySeverit\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Severity of the price anomaly detected by market comparison.\\\\nValues: \\\\\\\"none\\\\\\\", \\\\\\\"low\\\\\\\", \\\\\\\"medium\\\\\\\", \\\\\\\"high\\\\\\\", \\\\\\\"critical\\\\\\\"\\\\nUsed by Decision Agent for combined risk assessment.\\\"\\n    },\\n    \\\"priceDeviationPercent\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Percentage by which the declared netPrice exceeds the market \\\\nmaximum price for the declared service type.\\\\nExample: 550.41 means declared price is 550% above market max.\\\\n0 if within range. Used by Decision Agent for scoring.\\\"\\n    },\\n    \\\"priceAnomalyScore\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Anomaly score based on price deviation from market range.\\\\nValues: 0 (none), 5 (low), 10 (medium), 20 (high), 40 (critical)\\\\nUsed by Decision Agent for combined fraud risk scoring.\\\"\\n    },\\n    \\\"marketPriceMax\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"Maximum market price retrieved from web search or fallback \\\\nranges for the declared service type in PLN.\\\\nUsed by Decision Agent to contextualize the deviation.\\\\nExample: 150 for parking, 800 for fuel.\\\"\\n    },\\n    \\\"summary\\\": {\\n      \\\"type\\\": \\\"string\\\",\\n      \\\"description\\\": \\\"One-sentence summary of the market price check result.\\\\nDescribes declared amount vs market range and anomaly severity.\\\\nUsed by Decision Agent for final report generation.\\\"\\n    }\\n  }\\n}\",\"Type\":4,\"TargetRuntime\":null,\"ContentRoot\":null,\"DataVariation\":null,\"Id\":14154394}]",
+      "tags": []
+    },
+    "locks": [],
+    "key": "efabef6c-b85b-486c-afd0-608102f33b5b",
+    "files": []
+  }
+}

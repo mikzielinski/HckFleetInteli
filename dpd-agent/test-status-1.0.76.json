@@ -1,0 +1,31 @@
+{
+  "version": "1.0.76",
+  "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+  "folderPath": "Shared/DPDDataInvestigator 29",
+  "releaseKey": "6a044bd0-c1ea-4953-a292-653380fff89c",
+  "feedId": "c85c826b-4e29-4b0a-bafc-236c5374d65b",
+  "upgradeMethod": "update-version in place on canonical folder 29",
+  "businessRule": "NEVER AUTO-APPROVE when validationStatus=no_attachment",
+  "pathA": {
+    "recordId": "4e72ce52-2113-4e16-89bd-019e06f75877",
+    "instanceId": "bd195147-f99e-474f-997c-fbe0d16521e6",
+    "validationStatus": "failed",
+    "decision": "AUTO-REJECT",
+    "combinedScore": "255",
+    "saveSuccess": true,
+    "note": "With invoice — may still reject on fraud signals"
+  },
+  "pathB": {
+    "recordId": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+    "instanceId": "8dd57a81-f377-40db-b9ce-3ab681e89fa0",
+    "validationStatus": "no_attachment",
+    "decision": "MANUAL-REVIEW",
+    "combinedScore": "30",
+    "saveSuccess": true,
+    "note": "No invoice — MUST NOT be AUTO-APPROVE (was AUTO-APPROVE on 1.0.75)"
+  },
+  "v175_pathB_baseline": {
+    "decision": "AUTO-APPROVE",
+    "combinedScore": "25"
+  }
+}

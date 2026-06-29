@@ -1,0 +1,129 @@
+{
+  "version": "3.0.0.0",
+  "bundleHash": "OfdJhvDY6v2wVEV2WKO6iU2RRAmk4yva4zk6W8ws",
+  "addedAssemblyNames": [],
+  "discardedAssemblyNames": [
+    "DataService.g1fnM42qy3gg",
+    "DataService.gxTRRFWuy3gg",
+    "DataService.gbsfV726y3gg",
+    "DataService.gyqL058rH3gg",
+    "DataService.g4mUcAAXI3gg"
+  ],
+  "discardedAssemblyReplacements": {
+    "DataService.g1fnM42qy3gg": "DataService.DataService.Entities",
+    "DataService.gxTRRFWuy3gg": "DataService.DataService.Entities",
+    "DataService.gbsfV726y3gg": "DataService.DataService.Entities",
+    "DataService.gyqL058rH3gg": "DataService.DataService.Entities",
+    "DataService.g4mUcAAXI3gg": "DataService.DataService.Entities",
+    "DataService.gMABOAzI3gg": "DataService.DataService.Entities"
+  },
+  "assembliesJitInfo": {
+    "DataService.g1fnM42qy3gg": {
+      "createdAt": "2026-05-15T12:15:29.6688425+02:00",
+      "providerName": "DataService",
+      "rootNamespace": "DataService.Entities",
+      "typeNames": [
+        "DPDVehicleFlags",
+        "SystemUser",
+        "DPDFlagTypes",
+        "DPDStatus",
+        "DPDSeverity",
+        "UserType"
+      ]
+    },
+    "DataService.gxTRRFWuy3gg": {
+      "createdAt": "2026-05-15T12:16:52.273843+02:00",
+      "providerName": "DataService",
+      "rootNamespace": "DataService.Entities",
+      "typeNames": [
+        "DPDVehicleFlags",
+        "DPDB2BVehicles",
+        "SystemUser",
+        "DPDFlagTypes",
+        "DPDStatus",
+        "DPDSeverity",
+        "UserType"
+      ]
+    },
+    "DataService.gbsfV726y3gg": {
+      "createdAt": "2026-05-15T12:44:27.3821339+02:00",
+      "providerName": "DataService",
+      "rootNamespace": "DataService.Entities",
+      "typeNames": [
+        "DPDVehicleFlags",
+        "DPDPOC",
+        "DPDB2BVehicles",
+        "SystemUser",
+        "DPDFlagTypes",
+        "DPDStatus",
+        "DPDSeverity",
+        "DPDCarServices",
+        "UserType"
+      ]
+    },
+    "DataService.gyqL058rH3gg": {
+      "createdAt": "2026-06-11T17:05:42.863705+02:00",
+      "providerName": "DataService",
+      "rootNamespace": "DataService.Entities",
+      "typeNames": [
+        "DPDPOC",
+        "DPDVehicleFlags",
+        "DPDB2BVehicles",
+        "SystemUser",
+        "DPDCarServices",
+        "DPDFlagTypes",
+        "DPDStatus",
+        "DPDSeverity",
+        "UserType"
+      ]
+    },
+    "DataService.g4mUcAAXI3gg": {
+      "createdAt": "2026-06-12T00:01:34.393059+02:00",
+      "providerName": "DataService",
+      "rootNamespace": "DataService.Entities",
+      "typeNames": [
+        "DPDVehicleFlags",
+        "DPDB2BVehicles",
+        "DPDPOC",
+        "SystemUser",
+        "DPDFlagTypes",
+        "DPDStatus",
+        "DPDSeverity",
+        "DPDCarServices",
+        "UserType"
+      ]
+    },
+    "DataService.gMABOAzI3gg": {
+      "createdAt": "2026-06-12T00:58:43.664578+02:00",
+      "providerName": "DataService",
+      "rootNamespace": "DataService.Entities",
+      "typeNames": [
+        "DPDB2BVehicles",
+        "DPDPOC",
+        "DPDVehicleFlags",
+        "SystemUser",
+        "DPDCarServices",
+        "DPDFlagTypes",
+        "DPDStatus",
+        "DPDSeverity",
+        "UserType"
+      ]
+    },
+    "DataService.DataService.Entities": {
+      "createdAt": "2026-06-27T23:17:19.095887+00:00",
+      "providerName": "DataService",
+      "rootNamespace": "DataService.Entities",
+      "typeNames": [
+        "DPDB2BVehicles",
+        "DPDPOC",
+        "DPDVehicleFlags",
+        "SystemUser",
+        "DPDCarServices",
+        "DPDFlagTypes",
+        "DPDStatus",
+        "DPDSeverity",
+        "UserType"
+      ]
+    }
+  }
+}

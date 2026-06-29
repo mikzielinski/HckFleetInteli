@@ -1,0 +1,38 @@
+{
+    "DocVersion": "1.0.81",
+    "StudioMinVersion": "2025.04.0",
+    "SolutionId": "9f89a51b-1702-413f-e1cb-08deace5cd1a",
+    "Projects": [
+        {
+            "Type": "Agent",
+            "ProjectRelativePath": "DPDInvoiceValidation/project.uiproj",
+            "Id": "24b19725-7518-44af-a786-bcc4c7556fe2"
+        },
+        {
+            "Type": "ProcessOrchestration",
+            "ProjectRelativePath": "Agentic Process/project.uiproj",
+            "Id": "6f95aec0-e7d2-400f-9797-71892fb2ddb7"
+        },
+        {
+            "Type": "Agent",
+            "ProjectRelativePath": "FormInvestigator/project.uiproj",
+            "Id": "548ae3d7-6d62-4d48-8476-e77274f5e99b"
+        },
+        {
+            "Type": "Agent",
+            "ProjectRelativePath": "DecisionAgent/project.uiproj",
+            "Id": "735f1959-eece-4bbc-99c7-ca4ff2b84cb1"
+        },
+        {
+            "Type": "Agent",
+            "ProjectRelativePath": "Service Prices Investigator/project.uiproj",
+            "Id": "46344d3c-a9bc-4845-91c4-0c24e0dfaf56"
+        },
+        {
+            "Type": "Agent",
+            "ProjectRelativePath": "DataFabricSaver\\project.uiproj",
+            "Id": "d227619b-9163-41e8-abc9-ad3e73fea000"
+        }
+    ],
+    "AutomationHubIdeaUrl": null
+}

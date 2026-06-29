@@ -1,0 +1,13 @@
+{
+  "assemblyStates": {
+    "ExtendedExtractionRe.9OK6o3rfoXK1p0W5Q40xOy44": {
+      "namespace": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.Invoices.Bundle",
+      "providerName": "CustomEntities",
+      "key": {
+        "name": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.Invoices",
+        "hash": "LTEzMDI3MTAwNDg",
+        "assemblyName": "ExtendedExtractionRe.9OK6o3rfoXK1p0W5Q40xOy44"
+      }
+    }
+  }
+}

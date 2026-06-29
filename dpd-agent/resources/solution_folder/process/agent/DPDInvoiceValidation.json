@@ -1,0 +1,39 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DPDInvoiceValidation",
+    "kind": "process",
+    "type": "agent",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "24b19725-7518-44af-a786-bcc4c7556fe2",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "DPDInvoiceValidation"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Agent",
+      "name": "DPDInvoiceValidation",
+      "package": {
+        "key": "503792e0-1581-428d-969a-f1720530ca6f"
+      },
+      "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DPDInvoiceValidation",
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "81428f30-5de0-4d27-8c2a-7da708312b84",
+    "files": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DataFabricSaver",
+    "kind": "process",
+    "type": "agent",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "d227619b-9163-41e8-abc9-ad3e73fea000",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "DataFabricSaver"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Agent",
+      "name": "DataFabricSaver",
+      "package": {
+        "key": "331ec6e7-dce4-4a6a-8856-af993f196725"
+      },
+      "packageName": "9f89a51b-1702-413f-e1cb-08deace5cd1a.agent.DataFabricSaver",
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "63ffb5c7-4187-4b76-9c93-ed4143bfb30c",
+    "files": []
+  }
+}

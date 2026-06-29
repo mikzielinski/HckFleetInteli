@@ -1,0 +1,618 @@
+{
+    "Elements":  [
+                     {
+                         "ElementId":  "Event_start",
+                         "ElementRunId":  "9c72e953-b613-4039-83ce-bc56ddaaa352",
+                         "IsMarker":  false,
+                         "Inputs":  {
+
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_sNRNNt",
+                         "ElementRunId":  "a653d5d1-74c8-449e-a06c-01711dc222d4",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "QueryParameters":  {
+                                                                "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                                "ExpansionLevel":  3
+                                                            },
+                                        "PathParameters":  {
+                                                               "EntityName":  "DPDPOC"
+                                                           }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Response":  {
+                                                          "Status":  "Rejected",
+                                                          "CreatedBy":  {
+                                                                            "Type":  0,
+                                                                            "Email":  "mikzielinski@gmail.com",
+                                                                            "IsActive":  true,
+                                                                            "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                            "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                            "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                            "Name":  "Mikolaj Zieliñski"
+                                                                        },
+                                                          "GrossPrice":  1200,
+                                                          "ServiceDescription":  "Potential anomaly detected for parking fee cost.",
+                                                          "Amount":  "6",
+                                                          "CreateTime":  "2026-05-08T09:42:13.7883429+00:00",
+                                                          "TaxID":  "5260150798",
+                                                          "InvoiceRecipt":  {
+                                                                                "Path":  "DPDPOC/4e72ce52-2113-4e16-89bd-019e06f75877/InvoiceRecipt",
+                                                                                "CreatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                "Size":  87004,
+                                                                                "CreateTime":  "2026-05-11T13:50:45.5190636+00:00",
+                                                                                "Name":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                                                "EntityId":  "4e2e38d9-bf4a-f111-8ef3-000d3a261acd",
+                                                                                "UpdatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                "Type":  "application/pdf",
+                                                                                "FieldId":  "0f7cb077-c54a-f111-8ef3-000d3a261acd",
+                                                                                "UpdateTime":  "2026-05-12T09:24:32.9963957+00:00",
+                                                                                "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                                                "Id":  "bfaa1e68-404d-f111-8ef3-000d3a496455"
+                                                                            },
+                                                          "CompanyName":  "BP Polska",
+                                                          "UpdatedBy":  {
+                                                                            "Type":  2,
+                                                                            "Email":  "",
+                                                                            "IsActive":  true,
+                                                                            "CreateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                                            "UpdateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                                            "Id":  "5db4bd00-ffa9-429a-8379-24875e14544d",
+                                                                            "Name":  "Xelto_PC"
+                                                                        },
+                                                          "FraudFlag":  "true",
+                                                          "RecordOwner":  {
+                                                                              "Type":  0,
+                                                                              "Email":  "mikzielinski@gmail.com",
+                                                                              "IsActive":  true,
+                                                                              "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                              "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                              "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                              "Name":  "Mikolaj Zieliñski"
+                                                                          },
+                                                          "CarRegistration":  "WR145DPD",
+                                                          "NetPrice":  "975.61",
+                                                          "FleetManagerNote":  "The declared service is Parking Fee, but the invoice shows a fuel purchase category instead. The submitted amount of 975.61 PLN conflicts with an extracted net amount of 19392 PLN, and the declared price is 550.41% above the 150 PLN market maximum in Warszawa. Reject this claim and escalate for manual fraud investigation with vendor and tax ID verification.",
+                                                          "ServiceName":  "Parking Fee",
+                                                          "ServiceType":  7,
+                                                          "UpdateTime":  "2026-06-28T19:45:58.0735985+00:00",
+                                                          "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                                      }
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_y76TLm",
+                         "ElementRunId":  "37d23e2f-0314-4b50-bc56-409bffe0c189",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "Body":  {
+                                                     "FieldName":  "InvoiceRecipt"
+                                                 },
+                                        "QueryParameters":  {
+                                                                "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                                            },
+                                        "PathParameters":  {
+                                                               "EntityName":  "DPDPOC"
+                                                           }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Response":  {
+                                                          "Id":  "21fb907d-a191-4d1e-c0b7-08ded35d74a5",
+                                                          "FullName":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                          "MimeType":  "application/pdf",
+                                                          "Metadata":  {
+
+                                                                       }
+                                                      }
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_CyTQFO",
+                         "ElementRunId":  "db59513c-a181-4ee1-8797-3adb22340c3a",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "JsonData":  {
+                                                                              "Status":  "Rejected",
+                                                                              "CreatedBy":  {
+                                                                                                "Type":  0,
+                                                                                                "Email":  "mikzielinski@gmail.com",
+                                                                                                "IsActive":  true,
+                                                                                                "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                                                "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                                                "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                                "Name":  "Mikolaj Zieliñski"
+                                                                                            },
+                                                                              "GrossPrice":  1200,
+                                                                              "ServiceDescription":  "Potential anomaly detected for parking fee cost.",
+                                                                              "Amount":  "6",
+                                                                              "CreateTime":  "2026-05-08T09:42:13.7883429+00:00",
+                                                                              "TaxID":  "5260150798",
+                                                                              "InvoiceRecipt":  {
+                                                                                                    "Path":  "DPDPOC/4e72ce52-2113-4e16-89bd-019e06f75877/InvoiceRecipt",
+                                                                                                    "CreatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                                    "Size":  87004,
+                                                                                                    "CreateTime":  "2026-05-11T13:50:45.5190636+00:00",
+                                                                                                    "Name":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                                                                    "EntityId":  "4e2e38d9-bf4a-f111-8ef3-000d3a261acd",
+                                                                                                    "UpdatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                                    "Type":  "application/pdf",
+                                                                                                    "FieldId":  "0f7cb077-c54a-f111-8ef3-000d3a261acd",
+                                                                                                    "UpdateTime":  "2026-05-12T09:24:32.9963957+00:00",
+                                                                                                    "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                                                                    "Id":  "bfaa1e68-404d-f111-8ef3-000d3a496455"
+                                                                                                },
+                                                                              "CompanyName":  "BP Polska",
+                                                                              "UpdatedBy":  {
+                                                                                                "Type":  2,
+                                                                                                "Email":  "",
+                                                                                                "IsActive":  true,
+                                                                                                "CreateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                                                                "UpdateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                                                                "Id":  "5db4bd00-ffa9-429a-8379-24875e14544d",
+                                                                                                "Name":  "Xelto_PC"
+                                                                                            },
+                                                                              "FraudFlag":  "true",
+                                                                              "RecordOwner":  {
+                                                                                                  "Type":  0,
+                                                                                                  "Email":  "mikzielinski@gmail.com",
+                                                                                                  "IsActive":  true,
+                                                                                                  "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                                                  "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                                                                  "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                                                                  "Name":  "Mikolaj Zieliñski"
+                                                                                              },
+                                                                              "CarRegistration":  "WR145DPD",
+                                                                              "NetPrice":  "975.61",
+                                                                              "FleetManagerNote":  "The declared service is Parking Fee, but the invoice shows a fuel purchase category instead. The submitted amount of 975.61 PLN conflicts with an extracted net amount of 19392 PLN, and the declared price is 550.41% above the 150 PLN market maximum in Warszawa. Reject this claim and escalate for manual fraud investigation with vendor and tax ID verification.",
+                                                                              "ServiceName":  "Parking Fee",
+                                                                              "ServiceType":  7,
+                                                                              "UpdateTime":  "2026-06-28T19:45:58.0735985+00:00",
+                                                                              "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                                                          },
+                                                             "FileInvoice":  {
+                                                                                 "Id":  "21fb907d-a191-4d1e-c0b7-08ded35d74a5",
+                                                                                 "FullName":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                                                 "MimeType":  "application/pdf",
+                                                                                 "Metadata":  {
+
+                                                                                              }
+                                                                             }
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "InvoiceVendorCity":  "Warszawa",
+                                         "IsValid":  false,
+                                         "InvoiceVendorAddress":  "Al. Jerozolimskie 181B 02-222 Warszawa",
+                                         "ValidationStatus":  "failed",
+                                         "Summary":  "Invoice validation failed due to a severe net amount mismatch and tax ID mismatch against both invoice parties; fraud risk is high (score 145).",
+                                         "ValidationChecks":  "[{\"name\":\"Document Presence\",\"status\":\"passed\",\"critical\":true,\"message\":\"Invoice file was provided to the agent.\"},{\"name\":\"InvoiceData Extraction\",\"status\":\"passed\",\"critical\":true,\"message\":\"InvoiceData successfully extracted invoice fields from the provided PDF.\"},{\"name\":\"Document Type Detection\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document was identified as an invoice with header, line items, and summary totals.\"},{\"name\":\"Document Structure\",\"status\":\"passed\",\"critical\":true,\"message\":\"The extracted document contains the expected invoice header, items, and summary sections.\"},{\"name\":\"Document Readability\",\"status\":\"warning\",\"critical\":true,\"message\":\"The document is readable, but some extracted monetary fields appear inconsistent or low-confidence, including item net worth values expressed in USD while total amount is shown in PLN.\"},{\"name\":\"Invoice Data Completeness\",\"status\":\"warning\",\"critical\":true,\"message\":\"Critical invoice fields are present, but recommended fields are partially incomplete: seller IBAN and vehicle registration number were not extracted.\"},{\"name\":\"DPD Driver Cost Relevance\",\"status\":\"passed\",\"critical\":true,\"message\":\"The extracted cost category is Fuel Expense, which is an accepted DPD driver cost category, but it does not match the declared service Parking Fee.\"},{\"name\":\"Vehicle Registration Presence\",\"status\":\"warning\",\"critical\":false,\"message\":\"No vehicle registration number could be extracted from the invoice to compare with declared registration WR145DPD.\"},{\"name\":\"Amount Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Extracted net amount 19392 differs materially from declared netPrice 975.61 by more than 20%.\"},{\"name\":\"Tax ID Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Record tax ID 5260150798 does not match extracted seller tax ID 5261009190 or buyer tax ID 8522508440, indicating high fraud risk.\"},{\"name\":\"Declared Price Consistency\",\"status\":\"warning\",\"critical\":false,\"message\":\"Declared grossPrice 1200 deviates from expected gross 1200.00 based on netPrice 975.61 and 23% VAT by less than the warning threshold; however, invoice VAT appears to be 8%, so the record values may reflect a data-entry inconsistency rather than invoice fraud.\"},{\"name\":\"Suspicious Cost Indicator\",\"status\":\"passed\",\"critical\":false,\"message\":\"The extracted category Fuel Expense is not on the suspicious/rejected category list, but it conflicts with the declared service description for parking.\"}]"
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_CV3Wcf",
+                         "ElementRunId":  "ed83a4d1-2ba1-400b-8aa0-02730b581217",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "JsonData":  "{\"Status\":\"Rejected\",\"CreatedBy\":{\"Type\":0,\"Email\":\"mikzielinski@gmail.com\",\"IsActive\":true,\"CreateTime\":\"2026-05-08T08:23:46.45+00:00\",\"UpdateTime\":\"2026-05-08T08:23:46.45+00:00\",\"Id\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Name\":\"Mikolaj Zieliñski\"},\"GrossPrice\":1200,\"ServiceDescription\":\"Potential anomaly detected for parking fee cost.\",\"Amount\":\"6\",\"CreateTime\":\"2026-05-08T09:42:13.7883429+00:00\",\"TaxID\":\"5260150798\",\"InvoiceRecipt\":{\"Path\":\"DPDPOC/4e72ce52-2113-4e16-89bd-019e06f75877/InvoiceRecipt\",\"CreatedBy\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Size\":87004,\"CreateTime\":\"2026-05-11T13:50:45.5190636+00:00\",\"Name\":\"ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf\",\"EntityId\":\"4e2e38d9-bf4a-f111-8ef3-000d3a261acd\",\"UpdatedBy\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Type\":\"application/pdf\",\"FieldId\":\"0f7cb077-c54a-f111-8ef3-000d3a261acd\",\"UpdateTime\":\"2026-05-12T09:24:32.9963957+00:00\",\"RecordId\":\"4e72ce52-2113-4e16-89bd-019e06f75877\",\"Id\":\"bfaa1e68-404d-f111-8ef3-000d3a496455\"},\"CompanyName\":\"BP Polska\",\"UpdatedBy\":{\"Type\":2,\"Email\":\"\",\"IsActive\":true,\"CreateTime\":\"2026-06-11T12:12:55.74+00:00\",\"UpdateTime\":\"2026-06-11T12:12:55.74+00:00\",\"Id\":\"5db4bd00-ffa9-429a-8379-24875e14544d\",\"Name\":\"Xelto_PC\"},\"FraudFlag\":\"true\",\"RecordOwner\":{\"Type\":0,\"Email\":\"mikzielinski@gmail.com\",\"IsActive\":true,\"CreateTime\":\"2026-05-08T08:23:46.45+00:00\",\"UpdateTime\":\"2026-05-08T08:23:46.45+00:00\",\"Id\":\"03bb2b4d-6670-47f1-aa82-0cb38ab38c97\",\"Name\":\"Mikolaj Zieliñski\"},\"CarRegistration\":\"WR145DPD\",\"NetPrice\":\"975.61\",\"FleetManagerNote\":\"The declared service is Parking Fee, but the invoice shows a fuel purchase category instead. The submitted amount of 975.61 PLN conflicts with an extracted net amount of 19392 PLN, and the declared price is 550.41% above the 150 PLN market maximum in Warszawa. Reject this claim and escalate for manual fraud investigation with vendor and tax ID verification.\",\"ServiceName\":\"Parking Fee\",\"ServiceType\":7,\"UpdateTime\":\"2026-06-28T19:45:58.0735985+00:00\",\"Id\":\"4e72ce52-2113-4e16-89bd-019e06f75877\"}"
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Amount":  "6",
+                                         "CarRegistrationNum":  "WR145DPD",
+                                         "AnomalyScore":  "80",
+                                         "Summary":  "Metadata anomaly detected: Parking Fee of 975.61 PLN is far above expected range and description contains pre-flagged anomaly wording; risk is high (score 80).",
+                                         "AnomalyRisk":  "high",
+                                         "NetPrice":  "975.61",
+                                         "ServiceName":  "Parking Fee",
+                                         "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_5a49Ni",
+                         "ElementRunId":  "d31b33d7-2e2e-4f28-830b-66c85609cb42",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "ServiceName":  "Parking Fee",
+                                                             "ServiceAmount":  "6",
+                                                             "ServiceNetPrice":  "975.61",
+                                                             "ServiceAdress":  "Warszawa",
+                                                             "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "PriceDeviationPercent":  "550.41",
+                                         "PriceAnomalySeverit":  "critical",
+                                         "PriceAnomalyScore":  "40",
+                                         "Summary":  "Declared parking fee of 975.61 PLN exceeds fallback market maximum of 150 PLN by 550.41% — critical price anomaly detected in Warszawa.",
+                                         "MarketPriceMax":  "150"
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_d2mGAD",
+                         "ElementRunId":  "8864bd6f-987a-4805-ba0b-9aa8e878818a",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "IsValid":  "false",
+                                                             "ValidationStatus":  "failed",
+                                                             "ValidationChecks":  "[{\"name\":\"Document Presence\",\"status\":\"passed\",\"critical\":true,\"message\":\"Invoice file was provided to the agent.\"},{\"name\":\"InvoiceData Extraction\",\"status\":\"passed\",\"critical\":true,\"message\":\"InvoiceData successfully extracted invoice fields from the provided PDF.\"},{\"name\":\"Document Type Detection\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document was identified as an invoice with header, line items, and summary totals.\"},{\"name\":\"Document Structure\",\"status\":\"passed\",\"critical\":true,\"message\":\"The extracted document contains the expected invoice header, items, and summary sections.\"},{\"name\":\"Document Readability\",\"status\":\"warning\",\"critical\":true,\"message\":\"The document is readable, but some extracted monetary fields appear inconsistent or low-confidence, including item net worth values expressed in USD while total amount is shown in PLN.\"},{\"name\":\"Invoice Data Completeness\",\"status\":\"warning\",\"critical\":true,\"message\":\"Critical invoice fields are present, but recommended fields are partially incomplete: seller IBAN and vehicle registration number were not extracted.\"},{\"name\":\"DPD Driver Cost Relevance\",\"status\":\"passed\",\"critical\":true,\"message\":\"The extracted cost category is Fuel Expense, which is an accepted DPD driver cost category, but it does not match the declared service Parking Fee.\"},{\"name\":\"Vehicle Registration Presence\",\"status\":\"warning\",\"critical\":false,\"message\":\"No vehicle registration number could be extracted from the invoice to compare with declared registration WR145DPD.\"},{\"name\":\"Amount Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Extracted net amount 19392 differs materially from declared netPrice 975.61 by more than 20%.\"},{\"name\":\"Tax ID Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Record tax ID 5260150798 does not match extracted seller tax ID 5261009190 or buyer tax ID 8522508440, indicating high fraud risk.\"},{\"name\":\"Declared Price Consistency\",\"status\":\"warning\",\"critical\":false,\"message\":\"Declared grossPrice 1200 deviates from expected gross 1200.00 based on netPrice 975.61 and 23% VAT by less than the warning threshold; however, invoice VAT appears to be 8%, so the record values may reflect a data-entry inconsistency rather than invoice fraud.\"},{\"name\":\"Suspicious Cost Indicator\",\"status\":\"passed\",\"critical\":false,\"message\":\"The extracted category Fuel Expense is not on the suspicious/rejected category list, but it conflicts with the declared service description for parking.\"}]",
+                                                             "InvoiceSummary":  "Invoice validation failed due to a severe net amount mismatch and tax ID mismatch against both invoice parties; fraud risk is high (score 145).",
+                                                             "InvoiceVendorAddress":  "Al. Jerozolimskie 181B 02-222 Warszawa",
+                                                             "InvoiceVendorCity":  "Warszawa",
+                                                             "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                             "ServiceName":  "Parking Fee",
+                                                             "NetPrice":  "975.61",
+                                                             "AnomalyRisk":  "high",
+                                                             "FormSummary":  "Metadata anomaly detected: Parking Fee of 975.61 PLN is far above expected range and description contains pre-flagged anomaly wording; risk is high (score 80).",
+                                                             "PriceAnomalySeverity":  "critical",
+                                                             "PriceDeviationPercent":  "550.41",
+                                                             "PriceAnomalyScore":  "40",
+                                                             "MarketPriceMax":  "150",
+                                                             "PriceSummary":  "Declared parking fee of 975.61 PLN exceeds fallback market maximum of 150 PLN by 550.41% — critical price anomaly detected in Warszawa.",
+                                                             "AnomalyScore":  "80",
+                                                             "CarRegistrationNum":  "WR145DPD"
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Decision":  "AUTO-REJECT",
+                                         "FleetManagerNote":  "The declared service is Parking Fee, but the invoice appears to be for Fuel Expense. The invoice amount of 19,392 PLN differs sharply from the declared 975.61 PLN, and the submitted parking fee is 550.41% above the market maximum of 150 PLN. Reject this claim and require a full manual fraud investigation with vendor and invoice verification.",
+                                         "Escalate":  "true",
+                                         "RiskLevel":  "critical",
+                                         "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                         "CombinedScore":  "250"
+                                     }
+                     },
+                     {
+                         "ElementId":  "Activity_saveDF",
+                         "ElementRunId":  "b21860b6-db1a-4d0b-88a9-e2f020f35389",
+                         "IsMarker":  false,
+                         "Inputs":  {
+                                        "JobArguments":  {
+                                                             "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                             "Decision":  "AUTO-REJECT",
+                                                             "CombinedScore":  "250",
+                                                             "RiskLevel":  "critical",
+                                                             "FleetManagerNote":  "The declared service is Parking Fee, but the invoice appears to be for Fuel Expense. The invoice amount of 19,392 PLN differs sharply from the declared 975.61 PLN, and the submitted parking fee is 550.41% above the market maximum of 150 PLN. Reject this claim and require a full manual fraud investigation with vendor and invoice verification.",
+                                                             "CarRegistrationNum":  "WR145DPD"
+                                                         }
+                                    },
+                         "InputDefinitions":  {
+
+                                              },
+                         "Outputs":  {
+                                         "Error":  {
+                                                       "Code":  "Serverless.PythonCodedAgent.PrepareEnvironmentError",
+                                                       "Message":  "Failure in the Orchestrator Job",
+                                                       "Detail":  "An error occurred while installing the package dependencies. Please try again. If the error persists, please contact support.",
+                                                       "Category":  "System",
+                                                       "Status":  502,
+                                                       "Response":  null,
+                                                       "Element":  null
+                                                   }
+                                     }
+                     }
+                 ],
+    "Globals":  {
+                    "InRecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                    "Summary2":  "Metadata anomaly detected: Parking Fee of 975.61 PLN is far above expected range and description contains pre-flagged anomaly wording; risk is high (score 80).",
+                    "Summary3":  "Declared parking fee of 975.61 PLN exceeds fallback market maximum of 150 PLN by 550.41% — critical price anomaly detected in Warszawa.",
+                    "SaveFlagRecordId":  null,
+                    "InvoiceVendorCity":  "Warszawa",
+                    "SaveMessage":  null,
+                    "Amount":  "6",
+                    "CreatedById":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                    "Decision":  "AUTO-REJECT",
+                    "RecordOwnerId":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                    "ErrorSaveDF":  {
+                                        "Code":  "Serverless.PythonCodedAgent.PrepareEnvironmentError",
+                                        "Message":  "Failure in the Orchestrator Job",
+                                        "Detail":  "An error occurred while installing the package dependencies. Please try again. If the error persists, please contact support.",
+                                        "Category":  "System",
+                                        "Status":  502,
+                                        "Response":  null,
+                                        "Element":  "DataFabricSaver"
+                                    },
+                    "Id2":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                    "FleetManagerNote":  "The declared service is Parking Fee, but the invoice appears to be for Fuel Expense. The invoice amount of 19,392 PLN differs sharply from the declared 975.61 PLN, and the submitted parking fee is 550.41% above the market maximum of 150 PLN. Reject this claim and require a full manual fraud investigation with vendor and invoice verification.",
+                    "Escalate":  "true",
+                    "PriceDeviationPercent":  "550.41",
+                    "CarRegistrationNum":  "WR145DPD",
+                    "RiskLevel":  "critical",
+                    "AnomalyScore":  "80",
+                    "IsValid":  false,
+                    "Error2":  null,
+                    "Response":  {
+                                     "Status":  "Rejected",
+                                     "CreatedBy":  {
+                                                       "Type":  0,
+                                                       "Email":  "mikzielinski@gmail.com",
+                                                       "IsActive":  true,
+                                                       "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                       "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                       "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                       "Name":  "Mikolaj Zieliñski"
+                                                   },
+                                     "GrossPrice":  1200,
+                                     "ServiceDescription":  "Potential anomaly detected for parking fee cost.",
+                                     "Amount":  "6",
+                                     "CreateTime":  "2026-05-08T09:42:13.7883429+00:00",
+                                     "TaxID":  "5260150798",
+                                     "InvoiceRecipt":  {
+                                                           "Path":  "DPDPOC/4e72ce52-2113-4e16-89bd-019e06f75877/InvoiceRecipt",
+                                                           "CreatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                           "Size":  87004,
+                                                           "CreateTime":  "2026-05-11T13:50:45.5190636+00:00",
+                                                           "Name":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                                           "EntityId":  "4e2e38d9-bf4a-f111-8ef3-000d3a261acd",
+                                                           "UpdatedBy":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                           "Type":  "application/pdf",
+                                                           "FieldId":  "0f7cb077-c54a-f111-8ef3-000d3a261acd",
+                                                           "UpdateTime":  "2026-05-12T09:24:32.9963957+00:00",
+                                                           "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                                                           "Id":  "bfaa1e68-404d-f111-8ef3-000d3a496455"
+                                                       },
+                                     "CompanyName":  "BP Polska",
+                                     "UpdatedBy":  {
+                                                       "Type":  2,
+                                                       "Email":  "",
+                                                       "IsActive":  true,
+                                                       "CreateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                       "UpdateTime":  "2026-06-11T12:12:55.74+00:00",
+                                                       "Id":  "5db4bd00-ffa9-429a-8379-24875e14544d",
+                                                       "Name":  "Xelto_PC"
+                                                   },
+                                     "FraudFlag":  "true",
+                                     "RecordOwner":  {
+                                                         "Type":  0,
+                                                         "Email":  "mikzielinski@gmail.com",
+                                                         "IsActive":  true,
+                                                         "CreateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                         "UpdateTime":  "2026-05-08T08:23:46.45+00:00",
+                                                         "Id":  "03bb2b4d-6670-47f1-aa82-0cb38ab38c97",
+                                                         "Name":  "Mikolaj Zieliñski"
+                                                     },
+                                     "CarRegistration":  "WR145DPD",
+                                     "NetPrice":  "975.61",
+                                     "FleetManagerNote":  "The declared service is Parking Fee, but the invoice shows a fuel purchase category instead. The submitted amount of 975.61 PLN conflicts with an extracted net amount of 19392 PLN, and the declared price is 550.41% above the 150 PLN market maximum in Warszawa. Reject this claim and escalate for manual fraud investigation with vendor and tax ID verification.",
+                                     "ServiceName":  "Parking Fee",
+                                     "ServiceType":  7,
+                                     "UpdateTime":  "2026-06-28T19:45:58.0735985+00:00",
+                                     "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877"
+                                 },
+                    "RecordId":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                    "Error3":  null,
+                    "InvoiceVendorAddress":  "Al. Jerozolimskie 181B 02-222 Warszawa",
+                    "SaveSuccess":  null,
+                    "PriceAnomalySeverit":  "critical",
+                    "PriceAnomalyScore":  "40",
+                    "ValidationStatus":  "failed",
+                    "UpdatedById":  "5db4bd00-ffa9-429a-8379-24875e14544d",
+                    "Summary":  "Invoice validation failed due to a severe net amount mismatch and tax ID mismatch against both invoice parties; fraud risk is high (score 145).",
+                    "AnomalyRisk":  "high",
+                    "CombinedScore":  "250",
+                    "NetPrice":  "975.61",
+                    "SavePocUpdateTime":  null,
+                    "ServiceName":  "Parking Fee",
+                    "ValidationChecks":  "[{\"name\":\"Document Presence\",\"status\":\"passed\",\"critical\":true,\"message\":\"Invoice file was provided to the agent.\"},{\"name\":\"InvoiceData Extraction\",\"status\":\"passed\",\"critical\":true,\"message\":\"InvoiceData successfully extracted invoice fields from the provided PDF.\"},{\"name\":\"Document Type Detection\",\"status\":\"passed\",\"critical\":true,\"message\":\"The document was identified as an invoice with header, line items, and summary totals.\"},{\"name\":\"Document Structure\",\"status\":\"passed\",\"critical\":true,\"message\":\"The extracted document contains the expected invoice header, items, and summary sections.\"},{\"name\":\"Document Readability\",\"status\":\"warning\",\"critical\":true,\"message\":\"The document is readable, but some extracted monetary fields appear inconsistent or low-confidence, including item net worth values expressed in USD while total amount is shown in PLN.\"},{\"name\":\"Invoice Data Completeness\",\"status\":\"warning\",\"critical\":true,\"message\":\"Critical invoice fields are present, but recommended fields are partially incomplete: seller IBAN and vehicle registration number were not extracted.\"},{\"name\":\"DPD Driver Cost Relevance\",\"status\":\"passed\",\"critical\":true,\"message\":\"The extracted cost category is Fuel Expense, which is an accepted DPD driver cost category, but it does not match the declared service Parking Fee.\"},{\"name\":\"Vehicle Registration Presence\",\"status\":\"warning\",\"critical\":false,\"message\":\"No vehicle registration number could be extracted from the invoice to compare with declared registration WR145DPD.\"},{\"name\":\"Amount Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Extracted net amount 19392 differs materially from declared netPrice 975.61 by more than 20%.\"},{\"name\":\"Tax ID Consistency\",\"status\":\"failed\",\"critical\":true,\"message\":\"Record tax ID 5260150798 does not match extracted seller tax ID 5261009190 or buyer tax ID 8522508440, indicating high fraud risk.\"},{\"name\":\"Declared Price Consistency\",\"status\":\"warning\",\"critical\":false,\"message\":\"Declared grossPrice 1200 deviates from expected gross 1200.00 based on netPrice 975.61 and 23% VAT by less than the warning threshold; however, invoice VAT appears to be 8%, so the record values may reflect a data-entry inconsistency rather than invoice fraud.\"},{\"name\":\"Suspicious Cost Indicator\",\"status\":\"passed\",\"critical\":false,\"message\":\"The extracted category Fuel Expense is not on the suspicious/rejected category list, but it conflicts with the declared service description for parking.\"}]",
+                    "Response3":  {
+                                      "Id":  "21fb907d-a191-4d1e-c0b7-08ded35d74a5",
+                                      "FullName":  "ksef_5261009190-20260503-67C964000001-0820260503-50-k3eps.pdf",
+                                      "MimeType":  "application/pdf",
+                                      "Metadata":  {
+
+                                                   }
+                                  },
+                    "Error4":  null,
+                    "MarketPriceMax":  "150",
+                    "Error6":  null,
+                    "Error5":  null,
+                    "Id":  "4e72ce52-2113-4e16-89bd-019e06f75877",
+                    "Error":  null
+                },
+    "InstanceId":  "bd4be07c-e4db-46d7-afd3-6edfb7481b45",
+    "WorkflowId":  "bd4be07c-e4db-46d7-afd3-6edfb7481b45/BpmnGenericWorkflow",
+    "ParentElementId":  null,
+    "GlobalDefinitions":  {
+                              "InRecordId":  {
+                                                 "Name":  "InRecord_Id",
+                                                 "Type":  "string"
+                                             },
+                              "Summary2":  {
+                                               "Name":  "summary",
+                                               "Type":  "string"
+                                           },
+                              "Summary3":  {
+                                               "Name":  "summary",
+                                               "Type":  "string"
+                                           },
+                              "SaveFlagRecordId":  {
+                                                       "Name":  "flagRecordId",
+                                                       "Type":  "string"
+                                                   },
+                              "InvoiceVendorCity":  {
+                                                        "Name":  "invoiceVendorCity",
+                                                        "Type":  "string"
+                                                    },
+                              "SaveMessage":  {
+                                                  "Name":  "message",
+                                                  "Type":  "string"
+                                              },
+                              "Amount":  {
+                                             "Name":  "amount",
+                                             "Type":  "string"
+                                         },
+                              "CreatedById":  {
+                                                  "Name":  "CreatedBy.Id",
+                                                  "Type":  "string"
+                                              },
+                              "Decision":  {
+                                               "Name":  "decision",
+                                               "Type":  "string"
+                                           },
+                              "RecordOwnerId":  {
+                                                    "Name":  "RecordOwner.Id",
+                                                    "Type":  "string"
+                                                },
+                              "ErrorSaveDF":  {
+                                                  "Name":  "Error",
+                                                  "Type":  "jsonSchema"
+                                              },
+                              "Id2":  {
+                                          "Name":  "Id",
+                                          "Type":  "string"
+                                      },
+                              "FleetManagerNote":  {
+                                                       "Name":  "fleetManagerNote",
+                                                       "Type":  "string"
+                                                   },
+                              "Escalate":  {
+                                               "Name":  "escalate",
+                                               "Type":  "string"
+                                           },
+                              "PriceDeviationPercent":  {
+                                                            "Name":  "priceDeviationPercent",
+                                                            "Type":  "string"
+                                                        },
+                              "CarRegistrationNum":  {
+                                                         "Name":  "carRegistrationNum",
+                                                         "Type":  "string"
+                                                     },
+                              "RiskLevel":  {
+                                                "Name":  "riskLevel",
+                                                "Type":  "string"
+                                            },
+                              "AnomalyScore":  {
+                                                   "Name":  "anomalyScore",
+                                                   "Type":  "string"
+                                               },
+                              "IsValid":  {
+                                              "Name":  "isValid",
+                                              "Type":  "boolean"
+                                          },
+                              "Error2":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "Response":  {
+                                               "Name":  "response",
+                                               "Type":  "jsonSchema"
+                                           },
+                              "RecordId":  {
+                                               "Name":  "recordId",
+                                               "Type":  "string"
+                                           },
+                              "Error3":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "InvoiceVendorAddress":  {
+                                                           "Name":  "invoiceVendorAddress",
+                                                           "Type":  "string"
+                                                       },
+                              "SaveSuccess":  {
+                                                  "Name":  "success",
+                                                  "Type":  "boolean"
+                                              },
+                              "PriceAnomalySeverit":  {
+                                                          "Name":  "priceAnomalySeverit",
+                                                          "Type":  "string"
+                                                      },
+                              "PriceAnomalyScore":  {
+                                                        "Name":  "priceAnomalyScore",
+                                                        "Type":  "string"
+                                                    },
+                              "ValidationStatus":  {
+                                                       "Name":  "validationStatus",
+                                                       "Type":  "string"
+                                                   },
+                              "UpdatedById":  {
+                                                  "Name":  "UpdatedBy.Id",
+                                                  "Type":  "string"
+                                              },
+                              "Summary":  {
+                                              "Name":  "summary",
+                                              "Type":  "string"
+                                          },
+                              "AnomalyRisk":  {
+                                                  "Name":  "anomalyRisk",
+                                                  "Type":  "string"
+                                              },
+                              "CombinedScore":  {
+                                                    "Name":  "combinedScore",
+                                                    "Type":  "string"
+                                                },
+                              "NetPrice":  {
+                                               "Name":  "netPrice",
+                                               "Type":  "string"
+                                           },
+                              "SavePocUpdateTime":  {
+                                                        "Name":  "pocUpdateTime",
+                                                        "Type":  "string"
+                                                    },
+                              "ServiceName":  {
+                                                  "Name":  "serviceName",
+                                                  "Type":  "string"
+                                              },
+                              "ValidationChecks":  {
+                                                       "Name":  "validationChecks",
+                                                       "Type":  "string"
+                                                   },
+                              "Response3":  {
+                                                "Name":  "response",
+                                                "Type":  "file"
+                                            },
+                              "Error4":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "MarketPriceMax":  {
+                                                     "Name":  "marketPriceMax",
+                                                     "Type":  "string"
+                                                 },
+                              "Error6":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "Error5":  {
+                                             "Name":  "Error",
+                                             "Type":  "jsonSchema"
+                                         },
+                              "Id":  {
+                                         "Name":  "id",
+                                         "Type":  "string"
+                                     },
+                              "Error":  {
+                                            "Name":  "Error",
+                                            "Type":  "jsonSchema"
+                                        }
+                          }
+}

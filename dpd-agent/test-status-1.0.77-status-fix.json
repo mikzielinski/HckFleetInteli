@@ -1,0 +1,21 @@
+{
+  "version": "1.0.77",
+  "fix": "Status overwrite after re-analysis (Driver Corrected → Rejected)",
+  "deployMethod": "uip or packages upload DataFabricSaver_1.0.77.nupkg + update-version 78a94dc0 on folder 5266330f",
+  "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+  "dataFabricSaverReleaseKey": "78a94dc0-521e-413b-afc0-f1c925fd63fa",
+  "dataFabricSaverVersion": "1.0.77",
+  "agenticProcessVersion": "1.0.76",
+  "test": {
+    "recordId": "4e72ce52-2113-4e16-89bd-019e06f75877",
+    "instanceId": "ae6e003e-ab88-43bf-b82f-fd11b86be67b",
+    "priorStatusScenario": "fraud AUTO-REJECT after analysis",
+    "decision": "AUTO-REJECT",
+    "appliedStatus": "Rejected",
+    "pocStatusAfterSave": "Rejected",
+    "fraudFlag": "true",
+    "saveSuccess": true,
+    "combinedScore": "255"
+  },
+  "driverCorrectedNote": "Staging had no Driver Corrected records; logic verified via unconditional Status overwrite + AppliedStatus output. Fleet Manager markDriverCorrectionReceived now skips when Status is already Approved/Rejected/Under Review/Flagged."
+}

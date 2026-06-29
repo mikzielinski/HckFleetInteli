@@ -1,0 +1,70 @@
+{
+  "version": "1.1.0",
+  "settings": {
+    "model": "gpt-5.4",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "recordId": { "type": "string" },
+      "decision": { "type": "string" },
+      "combinedScore": { "type": "string" },
+      "riskLevel": { "type": "string" },
+      "fleetManagerNote": { "type": "string" },
+      "carRegistrationNum": { "type": "string" }
+    },
+    "required": ["recordId", "decision"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "success": {
+        "type": "boolean"
+      },
+      "pocUpdateTime": {
+        "type": "string"
+      },
+      "flagRecordId": {
+        "type": "string"
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "showProjectCreationExperience": false,
+    "targetRuntime": "pythonAgent"
+  },
+  "type": "lowCode",
+  "projectId": "d227619b-9163-41e8-abc9-ad3e73fea000",
+  "messages": [
+    {
+      "role": "system",
+      "content": "DataFabricSaver coded agent.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "DataFabricSaver coded agent."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Save decision to Data Fabric.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Save decision to Data Fabric."
+        }
+      ]
+    }
+  ]
+}

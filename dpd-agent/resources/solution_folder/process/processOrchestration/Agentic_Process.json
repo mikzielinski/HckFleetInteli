@@ -1,0 +1,181 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Agentic Process",
+    "kind": "process",
+    "type": "processOrchestration",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "6f95aec0-e7d2-400f-9797-71892fb2ddb7",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "Agentic Process",
+        "kind": "package"
+      }
+    ],
+    "runtimeDependencies": [
+      {
+        "bindingType": "process",
+        "bindingKey": "FormInvestigator",
+        "bindingValues": {
+          "name": {
+            "defaultValue": "FormInvestigator",
+            "isExpression": false
+          },
+          "folderPath": {
+            "defaultValue": "Shared/DPDDataInvestigator 29",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "Validate Form Entry",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process",
+        "resourceKey": "f8bee44c-ef63-4164-b4b7-8a65214c556d",
+        "resourceName": "FormInvestigator_1",
+        "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3"
+      },
+      {
+        "bindingType": "process",
+        "bindingKey": "DPDInvoiceValidation",
+        "bindingValues": {
+          "name": {
+            "defaultValue": "DPDInvoiceValidation",
+            "isExpression": false
+          },
+          "folderPath": {
+            "defaultValue": "Shared/DPDDataInvestigator 29",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "DPD Attachement Checking Agent",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process",
+        "resourceKey": "db35a129-c2c0-41cc-9780-c6d582280bcf",
+        "resourceName": "DPDInvoiceValidation_1",
+        "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3"
+      },
+      {
+        "bindingType": "process",
+        "bindingKey": "Service Prices Investigator",
+        "bindingValues": {
+          "name": {
+            "defaultValue": "Service Prices Investigator",
+            "isExpression": false
+          },
+          "folderPath": {
+            "defaultValue": "Shared/DPDDataInvestigator 29",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "Check reported prices",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process",
+        "resourceKey": "efabef6c-b85b-486c-afd0-608102f33b5b",
+        "resourceName": "Service Prices Investigator_1",
+        "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3"
+      },
+      {
+        "bindingType": "process",
+        "bindingKey": "DecisionAgent",
+        "bindingValues": {
+          "name": {
+            "defaultValue": "DecisionAgent",
+            "isExpression": false
+          },
+          "folderPath": {
+            "defaultValue": "Shared/DPDDataInvestigator 29",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "DecisionAgent",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process",
+        "resourceKey": "9a87b692-a85b-4bf9-91cb-bc1d82633391",
+        "resourceName": "DecisionAgent_1",
+        "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3"
+      },
+      {
+        "bindingType": "process",
+        "bindingKey": "DataFabricSaver",
+        "bindingValues": {
+          "name": {
+            "defaultValue": "DataFabricSaver",
+            "isExpression": false
+          },
+          "folderPath": {
+            "defaultValue": "Shared/DPDDataInvestigator 29",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "DataFabricSaver",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process",
+        "resourceKey": "78a94dc0-521e-413b-afc0-f1c925fd63fa",
+        "resourceName": "DataFabricSaver_1",
+        "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3"
+      },
+      {
+        "bindingType": "Connection",
+        "bindingKey": "f37da6da-f786-40ab-878e-80fc7edfaaa4",
+        "bindingValues": {
+          "connectionId": {
+            "defaultValue": "f37da6da-f786-40ab-878e-80fc7edfaaa4",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "Get Entity Record by ID",
+          "bindingsVersion": "2.2",
+          "connector": "uipath-uipath-dataservice",
+          "useConnectionService": "true"
+        },
+        "resourceKind": "Connection",
+        "resourceType": "uipath-uipath-dataservice",
+        "resourceKey": "f37da6da-f786-40ab-878e-80fc7edfaaa4",
+        "resourceName": "mikzielinski@gmail.com",
+        "folderKey": "e58b81fa-0e40-419c-a25d-21db29d0f310"
+      }
+    ],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "ProcessOrchestration",
+      "name": "Agentic Process",
+      "package": {
+        "key": "3969d7c6-2458-44fa-b97a-f78f92526fb7"
+      },
+      "packageName": "DPDDataInvestigator.agentic.Agentic.Process",
+      "inputArguments": "{}",
+      "hiddenForAttendedUser": false,
+      "alwaysRunning": false,
+      "autoStartProcess": false,
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "tags": []
+    },
+    "locks": [],
+    "key": "78eaf270-9ddf-4ba1-a52a-ff859a9ca671",
+    "files": []
+  }
+}

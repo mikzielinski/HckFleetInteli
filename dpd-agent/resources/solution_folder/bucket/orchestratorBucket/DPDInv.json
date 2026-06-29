@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DPDInv",
+    "kind": "bucket",
+    "type": "orchestratorBucket",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Orchestrator",
+      "name": "DPDInv",
+      "options": "AccessDataThroughOrchestrator",
+      "tags": []
+    },
+    "locks": [],
+    "key": "4c59044c-082b-4d31-82de-a69652ddc5bb",
+    "files": []
+  }
+}

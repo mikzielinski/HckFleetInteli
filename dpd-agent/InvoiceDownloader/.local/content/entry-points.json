@@ -1,0 +1,35 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "accccdd2-52f1-4e2c-a5f1-690643bea878",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "RecordID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "RecordID"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "InvoiceFileData": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

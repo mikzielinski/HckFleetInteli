@@ -1,0 +1,7 @@
+﻿{
+  "Result": "Success",
+  "Code": "AgentToolDiscover",
+  "Data": {
+    "Message": "No tools found for this connector"
+  }
+}

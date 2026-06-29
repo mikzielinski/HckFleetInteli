@@ -1,0 +1,6 @@
+{
+  "ProjectType": "Agent",
+  "Name": "Service Prices Investigator",
+  "Description": "Price Intelligence",
+  "MainFile": null
+}

@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" this:Main.FlagStatus="Open" this:Main.AssignedTo="Fleet Manager" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:de="clr-namespace:DataService.Entities;assembly=DataService.DataService.Entities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:uda="clr-namespace:UiPath.DataService.Activities;assembly=UiPath.DataService.Activities.Core" xmlns:udam="clr-namespace:UiPath.DataService.Activities.Models;assembly=UiPath.DataService.Activities.Core" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="value of recordId" Name="RelatedCostRecordID" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="&quot;Fraud&quot; if AUTO-REJECT, &quot;Review&quot; if MANUAL-REVIEW" Name="FlagType" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="&quot;Open&quot;" Name="FlagStatus" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="value of riskLevel (critical/high/medium)" Name="Severity" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="value of combinedScore as string" Name="AIConfidenceScore" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="value of fleetManagerNote" Name="Description" Type="InArgument(x:String)" />
+    <x:Property Name="AssignedTo" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Today's date in YYYY-MM-DD format" Name="FilagedatDate" Type="InArgument(x:String)" />
+    <x:Property Name="FlagID" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Main cost record ID cfrom DPDPOC" Name="recordID" Type="InArgument(x:String)" />
+    <x:Property Name="CreatedRecordID" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="The actual vehicle registration number from the expense submission,  e.g. WR145DPD. Pass the real value, not a placeholder." Name="CarRegistraction" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="One concrete action sentence for the Fleet Manager describing  the immediate next step required, based on the primary detected  anomaly. Example: &quot;Contact driver and request corrected invoice  matching the declared service type.&quot;" Name="RequiresAction" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Main.RelatedCostRecordID>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.RelatedCostRecordID>
+  <this:Main.FlagType>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.FlagType>
+  <this:Main.Severity>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.Severity>
+  <this:Main.AIConfidenceScore>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.AIConfidenceScore>
+  <this:Main.Description>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.Description>
+  <this:Main.FilagedatDate>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.FilagedatDate>
+  <this:Main.FlagID>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.FlagID>
+  <this:Main.recordID>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.recordID>
+  <this:Main.CarRegistraction>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.CarRegistraction>
+  <this:Main.RequiresAction>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.RequiresAction>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="24">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System</x:String>
+      <x:String>UiPath.DataService.Activities</x:String>
+      <x:String>UiPath.DataService.Definition</x:String>
+      <x:String>UiPath.DataService.Activities.Models</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>DataService.Entities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="18">
+      <AssemblyReference>DataService.DataService.Entities</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Activities.Core</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Definition</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Core</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Annotations</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap:VirtualizedContainerService.HintSize="356,732" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="flagRecordID" />
+      <Variable x:TypeArguments="scg:IList(de:DPDB2BVehicles)" Name="outputVehiculeData" />
+      <Variable x:TypeArguments="de:DPDVehicleFlags" Default="[new DataService.Entities.DPDVehicleFlags]" Name="createdDPDVehicleFlagsRecord" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:ManualTrigger Result="{x:Null}" DisplayName="Manual Trigger" sap2010:WorkflowViewState.IdRef="ManualTrigger_1" />
+    <ui:CommentOut DisplayName="Disabled activities" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+      <ui:CommentOut.Body>
+        <Sequence DisplayName="Ignored Activities" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[FlagType]" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+            <Switch.Default>
+              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_3" />
+            </Switch.Default>
+            <Sequence x:Key="UnauthorizedService" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <Assign DisplayName="Assign" sap2010:WorkflowViewState.IdRef="Assign_2" />
+            </Sequence>
+            <x:Null x:Key="ExcessiveParkingFees" />
+            <x:Null x:Key="ExcessiveWashing" />
+            <x:Null x:Key="ExpiredInsurance" />
+            <x:Null x:Key="FrequentRepairs" />
+            <x:Null x:Key="GPSOffline" />
+            <x:Null x:Key="HighFuelConsumption" />
+            <x:Null x:Key="HighIncidentRate" />
+            <x:Null x:Key="InspectionOverdue" />
+            <x:Null x:Key="LongIdleTime" />
+            <x:Null x:Key="RouteDeviation" />
+            <x:Null x:Key="SuspiciousMileage" />
+            <x:Null x:Key="VehicleOverloaded" />
+          </Switch>
+        </Sequence>
+      </ui:CommentOut.Body>
+    </ui:CommentOut>
+    <uda:QueryEntityRecords x:TypeArguments="de:DPDB2BVehicles" TotalRecords="{x:Null}" sap:WorkflowViewStateService.ViewState="{x:Null}" ContinueOnError="False" DisplayName="Query vehicle records from Data Service by car registration." EntityId="090e7421-c34a-f111-8ef3-000d3a261acd" ExpansionDepth="2" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_1" OutputRecords="[outputVehiculeData]" QueriedEntityId="090e7421-c34a-f111-8ef3-000d3a261acd" Skip="0" SortAscending="True" SortByField="Id" TimeoutInMs="30000" Top="100">
+      <uda:QueryEntityRecords.FilterArguments>
+        <uda:FilterArgument FilterActivityType="{x:Null}">
+          <uda:FilterArgument.Filter>
+            <uda:GroupFilter Index="0" Operator="AND">
+              <uda:GroupFilter.Filters>
+                <scg:List x:TypeArguments="uda:SimpleFilter" Capacity="4">
+                  <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="CarRegistration" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="=" ValueIndex="0" />
+                </scg:List>
+              </uda:GroupFilter.Filters>
+              <uda:GroupFilter.Groups>
+                <scg:List x:TypeArguments="uda:GroupFilter" Capacity="0" />
+              </uda:GroupFilter.Groups>
+            </uda:GroupFilter>
+          </uda:FilterArgument.Filter>
+        </uda:FilterArgument>
+      </uda:QueryEntityRecords.FilterArguments>
+      <uda:QueryEntityRecords.FilterValues>
+        <scg:List x:TypeArguments="InArgument" Capacity="4">
+          <InArgument x:TypeArguments="x:String">[CarRegistraction]</InArgument>
+        </scg:List>
+      </uda:QueryEntityRecords.FilterValues>
+    </uda:QueryEntityRecords>
+    <ui:ForEach x:TypeArguments="de:DPDB2BVehicles" CurrentIndex="{x:Null}" sap:WorkflowViewStateService.ViewState="{x:Null}" DisplayName="For each DPD vehicle, create a new flag record in Data Service" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[outputVehiculeData]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="de:DPDB2BVehicles">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="de:DPDB2BVehicles" Name="currentDPDB2BVehicles" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Assign DisplayName="Assign 1" sap2010:WorkflowViewState.IdRef="Assign_3">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[flagRecordID]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[recordID]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <uda:CreateEntityRecord x:TypeArguments="de:DPDVehicleFlags" InputEntity="{x:Null}" IsInRecordView="{x:Null}" sap:WorkflowViewStateService.ViewState="{x:Null}" VisibleDynamicPropertiesInfo="{x:Null}" ContinueOnError="False" DisplayName="Create a new DPD vehicle flag record." EntityId="8d83c3fe-c34a-f111-8ef3-000d3a261acd" ExpansionDepth="2" sap2010:WorkflowViewState.IdRef="CreateEntityRecord`1_1" InputEntityInFieldView="[new DataService.Entities.DPDVehicleFlags() With {  .AIConfidenceScore = AIConfidenceScore,  .AssignedTo = AssignedTo,  .CarRegistration = CarRegistraction,  .CompanyID = currentDPDB2BVehicles.CompanyID,  .Description = Description,  .FlagID = Guid.NewGuid().ToString(),  .FlagStatus = DirectCast([Enum].Parse(GetType(DataService.Entities.DPDStatus), FlagStatus), DataService.Entities.DPDStatus),  .FllagedatDate = FilagedatDate,  .RecordID = flagRecordID,  .RelatedCostRecordID = RelatedCostRecordID,  .RequiresAction = RequiresAction,  .Severity = DirectCast([Enum].Parse(GetType(DataService.Entities.DPDSeverity), Severity), DataService.Entities.DPDSeverity),  .VehicleID = currentDPDB2BVehicles.VehicleID }]" OutputEntity="[createdDPDVehicleFlagsRecord]" TimeoutInMs="30000">
+              <uda:CreateEntityRecord.State>
+                <udam:RecordState>
+                  <udam:RecordState.SelectedFields>
+                    <scg:List x:TypeArguments="udam:DynamicEntityField" Capacity="14">
+                      <udam:DynamicEntityField Id="a383c3fe-c34a-f111-8ef3-000d3a261acd" Name="AIConfidenceScore">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[AIConfidenceScore]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="a083c3fe-c34a-f111-8ef3-000d3a261acd" Name="AssignedTo">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[AssignedTo]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="5ff8de04-e165-f111-8fcb-000d3ab1a7ac" Name="CarRegistration">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[CarRegistraction]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="9983c3fe-c34a-f111-8ef3-000d3a261acd" Name="CompanyID">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[currentDPDB2BVehicles.CompanyID]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="9e83c3fe-c34a-f111-8ef3-000d3a261acd" Name="Description">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[Description]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="9783c3fe-c34a-f111-8ef3-000d3a261acd" Name="FlagID">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[Guid.NewGuid().ToString()]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="52ba95ed-c44a-f111-8ef3-000d3a261acd" Name="FlagStatus">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="de:DPDStatus">[DirectCast([Enum].Parse(GetType(DataService.Entities.DPDStatus), FlagStatus), DataService.Entities.DPDStatus)]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="eee926d9-c44a-f111-8ef3-000d3a261acd" Name="FlagType" />
+                      <udam:DynamicEntityField Id="9d83c3fe-c34a-f111-8ef3-000d3a261acd" Name="FllagedatDate">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[FilagedatDate]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="60f8de04-e165-f111-8fcb-000d3ab1a7ac" Name="RecordID">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[flagRecordID]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="a483c3fe-c34a-f111-8ef3-000d3a261acd" Name="RelatedCostRecordID">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[RelatedCostRecordID]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="9f83c3fe-c34a-f111-8ef3-000d3a261acd" Name="RequiresAction">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[RequiresAction]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="e8a3deff-c44a-f111-8ef3-000d3a261acd" Name="Severity">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="de:DPDSeverity">[DirectCast([Enum].Parse(GetType(DataService.Entities.DPDSeverity), Severity), DataService.Entities.DPDSeverity)]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                      <udam:DynamicEntityField Id="9883c3fe-c34a-f111-8ef3-000d3a261acd" Name="VehicleID">
+                        <udam:DynamicEntityField.ArgumentValue>
+                          <InArgument x:TypeArguments="x:String">[currentDPDB2BVehicles.VehicleID]</InArgument>
+                        </udam:DynamicEntityField.ArgumentValue>
+                      </udam:DynamicEntityField>
+                    </scg:List>
+                  </udam:RecordState.SelectedFields>
+                </udam:RecordState>
+              </uda:CreateEntityRecord.State>
+            </uda:CreateEntityRecord>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <Assign DisplayName="Assign the created record ID to an output variable" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[CreatedRecordID]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[createdDPDVehicleFlagsRecord.Id.ToString()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uda:UpdateEntityRecord x:TypeArguments="de:DPDPOC" InputEntity="{x:Null}" IsInRecordView="{x:Null}" OutputEntity="{x:Null}" sap:WorkflowViewStateService.ViewState="{x:Null}" VisibleDynamicPropertiesInfo="{x:Null}" ContinueOnError="False" DisplayName="Update a Data Service entity record by setting FraudFlag to true and Status to Flagged." EntityId="4e2e38d9-bf4a-f111-8ef3-000d3a261acd" ExpansionDepth="2" sap2010:WorkflowViewState.IdRef="UpdateEntityRecord`1_1" InputEntityInFieldView="[new DataService.Entities.DPDPOC() With {  .FraudFlag = &quot;true&quot;,  .Status = FlagStatus, .Id = GUID.Parse(recordID) }]" RecordId="[GUID.Parse(recordID)]" TimeoutInMs="30000">
+      <uda:UpdateEntityRecord.State>
+        <udam:RecordState RequiredFieldCount="2">
+          <udam:RecordState.SelectedFields>
+            <scg:List x:TypeArguments="udam:DynamicEntityField" Capacity="2">
+              <udam:DynamicEntityField Id="55bc1890-a64e-f111-8ef3-000d3a261acd" Name="FraudFlag">
+                <udam:DynamicEntityField.ArgumentValue>
+                  <InArgument x:TypeArguments="x:String">true</InArgument>
+                </udam:DynamicEntityField.ArgumentValue>
+              </udam:DynamicEntityField>
+              <udam:DynamicEntityField Id="54bc1890-a64e-f111-8ef3-000d3a261acd" Name="Status">
+                <udam:DynamicEntityField.ArgumentValue>
+                  <InArgument x:TypeArguments="x:String">[FlagStatus]</InArgument>
+                </udam:DynamicEntityField.ArgumentValue>
+              </udam:DynamicEntityField>
+            </scg:List>
+          </udam:RecordState.SelectedFields>
+        </udam:RecordState>
+      </uda:UpdateEntityRecord.State>
+    </uda:UpdateEntityRecord>
+  </Sequence>
+</Activity>

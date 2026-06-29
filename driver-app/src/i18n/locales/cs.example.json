@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "code": "cs",
+    "name": "Czech",
+    "nativeName": "Čeština"
+  },
+  "strings": {
+    "common": {
+      "save": "Uložit",
+      "cancel": "Zrušit",
+      "close": "Zavřít",
+      "refresh": "Obnovit",
+      "loading": "Načítání…",
+      "error": "Chyba",
+      "select": "— vyberte —",
+      "dash": "—",
+      "required": "*"
+    },
+    "settings": {
+      "title": "Nastavení",
+      "language": "Jazyk rozhraní",
+      "languageHint": "Vyberte jazyk nebo nahrajte vlastní JSON soubor (UTF-8).",
+      "upload": "Přidat jazyk ze souboru",
+      "uploadHint": "Jeden JSON soubor na jazyk (meta + strings). Nový jazyk se ihned zobrazí v seznamu.",
+      "removeCustom": "Odebrat",
+      "importSuccess": "Jazyk přidán: {name}",
+      "importError": "Soubor jazyka se nepodařilo načíst.",
+      "builtin": "vestavěný",
+      "custom": "vlastní"
+    },
+    "brand": {
+      "express": "EXPRESS"
+    },
+    "app": {
+      "title": "Driver Expense Manager",
+      "subtitle": "Hlášení nákladů vozového parku",
+      "badge": "Enterprise · Data Fabric",
+      "footer": "Xelto Express · Driver Expense Manager · UiPath Coded Web App",
+      "entity": "Entita: DPD_POC"
+    },
+    "banner": {
+      "ctxError": "Nepodařilo se načíst entitu DPD_POC: {error}",
+      "correctionMode": "Režim opravy — úpravy povoleny pro záznam {id}",
+      "notification": "Nová zpráva od Fleet Managera — otevřete oznámení a opravte podání {id}",
+      "submitSuccessWithInvoice": "Podání uloženo (ID: {id}). Faktura byla přiložena.",
+      "submitSuccess": "Podání uloženo (ID: {id})."
+    },
+    "form": {
+      "panelTitle": "Nové hlášení nákladu",
+      "panelSub": "Vyplňte formulář a přiložte fakturu — záznam bude odeslán do DPD_POC ke kontrole fleet managerem.",
+      "successTitle": "Podání přijato",
+      "successRecord": "Číslo záznamu: {id}",
+      "sectionVehicle": "Vozidlo",
+      "sectionInvoice": "Údaje faktury",
+      "sectionService": "Podrobnosti služby",
+      "sectionAttachment": "Příloha",
+      "carRegistration": "Registrační značka",
+      "carRegistrationHint": "Např. WA 12345",
+      "carRegistrationPlaceholder": "WA 12345",
+      "companyName": "Název firmy",
+      "companyPlaceholder": "Název vystavitele faktury",
+      "taxId": "DIČ",
+      "taxIdHint": "10 číslic",
+      "serviceName": "Název služby",
+      "serviceNamePlaceholder": "Např. tankování, myčka",
+      "serviceType": "Typ služby",
+      "serviceDescription": "Popis služby",
+      "serviceDescriptionHint": "Volitelná poznámka pro fleet managera",
+      "serviceDescriptionPlaceholder": "Krátký popis provedené služby…",
+      "netPrice": "Částka bez DPH (PLN)",
+      "netPricePlaceholder": "0,00",
+      "invoiceFile": "Faktura / účtenka",
+      "invoiceFileHint": "PDF, JPG nebo PNG — max. 10 MB",
+      "filePlaceholder": "Přetáhněte soubor nebo klikněte pro výběr",
+      "resetCreate": "Vymazat formulář",
+      "resetEdit": "Vrátit změny",
+      "submitCreate": "Odeslat podání",
+      "submitEdit": "Uložit opravu",
+      "submitting": "Ukládání…"
+    },
+    "tips": {
+      "title": "Tipy",
+      "item1": "Přiložte čitelnou fakturu nebo účtenku (doporučen PDF).",
+      "item2": "DIČ by mělo odpovídat vystaviteli dokladu.",
+      "item3": "Oznámení zobrazují zprávy a žádosti o opravu od Fleet Managera.",
+      "item4": "Po opravě se stav změní na Driver Corrected — manager to uvidí ve Fleet Manager.",
+      "item5": "Archiv zobrazuje stavy: Pending, Flagged, Approved, Rejected, Fraud."
+    },
+    "notifications": {
+      "title": "Oznámení",
+      "subtitleAll": "Zprávy a žádosti o opravu od fleet managera",
+      "subtitleFiltered": "Žádosti o opravu (všechna vozidla) a zprávy pro {registration}",
+      "collapse": "Sbalit oznámení",
+      "expand": "Rozbalit oznámení",
+      "loading": "Načítání oznámení…",
+      "empty": "Žádné otevřené zprávy od fleet managera.",
+      "typeCorrection": "Oprava podání",
+      "typeInfo": "Zpráva",
+      "actionCorrection": "Klikněte pro opravu podání",
+      "actionInfo": "Klikněte pro zobrazení podání",
+      "defaultCorrection": "Fleet Manager požádal o opravu tohoto podání.",
+      "defaultInfo": "Máte zprávu od fleet managera."
+    },
+    "archive": {
+      "title": "Archiv podání",
+      "subtitle": "Historie nákladů — klikněte na kartu pro podrobnosti",
+      "subtitleFiltered": "Filtrováno podle registrace: {registration}",
+      "searchPlaceholder": "Hledat službu, firmu, DIČ, ID…",
+      "collapse": "Sbalit archiv",
+      "expand": "Rozbalit archiv",
+      "loading": "Načítání archivu…",
+      "empty": "V archivu nejsou žádná podání.",
+      "emptyFiltered": "Pro tuto registraci nejsou žádná podání.",
+      "showMore": "Zobrazit více ({count})",
+      "correctionHint": "Vyžadována oprava — klikněte pro úpravu",
+      "recordId": "ID: {id}",
+      "filters": "Filtrovat podle stavu",
+      "clearFilters": "Vymazat filtry ({count})",
+      "searchLabel": "Hledat v archivu",
+      "clearSearch": "Vymazat",
+      "noResults": "Žádné výsledky pro zvolené filtry.",
+      "showMoreRemaining": "Zobrazit více (zbývá {count})",
+      "subtitleFilteredLong": "Historie nákladů vozidla {registration}",
+      "subtitleAllLong": "Všechna podání z Data Fabric — barvy stavů odpovídají Fleet Manager"
+    },
+    "status": {
+      "pending": "Pending",
+      "flagged": "Flagged",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "fraud": "Fraud",
+      "fraudTag": "FRAUD"
+    },
+    "modal": {
+      "detailsTitle": "Podrobnosti podání",
+      "editTitle": "Opravit podání",
+      "correctionBanner": "Režim opravy — Fleet Manager požádal o změny.",
+      "close": "Zavřít",
+      "cancel": "Zrušit",
+      "fields": {
+        "carRegistration": "Registrace",
+        "companyName": "Firma",
+        "taxId": "DIČ",
+        "serviceName": "Služba",
+        "serviceDescription": "Popis",
+        "netPrice": "Částka bez DPH",
+        "status": "Stav",
+        "date": "Datum",
+        "recordId": "ID záznamu"
+      }
+    },
+    "attachment": {
+      "title": "Příloha",
+      "loading": "Načítání náhledu…",
+      "missing": "Chybí příloha.",
+      "download": "Stáhnout"
+    },
+    "auth": {
+      "title": "Driver Expense Manager",
+      "subtitle": "Přihlaste se účtem UiPath pro hlášení nákladů.",
+      "login": "Přihlásit přes UiPath",
+      "loggingIn": "Přihlašování…",
+      "redirectUri": "Redirect URI (OAuth)",
+      "oauthError": "Chyba přihlášení OAuth",
+      "dismiss": "Zavřít",
+      "configMissing": "V buildu chybí konfigurace OAuth",
+      "stagingPortal": "Staging portál"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "activityDisplayName": "Upload Storage File",
+      "activityId": "UploadStorageFile_1",
+      "resource": "bucket",
+      "key": "DPDInv",
+      "id": "bucketDPDInvDPDInvFalse",
+      "value": {
+        "name": {
+          "defaultValue": "DPDInv",
+          "isExpression": false,
+          "displayName": "Storage Bucket Name"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    }
+  ]
+}

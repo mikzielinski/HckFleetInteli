@@ -1,0 +1,256 @@
+{
+  "$resourceType": "tool",
+  "name": "Web Search Service Data",
+  "description": "Web search executes a search of the public domain using a natural language search query. The search results are available in the output. Web search offers near-real time search results, but certain time sensitive data like stock prices or weather will not consistently be current. There could be a few days lag. Be sure to pass in date/time and/or location as arguments in the query if required.",
+  "location": "external",
+  "type": "integration",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "provider": {
+        "type": "string",
+        "title": "Search Engine",
+        "description": "The search engine to use",
+        "enum": [
+          "GoogleCustomSearch"
+        ],
+        "oneOf": [
+          {
+            "const": "GoogleCustomSearch",
+            "title": "GoogleCustomSearch"
+          }
+        ]
+      },
+      "query": {
+        "type": "string",
+        "title": "Search",
+        "description": "Search for current market prices in Poland for the following \nservice type: {{input.serviceName}}.\n\nBuild the search query in Polish using these templates:\n- Parking Fee:     \"cena parkingu Polska za dobę [current year]\"\n- Fuel:            \"średnia cena benzyny diesel Polska [current year]\"\n- Vehicle Repair:  \"koszt naprawy samochodu dostawczego Polska [current year]\"\n- Tyres:           \"cena opon dostawczych wymiana Polska [current year]\"\n- Car Wash:        \"cena myjni samochodowej Polska [current year]\"\n- Tolls:           \"opłaty autostradowe A1 A2 A4 cennik [current year]\"\n- Washer Fluid:    \"cena płynu do spryskiwaczy Polska [current year]\"\n\nIf location is available use: {{input.assignedRegion}} in the query.\nAlways append the current year to the query.\nReturn top 3 results with prices and source URLs."
+      },
+      "num": {
+        "type": "integer",
+        "title": "Number of results",
+        "description": "The number of results. Default to 10."
+      },
+      "start": {
+        "type": "integer",
+        "title": "Start",
+        "description": "First result index (pagination)."
+      },
+      "siteSearch": {
+        "type": "string",
+        "title": "Site Search",
+        "description": "Restrict or exclude results for a domain.",
+        "enum": [
+          "{{prompt}}"
+        ]
+      },
+      "siteSearchFilter": {
+        "type": "string",
+        "title": "Site Search Filter",
+        "description": "Either \"i\" (include) or \"e\" (exclude).",
+        "enum": [
+          "{{prompt}}"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "provider",
+      "query"
+    ]
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "formattedResults": {
+        "title": "Formatted results",
+        "type": "string",
+        "description": "The search results string containing title, URL, and snippet"
+      },
+      "results[*]": {
+        "title": "Results",
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/results[*]"
+        }
+      }
+    },
+    "definitions": {
+      "results[*]": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Result title",
+            "type": "string",
+            "description": "The title of a search result item."
+          },
+          "snippet": {
+            "title": "Result snippet",
+            "type": "string",
+            "description": "A brief summary or excerpt of a search result item."
+          },
+          "url": {
+            "title": "Result url",
+            "type": "string",
+            "description": "The web address of the search result."
+          }
+        }
+      }
+    }
+  },
+  "settings": {},
+  "properties": {
+    "toolPath": "/v2/webSearch",
+    "objectName": "v2::webSearch",
+    "toolDisplayName": "Web Search",
+    "toolDescription": "Web search executes a search of the public domain using a natural language search query. The search results are available in the output. Web search offers near-real time search results, but certain time sensitive data like stock prices or weather will not consistently be current. There could be a few days lag. Be sure to pass in date/time and/or location as arguments in the query if required.",
+    "method": "POST",
+    "connection": {
+      "id": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d",
+      "name": "UiPath GenAI Activities",
+      "elementInstanceId": 0,
+      "apiBaseUri": "",
+      "state": "enabled",
+      "isDefault": false,
+      "connector": {
+        "key": "uipath-uipath-airdk",
+        "name": "UiPath GenAI Activities",
+        "image": "https://staging.uipath.com/elements_/scaleunit_/4a9b6040-645f-4006-a000-829794b794d4/v3/element/elements/uipath-uipath-airdk/image",
+        "enabled": true
+      },
+      "folder": {
+        "key": "e58b81fa-0e40-419c-a25d-21db29d0f310",
+        "path": "e58b81fa-0e40-419c-a25d-21db29d0f310"
+      },
+      "solutionProperties": {
+        "resourceKey": "e477be3f-0507-4ca1-a5db-26fd1f6ab61d"
+      }
+    },
+    "parameters": [
+      {
+        "name": "provider",
+        "displayName": "Search Engine",
+        "type": "string",
+        "fieldLocation": "body",
+        "value": "GoogleCustomSearch",
+        "description": "",
+        "position": "primary",
+        "sortOrder": 1,
+        "required": true,
+        "fieldVariant": "static",
+        "isCascading": false,
+        "dynamic": false,
+        "enumValues": [
+          {
+            "name": "GoogleCustomSearch",
+            "value": "GoogleCustomSearch"
+          }
+        ],
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "query",
+        "displayName": "Search",
+        "type": "string",
+        "fieldLocation": "body",
+        "value": "{{prompt}}",
+        "description": "Search for current market prices in Poland for the following \nservice type: {{input.serviceName}}.\n\nBuild the search query in Polish using these templates:\n- Parking Fee:     \"cena parkingu Polska za dobę [current year]\"\n- Fuel:            \"średnia cena benzyny diesel Polska [current year]\"\n- Vehicle Repair:  \"koszt naprawy samochodu dostawczego Polska [current year]\"\n- Tyres:           \"cena opon dostawczych wymiana Polska [current year]\"\n- Car Wash:        \"cena myjni samochodowej Polska [current year]\"\n- Tolls:           \"opłaty autostradowe A1 A2 A4 cennik [current year]\"\n- Washer Fluid:    \"cena płynu do spryskiwaczy Polska [current year]\"\n\nIf location is available use: {{input.assignedRegion}} in the query.\nAlways append the current year to the query.\nReturn top 3 results with prices and source URLs.",
+        "position": "primary",
+        "sortOrder": 2,
+        "required": true,
+        "fieldVariant": "dynamic",
+        "isCascading": false,
+        "dynamic": true,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "num",
+        "displayName": "Number of results",
+        "type": "integer",
+        "fieldLocation": "body",
+        "value": 3,
+        "description": "",
+        "position": "secondary",
+        "sortOrder": 3,
+        "required": false,
+        "fieldVariant": "static",
+        "isCascading": false,
+        "dynamic": true,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "siteSearch",
+        "displayName": "Site Search",
+        "type": "string",
+        "fieldLocation": "body",
+        "value": "{{prompt}}",
+        "description": "",
+        "position": "secondary",
+        "sortOrder": 4,
+        "required": false,
+        "fieldVariant": "static",
+        "isCascading": false,
+        "dynamic": true,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "siteSearchFilter",
+        "displayName": "Site Search Filter",
+        "type": "string",
+        "fieldLocation": "body",
+        "value": "{{prompt}}",
+        "description": "",
+        "position": "secondary",
+        "sortOrder": 5,
+        "required": false,
+        "fieldVariant": "static",
+        "isCascading": false,
+        "dynamic": true,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "start",
+        "displayName": "Start",
+        "type": "integer",
+        "fieldLocation": "body",
+        "value": 1,
+        "description": "",
+        "position": "secondary",
+        "sortOrder": 6,
+        "required": false,
+        "fieldVariant": "static",
+        "isCascading": false,
+        "dynamic": true,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      }
+    ],
+    "bodyStructure": {
+      "contentType": "json"
+    }
+  },
+  "guardrail": {
+    "policies": []
+  },
+  "iconUrl": "https://staging.uipath.com/elements_/scaleunit_/4a9b6040-645f-4006-a000-829794b794d4/v3/element/elements/uipath-uipath-airdk/image",
+  "id": "87f7e814-1f3b-4fe7-9f63-143faef2af38",
+  "isPreview": false,
+  "isEnabled": true
+}

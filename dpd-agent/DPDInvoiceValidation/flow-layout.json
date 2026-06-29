@@ -1,0 +1,51 @@
+{
+  "zoom": 0.64,
+  "agentPosition": {
+    "x": 0,
+    "y": 0
+  },
+  "resourceNodes": [
+    {
+      "id": "agent=>New tool:placeholder-tool-1778589106171",
+      "position": {
+        "x": 288,
+        "y": 288
+      }
+    },
+    {
+      "id": "agent=>New tool:placeholder-tool-1782397160011",
+      "position": {
+        "x": 144,
+        "y": 304
+      }
+    },
+    {
+      "id": "agent=>New tool:placeholder-tool-1782400051173",
+      "position": {
+        "x": 256,
+        "y": 384
+      }
+    },
+    {
+      "id": "agent=>InvoiceData:8e242800-442c-4591-b142-25862a5ae050",
+      "position": {
+        "x": 144,
+        "y": 320
+      }
+    },
+    {
+      "id": "agent=>New tool:placeholder-tool-1782600379284",
+      "position": {
+        "x": 288,
+        "y": 320
+      }
+    },
+    {
+      "id": "agent=>New tool:placeholder-tool-1782600506274",
+      "position": {
+        "x": 288,
+        "y": 336
+      }
+    }
+  ]
+}

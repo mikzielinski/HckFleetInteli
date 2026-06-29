@@ -1,0 +1,135 @@
+﻿{
+    "timestamp":  "2026-06-29T18:52:45Z",
+    "canonical":  {
+                      "folderPath":  "Shared/DPDDataInvestigator 29",
+                      "targetVersion":  "1.0.81+",
+                      "folderKey":  "5266330f-6d76-4cfa-a318-4cf18e02c8d3"
+                  },
+    "beforeCount":  17,
+    "afterCount":  1,
+    "deletedCount":  16,
+    "deleteFailedCount":  0,
+    "deletedFolders":  [
+                           {
+                               "path":  "Shared/DPDDataInvestigator (Recovered)",
+                               "key":  "f7329e8c-ec2e-4802-a7a8-be7fdebfb8aa",
+                               "name":  "DPDDataInvestigator (Recovered)"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 2",
+                               "key":  "64a9ef5f-1db0-45d1-903f-962c63f7b92e",
+                               "name":  "DPDDataInvestigator 2"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 3",
+                               "key":  "7cfd2ac4-127d-4d17-805f-19e719135473",
+                               "name":  "DPDDataInvestigator 3"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 4",
+                               "key":  "089b4144-e919-4605-9655-4ca7affde4ac",
+                               "name":  "DPDDataInvestigator 4"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 5",
+                               "key":  "679c3d7d-3c3b-4e67-bec0-76f1c15b0485",
+                               "name":  "DPDDataInvestigator 5"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 6",
+                               "key":  "c4b3c3a3-753c-4a09-a11b-2a8f08e026a2",
+                               "name":  "DPDDataInvestigator 6"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 7",
+                               "key":  "e67211ce-4d23-422a-97f5-e48295fb0514",
+                               "name":  "DPDDataInvestigator 7"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 8",
+                               "key":  "026b5645-fd0d-4bc0-8846-5e6b9fc1e3d6",
+                               "name":  "DPDDataInvestigator 8"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 9",
+                               "key":  "33067254-e261-4051-8cef-82b79a8d5996",
+                               "name":  "DPDDataInvestigator 9"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 12",
+                               "key":  "3ceb65d9-807d-4eae-ad24-deca8e288cc0",
+                               "name":  "DPDDataInvestigator 12"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 15",
+                               "key":  "1a1437d2-ac45-4621-b731-665fcb2f0422",
+                               "name":  "DPDDataInvestigator 15"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 17",
+                               "key":  "bfe12b6b-f2ae-481b-b78a-22b52042aacb",
+                               "name":  "DPDDataInvestigator 17"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 19",
+                               "key":  "64388f8f-cbbe-4b5f-b3bc-996c6d88c360",
+                               "name":  "DPDDataInvestigator 19"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 20",
+                               "key":  "b15810de-df95-4c18-a7b3-e731bba74710",
+                               "name":  "DPDDataInvestigator 20"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 22",
+                               "key":  "9d4950de-c1c2-4a24-98dd-bbf3d31ace2b",
+                               "name":  "DPDDataInvestigator 22"
+                           },
+                           {
+                               "path":  "Shared/DPDDataInvestigator 24",
+                               "key":  "5c857b47-08cb-43a4-abe2-bc7269405245",
+                               "name":  "DPDDataInvestigator 24"
+                           }
+                       ],
+    "remainingFolders":  [
+                             {
+                                 "path":  "Shared/DPDDataInvestigator 29",
+                                 "key":  "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+                                 "name":  "DPDDataInvestigator 29"
+                             }
+                         ],
+    "processesOnCanonical":  [
+                                 {
+                                     "name":  "FormInvestigator",
+                                     "version":  "1.0.81",
+                                     "releaseKey":  "f8bee44c-ef63-4164-b4b7-8a65214c556d"
+                                 },
+                                 {
+                                     "name":  "DataFabricSaver",
+                                     "version":  "1.0.81",
+                                     "releaseKey":  "78a94dc0-521e-413b-afc0-f1c925fd63fa"
+                                 },
+                                 {
+                                     "name":  "DPDInvoiceValidation",
+                                     "version":  "1.0.81",
+                                     "releaseKey":  "db35a129-c2c0-41cc-9780-c6d582280bcf"
+                                 },
+                                 {
+                                     "name":  "Service Prices Investigator",
+                                     "version":  "1.0.81",
+                                     "releaseKey":  "efabef6c-b85b-486c-afd0-608102f33b5b"
+                                 },
+                                 {
+                                     "name":  "DecisionAgent",
+                                     "version":  "1.0.81",
+                                     "releaseKey":  "9a87b692-a85b-4bf9-91cb-bc1d82633391"
+                                 },
+                                 {
+                                     "name":  "Agentic Process",
+                                     "version":  "1.0.81",
+                                     "releaseKey":  "6a044bd0-c1ea-4953-a292-653380fff89c"
+                                 }
+                             ],
+    "noDeployRun":  true,
+    "note":  "Only update-version on folder 29 — never deploy run"
+}

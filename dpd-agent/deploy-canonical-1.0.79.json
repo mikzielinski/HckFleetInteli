@@ -1,0 +1,27 @@
+{
+  "canonicalVersion": "1.0.79",
+  "deploymentName": "DPDDataInvestigator-1.0.72",
+  "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+  "folderPath": "Shared/DPDDataInvestigator 29",
+  "parentFolder": "Shared (e58b81fa-0e40-419c-a25d-21db29d0f310)",
+  "releaseKey": "6a044bd0-c1ea-4953-a292-653380fff89c",
+  "feedId": "c85c826b-4e29-4b0a-bafc-236c5374d65b",
+  "processKey": "DPDDataInvestigator.agentic.Agentic.Process:1.0.76",
+  "dataFabricSaverReleaseKey": "78a94dc0-521e-413b-afc0-f1c925fd63fa",
+  "dataFabricSaverVersion": "1.0.79",
+  "upgradeMethod": "update-version in place on canonical folder 5266330f only — never deploy run",
+  "folderCleanup": {
+    "deletedDuplicateFolders": 18,
+    "canonicalKept": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+    "renameAttempt": "Solution folders cannot be renamed — kept Shared/DPDDataInvestigator 29"
+  },
+  "traceAnalysis": {
+    "instanceId": "a9bbb880-edcd-48c2-a04e-c07d1ecbf12a",
+    "saveSucceeded": true,
+    "appliedStatus": "Rejected",
+    "pocUpdateTime": "2026-06-29T08:03:48.8287515+00:00",
+    "entityQueryRecordsFailed": true,
+    "fix": "Trust update_records response Status before SQL read-back verify (1.0.79)"
+  },
+  "smokeTestRecordId": "4e72ce52-2113-4e16-89bd-019e06f75877"
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "1bdd9ff8-b98b-447e-a379-5dbd8c5fec10",
+      "input": {
+        "type": "object",
+        "properties": {
+          "ServiceName": {
+            "type": "string",
+            "description": ""
+          },
+          "ServiceAmount": {
+            "type": "string"
+          },
+          "ServiceNetPrice": {
+            "type": "string"
+          },
+          "ServiceAdress": {
+            "type": "string"
+          },
+          "Id": {
+            "type": "string"
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "priceAnomalySeverit": {
+            "type": "string",
+            "description": "Severity of the price anomaly detected by market comparison.\nValues: \"none\", \"low\", \"medium\", \"high\", \"critical\"\nUsed by Decision Agent for combined risk assessment."
+          },
+          "priceDeviationPercent": {
+            "type": "string",
+            "description": "Percentage by which the declared netPrice exceeds the market \nmaximum price for the declared service type.\nExample: 550.41 means declared price is 550% above market max.\n0 if within range. Used by Decision Agent for scoring."
+          },
+          "priceAnomalyScore": {
+            "type": "string",
+            "description": "Anomaly score based on price deviation from market range.\nValues: 0 (none), 5 (low), 10 (medium), 20 (high), 40 (critical)\nUsed by Decision Agent for combined fraud risk scoring."
+          },
+          "marketPriceMax": {
+            "type": "string",
+            "description": "Maximum market price retrieved from web search or fallback \nranges for the declared service type in PLN.\nUsed by Decision Agent to contextualize the deviation.\nExample: 150 for parking, 800 for fuel."
+          },
+          "summary": {
+            "type": "string",
+            "description": "One-sentence summary of the market price check result.\nDescribes declared amount vs market range and anomaly severity.\nUsed by Decision Agent for final report generation."
+          }
+        },
+        "title": "Outputs"
+      }
+    }
+  ]
+}

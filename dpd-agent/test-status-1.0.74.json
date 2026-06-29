@@ -1,0 +1,13 @@
+{
+  "version": "1.0.74",
+  "instanceId": "7a10195d-afa0-492c-93ba-1672bfe90b13",
+  "feedId": "c85c826b-4e29-4b0a-bafc-236c5374d65b",
+  "releaseKey": "6a044bd0-c1ea-4953-a292-653380fff89c",
+  "testRecordId": "4e72ce52-2113-4e16-89bd-019e06f75877",
+  "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+  "status": "Completed",
+  "decision": "AUTO-REJECT",
+  "combinedScore": "255",
+  "saveSuccess": true,
+  "decisionAgentInvoiceFieldsResolved": true
+}

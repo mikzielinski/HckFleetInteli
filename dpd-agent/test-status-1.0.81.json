@@ -1,0 +1,24 @@
+{
+  "version": "1.0.81",
+  "folderKey": "5266330f-6d76-4cfa-a318-4cf18e02c8d3",
+  "folderPath": "Shared/DPDDataInvestigator 29",
+  "releaseKey": "6a044bd0-c1ea-4953-a292-653380fff89c",
+  "staleSourceRemoved": "resources/solution_folder/process/agent/DecisionAgent_1.json (FlagRecordCreator runtimeDependencies)",
+  "alsoCleaned": [
+    "SolutionStorage.json (removed FlagRecordCreator orphan)",
+    "scripts/fix-debug-overwrites.py (canonical folder normalizer)"
+  ],
+  "cliTest": {
+    "recordId": "eaf339f7-3815-4b97-b7fb-019e06f75842",
+    "instanceId": "06648526-d33d-4b44-9638-2c3838ec7a8d",
+    "processVersion": "1.0.81",
+    "validationStatus": "no_attachment",
+    "decision": "MANUAL-REVIEW",
+    "combinedScore": "30",
+    "saveSuccess": true
+  },
+  "publishedVersions": {
+    "DecisionAgent": "1.0.81",
+    "AgenticProcess": "1.0.81"
+  }
+}

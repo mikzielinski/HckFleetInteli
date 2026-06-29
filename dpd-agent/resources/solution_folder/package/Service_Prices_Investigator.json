@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Service Prices Investigator",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "46344d3c-a9bc-4845-91c4-0c24e0dfaf56",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "Service Prices Investigator"
+    },
+    "locks": [],
+    "key": "cdce54e5-5ca0-469c-9e33-c2edc994a13e",
+    "files": []
+  }
+}

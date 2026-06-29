@@ -1,0 +1,92 @@
+[
+    {
+        "Path":  "Shared/DPDDataInvestigator",
+        "Key":  "f7329e8c-ec2e-4802-a7a8-be7fdebfb8aa",
+        "Status":  "DELETED",
+        "Detail":  "f7329e8c-ec2e-4802-a7a8-be7fdebfb8aa\tShared/DPDDataInvestigator\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 3",
+        "Key":  "7cfd2ac4-127d-4d17-805f-19e719135473",
+        "Status":  "DELETED",
+        "Detail":  "7cfd2ac4-127d-4d17-805f-19e719135473\tShared/DPDDataInvestigator 3\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 4",
+        "Key":  "089b4144-e919-4605-9655-4ca7affde4ac",
+        "Status":  "DELETED",
+        "Detail":  "089b4144-e919-4605-9655-4ca7affde4ac\tShared/DPDDataInvestigator 4\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 5",
+        "Key":  "679c3d7d-3c3b-4e67-bec0-76f1c15b0485",
+        "Status":  "DELETED",
+        "Detail":  "679c3d7d-3c3b-4e67-bec0-76f1c15b0485\tShared/DPDDataInvestigator 5\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 6",
+        "Key":  "c4b3c3a3-753c-4a09-a11b-2a8f08e026a2",
+        "Status":  "DELETED",
+        "Detail":  "c4b3c3a3-753c-4a09-a11b-2a8f08e026a2\tShared/DPDDataInvestigator 6\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 7",
+        "Key":  "e67211ce-4d23-422a-97f5-e48295fb0514",
+        "Status":  "DELETED",
+        "Detail":  "e67211ce-4d23-422a-97f5-e48295fb0514\tShared/DPDDataInvestigator 7\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 8",
+        "Key":  "026b5645-fd0d-4bc0-8846-5e6b9fc1e3d6",
+        "Status":  "DELETED",
+        "Detail":  "026b5645-fd0d-4bc0-8846-5e6b9fc1e3d6\tShared/DPDDataInvestigator 8\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 9",
+        "Key":  "33067254-e261-4051-8cef-82b79a8d5996",
+        "Status":  "DELETED",
+        "Detail":  "33067254-e261-4051-8cef-82b79a8d5996\tShared/DPDDataInvestigator 9\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 12",
+        "Key":  "3ceb65d9-807d-4eae-ad24-deca8e288cc0",
+        "Status":  "DELETED",
+        "Detail":  "3ceb65d9-807d-4eae-ad24-deca8e288cc0\tShared/DPDDataInvestigator 12\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 15",
+        "Key":  "1a1437d2-ac45-4621-b731-665fcb2f0422",
+        "Status":  "DELETED",
+        "Detail":  "1a1437d2-ac45-4621-b731-665fcb2f0422\tShared/DPDDataInvestigator 15\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 17",
+        "Key":  "bfe12b6b-f2ae-481b-b78a-22b52042aacb",
+        "Status":  "DELETED",
+        "Detail":  "bfe12b6b-f2ae-481b-b78a-22b52042aacb\tShared/DPDDataInvestigator 17\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 19",
+        "Key":  "64388f8f-cbbe-4b5f-b3bc-996c6d88c360",
+        "Status":  "DELETED",
+        "Detail":  "64388f8f-cbbe-4b5f-b3bc-996c6d88c360\tShared/DPDDataInvestigator 19\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 20",
+        "Key":  "b15810de-df95-4c18-a7b3-e731bba74710",
+        "Status":  "DELETED",
+        "Detail":  "b15810de-df95-4c18-a7b3-e731bba74710\tShared/DPDDataInvestigator 20\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 22",
+        "Key":  "9d4950de-c1c2-4a24-98dd-bbf3d31ace2b",
+        "Status":  "DELETED",
+        "Detail":  "9d4950de-c1c2-4a24-98dd-bbf3d31ace2b\tShared/DPDDataInvestigator 22\tDeleted successfully"
+    },
+    {
+        "Path":  "Shared/DPDDataInvestigator 24",
+        "Key":  "5c857b47-08cb-43a4-abe2-bc7269405245",
+        "Status":  "DELETED",
+        "Detail":  "5c857b47-08cb-43a4-abe2-bc7269405245\tShared/DPDDataInvestigator 24\tDeleted successfully"
+    }
+]
