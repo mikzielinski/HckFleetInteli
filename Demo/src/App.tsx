@@ -22,25 +22,25 @@ function AppShell() {
           <div className="header-titles">
             <span className="header-title">DPD Fleet Intelligence</span>
             <span className="header-sub">
-              {view === 'driver' ? 'Aplikacja kierowcy' : 'Menedżer floty'} · Mock E2E
+              {view === 'driver' ? 'Driver app' : 'Fleet manager'} · Mock E2E
             </span>
           </div>
         </div>
         <div className="header-actions">
-          <nav className="view-switcher" aria-label="Przełącz widok">
+          <nav className="view-switcher" aria-label="Switch view">
             <button
               type="button"
               className={view === 'driver' ? 'view-btn view-btn-active' : 'view-btn'}
               onClick={() => setView('driver')}
             >
-              Kierowca
+              Driver
             </button>
             <button
               type="button"
               className={view === 'fleet' ? 'view-btn view-btn-active' : 'view-btn'}
               onClick={() => setView('fleet')}
             >
-              Menedżer floty
+              Fleet manager
             </button>
           </nav>
           <span className="header-badge mock-badge">MOCKUP</span>
@@ -51,7 +51,7 @@ function AppShell() {
 
       <footer className="footer footer-mockup">
         <span>
-          DEMO / MOCKUP — Symulacja E2E · No UiPath OAuth · Not production · Dane w przeglądarce
+          DEMO / MOCKUP — E2E simulation · No UiPath OAuth · Not production · Data stored in browser
         </span>
         <span>HckFleetInteli · Demo v1.0</span>
       </footer>

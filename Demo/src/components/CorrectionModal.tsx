@@ -39,32 +39,32 @@ export function CorrectionModal({ record, onClose, onSave }: CorrectionModalProp
       >
         <header className="modal-header">
           <div className="modal-header-text">
-            <h2>Poprawka zgłoszenia</h2>
+            <h2>Submit correction</h2>
             <p className="modal-subtitle">
               {record.serviceName} · <StatusPill status={record.status} />
             </p>
           </div>
-          <button type="button" className="modal-close" onClick={onClose} aria-label="Zamknij">
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Close">
             ×
           </button>
         </header>
         <div className="modal-body">
           {record.fleetManagerNote && (
             <div className="correction-banner">
-              <strong>Wiadomość od menedżera floty</strong>
+              <strong>Message from fleet manager</strong>
               <p>{record.fleetManagerNote}</p>
             </div>
           )}
           <label className="field">
-            <span className="field-label">Nazwa firmy</span>
+            <span className="field-label">Company name</span>
             <input className="input" value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
           </label>
           <label className="field">
-            <span className="field-label">Kwota netto (PLN)</span>
+            <span className="field-label">Net amount (PLN)</span>
             <input className="input" value={netPrice} onChange={(e) => setNetPrice(e.target.value)} />
           </label>
           <label className="field">
-            <span className="field-label">Opis usługi</span>
+            <span className="field-label">Service description</span>
             <textarea
               className="input textarea"
               rows={3}
@@ -73,21 +73,21 @@ export function CorrectionModal({ record, onClose, onSave }: CorrectionModalProp
             />
           </label>
           <label className="field">
-            <span className="field-label">Nazwa pliku faktury (symulacja)</span>
+            <span className="field-label">Invoice file name (simulation)</span>
             <input
               className="input"
               value={invoiceName}
               onChange={(e) => setInvoiceName(e.target.value)}
-              placeholder="np. paragon-poprawiony.pdf"
+              placeholder="e.g. receipt-corrected.pdf"
             />
           </label>
         </div>
         <footer className="modal-footer">
           <button type="button" className="btn btn-ghost" onClick={onClose}>
-            Anuluj
+            Cancel
           </button>
           <button type="button" className="btn btn-primary" onClick={handleSave} disabled={saving}>
-            Zapisz poprawkę
+            Save correction
           </button>
         </footer>
       </div>

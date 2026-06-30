@@ -57,16 +57,16 @@ export const EMPTY_FORM: ExpenseFormData = {
   taxId: '',
   serviceName: '',
   serviceDescription: '',
-  serviceType: 'Paliwo',
+  serviceType: 'Fuel',
   netPrice: '',
   invoiceFile: null,
 };
 
 export const SERVICE_TYPES = [
-  'Paliwo',
-  'Serwis / naprawa',
-  'Myjnia / czyszczenie',
-  'Parking / postój',
-  'Opłaty drogowe',
-  'Inne',
+  'Fuel',
+  'Service / repair',
+  'Car wash / cleaning',
+  'Parking',
+  'Toll fees',
+  'Other',
 ];

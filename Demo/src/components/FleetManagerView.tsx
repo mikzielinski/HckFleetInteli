@@ -9,6 +9,8 @@ import {
 } from '../utils/status';
 import { StatusPill } from './StatusPill';
 
+const PAGE_SIZE = 10;
+
 export function FleetManagerView() {
   const {
     records,
@@ -26,19 +28,27 @@ export function FleetManagerView() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [managerComment, setManagerComment] = useState('');
   const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
+  const [page, setPage] = useState(0);
   const [busy, setBusy] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return records;
-    return records.filter(
-      (r) =>
+    return records.filter((r) => {
+      const matchesQuery =
+        !q ||
         r.carRegistration.toLowerCase().includes(q) ||
         r.serviceName.toLowerCase().includes(q) ||
         r.companyName.toLowerCase().includes(q) ||
-        r.status.toLowerCase().includes(q),
-    );
-  }, [records, query]);
+        r.status.toLowerCase().includes(q);
+      const matchesStatus = !statusFilter || r.status === statusFilter;
+      return matchesQuery && matchesStatus;
+    });
+  }, [records, query, statusFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages - 1);
+  const paged = filtered.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
 
   const activeRecord = useMemo(
     () => records.find((r) => r.id === activeId) ?? null,
@@ -52,6 +62,11 @@ export function FleetManagerView() {
 
   const runningRuns = analysisRuns.filter((r) => r.status === 'running' || r.status === 'starting');
 
+  const statusOptions = useMemo(() => {
+    const set = new Set(records.map((r) => r.status));
+    return [...set].sort();
+  }, [records]);
+
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) => {
       const next = new Set(prev);
@@ -61,17 +76,27 @@ export function FleetManagerView() {
     });
   };
 
-  const runAnalysis = async (ids: string[]) => {
+  const runAnalysis = (ids: string[]) => {
     if (ids.length === 0) return;
     setBusy(true);
     startAnalysis(ids);
     setBusy(false);
   };
 
-  const withBusy = async (fn: () => void) => {
+  const withBusy = (fn: () => void) => {
     setBusy(true);
     fn();
     setBusy(false);
+  };
+
+  const handleRefresh = () => {
+    setQuery('');
+    setStatusFilter('');
+    setPage(0);
+    setStatusMsg(null);
+    if (activeId && !records.some((r) => r.id === activeId)) {
+      setActiveId(records[0]?.id ?? null);
+    }
   };
 
   return (
@@ -81,8 +106,8 @@ export function FleetManagerView() {
           <div className="loading-spinner small" />
           <span>
             {runningRuns.length === 1
-              ? `Analiza w toku — instancja ${runningRuns[0].instanceId} (${runningRuns[0].latestRunStatus ?? 'Running'})`
-              : `Analiza w toku — ${runningRuns.length} przypadków`}
+              ? `Analysis in progress — instance ${runningRuns[0].instanceId} (${runningRuns[0].latestRunStatus ?? 'Running'})`
+              : `Analysis in progress — ${runningRuns.length} cases`}
           </span>
         </div>
       )}
@@ -99,22 +124,43 @@ export function FleetManagerView() {
       <div className="layout master-detail-layout">
         <section className="panel table-panel master-pane">
           <div className="panel-head">
-            <h2>Rejestr zgłoszeń POC</h2>
+            <h2>POC claims register</h2>
             <div className="panel-head-actions">
+              <button type="button" className="btn btn-ghost btn-sm" onClick={handleRefresh}>
+                Refresh
+              </button>
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => resetDemo()}>
                 Reset demo
               </button>
-              <span className="panel-head-meta">{records.length} rekordów</span>
+              <span className="panel-head-meta">{records.length} records</span>
             </div>
           </div>
 
           <div className="filter-row">
             <input
               className="filter-input"
-              placeholder="Szukaj: rejestracja, usługa, status…"
+              placeholder="Search: registration, service, status…"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(0);
+              }}
             />
+            <select
+              className="filter-select"
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setPage(0);
+              }}
+            >
+              <option value="">All statuses</option>
+              {statusOptions.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="table-wrap">
@@ -124,34 +170,40 @@ export function FleetManagerView() {
                   <th>
                     <input
                       type="checkbox"
-                      checked={
-                        filtered.length > 0 && filtered.every((r) => selectedIds.has(r.id))
-                      }
+                      checked={paged.length > 0 && paged.every((r) => selectedIds.has(r.id))}
                       onChange={() => {
-                        if (filtered.every((r) => selectedIds.has(r.id))) {
-                          setSelectedIds(new Set());
+                        if (paged.every((r) => selectedIds.has(r.id))) {
+                          setSelectedIds((prev) => {
+                            const next = new Set(prev);
+                            paged.forEach((r) => next.delete(r.id));
+                            return next;
+                          });
                         } else {
-                          setSelectedIds(new Set(filtered.map((r) => r.id)));
+                          setSelectedIds((prev) => {
+                            const next = new Set(prev);
+                            paged.forEach((r) => next.add(r.id));
+                            return next;
+                          });
                         }
                       }}
                     />
                   </th>
-                  <th>Rejestracja</th>
-                  <th>Usługa</th>
-                  <th>Kontrahent</th>
-                  <th className="col-numeric">Netto</th>
-                  <th>Decyzja</th>
+                  <th>Registration</th>
+                  <th>Service</th>
+                  <th>Vendor</th>
+                  <th className="col-numeric">Net</th>
+                  <th>Decision</th>
                 </tr>
               </thead>
               <tbody>
-                {filtered.length === 0 ? (
+                {paged.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="center">
-                      Brak pasujących rekordów.
+                      No matching records.
                     </td>
                   </tr>
                 ) : (
-                  filtered.map((r) => (
+                  paged.map((r) => (
                     <tr
                       key={r.id}
                       className={[
@@ -173,7 +225,7 @@ export function FleetManagerView() {
                       <td>{r.serviceName}</td>
                       <td>{r.companyName}</td>
                       <td className="col-numeric">
-                        {r.netPrice.toLocaleString('pl-PL', { minimumFractionDigits: 2 })}
+                        {r.netPrice.toLocaleString('en-GB', { minimumFractionDigits: 2 })}
                       </td>
                       <td>
                         <span className={decisionChipClass(r.status)}>{r.status}</span>
@@ -185,29 +237,53 @@ export function FleetManagerView() {
             </table>
           </div>
 
+          {filtered.length > PAGE_SIZE && (
+            <div className="pagination-row">
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                disabled={safePage === 0}
+                onClick={() => setPage((p) => Math.max(0, p - 1))}
+              >
+                Previous
+              </button>
+              <span className="pagination-meta">
+                Page {safePage + 1} of {totalPages} ({filtered.length} records)
+              </span>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                disabled={safePage >= totalPages - 1}
+                onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+              >
+                Next
+              </button>
+            </div>
+          )}
+
           <div className="table-actions">
             <button
               type="button"
               className="btn btn-analyze-dark"
               disabled={busy || selectedIds.size === 0}
-              onClick={() => void runAnalysis([...selectedIds])}
+              onClick={() => runAnalysis([...selectedIds])}
             >
-              Uruchom analizę ({selectedIds.size})
+              Start analysis ({selectedIds.size})
             </button>
             <button
               type="button"
               className="btn btn-analyze-dark"
               disabled={busy || !activeId}
-              onClick={() => activeId && void runAnalysis([activeId])}
+              onClick={() => activeId && runAnalysis([activeId])}
             >
-              Analizuj bieżący
+              Analyze current
             </button>
           </div>
         </section>
 
         <section className="panel detail-panel detail-pane">
           {!activeRecord ? (
-            <p className="placeholder">Wybierz wiersz z rejestru, aby zobaczyć szczegóły.</p>
+            <p className="placeholder">Select a row from the register to view details.</p>
           ) : (
             <ClaimDetail
               record={activeRecord}
@@ -215,22 +291,18 @@ export function FleetManagerView() {
               managerComment={managerComment}
               onCommentChange={setManagerComment}
               busy={busy}
-              onApprove={() =>
-                void withBusy(() => approveRecord(activeRecord.id, managerComment))
-              }
-              onReject={() =>
-                void withBusy(() => rejectRecord(activeRecord.id, managerComment))
-              }
+              onApprove={() => withBusy(() => approveRecord(activeRecord.id, managerComment))}
+              onReject={() => withBusy(() => rejectRecord(activeRecord.id, managerComment))}
               onRequestInvoice={() =>
-                void withBusy(() =>
+                withBusy(() =>
                   requestInvoice(
                     activeRecord.id,
                     managerComment.trim() ||
-                      'Dołącz czytelny paragon z datą i numerem rejestracyjnym pojazdu.',
+                      'Attach a clear receipt with date and vehicle registration number.',
                   ),
                 )
               }
-              onAnalyze={() => void runAnalysis([activeRecord.id])}
+              onAnalyze={() => runAnalysis([activeRecord.id])}
             />
           )}
         </section>
@@ -267,28 +339,28 @@ function ClaimDetail({
   return (
     <>
       <div className="meta-row">
-        <span className="meta-label">ID rekordu:</span>
+        <span className="meta-label">Record ID:</span>
         <span className="meta-value">{record.id}</span>
         <StatusPill status={record.status} />
       </div>
 
-      <h3 className="section-title">Szczegóły zgłoszenia</h3>
+      <h3 className="section-title">Claim details</h3>
       <dl className="detail-grid">
-        <DetailItem label="Rejestracja" value={record.carRegistration} />
-        <DetailItem label="Usługa" value={record.serviceName} />
-        <DetailItem label="Kontrahent" value={record.companyName} />
-        <DetailItem label="NIP" value={record.taxId || '—'} />
+        <DetailItem label="Registration" value={record.carRegistration} />
+        <DetailItem label="Service" value={record.serviceName} />
+        <DetailItem label="Vendor" value={record.companyName} />
+        <DetailItem label="Tax ID" value={record.taxId || '—'} />
         <DetailItem
-          label="Kwota netto"
-          value={`${record.netPrice.toLocaleString('pl-PL', { minimumFractionDigits: 2 })} PLN`}
+          label="Net amount"
+          value={`${record.netPrice.toLocaleString('en-GB', { minimumFractionDigits: 2 })} PLN`}
         />
         <DetailItem
-          label="Faktura"
-          value={record.hasInvoice ? (record.invoiceFileName ?? 'Tak') : 'Brak'}
+          label="Invoice"
+          value={record.hasInvoice ? (record.invoiceFileName ?? 'Yes') : 'None'}
         />
-        <DetailItem label="Opis" value={record.serviceDescription || '—'} />
+        <DetailItem label="Description" value={record.serviceDescription || '—'} />
         {record.fleetManagerNote && (
-          <DetailItem label="Notatka menedżera" value={record.fleetManagerNote} />
+          <DetailItem label="Manager note" value={record.fleetManagerNote} />
         )}
       </dl>
 
@@ -297,37 +369,37 @@ function ClaimDetail({
           <div className="preview-mock">
             <span className="preview-mock-icon">📄</span>
             <p>
-              <strong>Podgląd faktury (mock)</strong>
+              <strong>Invoice preview (mock)</strong>
             </p>
-            <p className="hint-small">{record.invoiceFileName ?? 'faktura.pdf'}</p>
+            <p className="hint-small">{record.invoiceFileName ?? 'invoice.pdf'}</p>
             <p className="preview-watermark">MOCKUP — no real PDF</p>
           </div>
         ) : (
-          <p className="preview-empty">Brak załącznika faktury</p>
+          <p className="preview-empty">No invoice attachment</p>
         )}
       </div>
 
       <div className="analysis-panel">
         <div className="analysis-panel-head">
-          <h3 className="section-title">Wyniki analizy AI (symulacja)</h3>
+          <h3 className="section-title">AI analysis results (simulated)</h3>
           {run && (
             <span className="badge badge-muted analysis-run-badge">
-              Instancja: {run.instanceId} · {run.latestRunStatus ?? run.status}
+              Instance: {run.instanceId} · {run.latestRunStatus ?? run.status}
             </span>
           )}
         </div>
 
         {!analysis && !run ? (
           <p className="placeholder analysis-panel--empty">
-            Brak wyników — kliknij „Uruchom analizę”, aby zasymulować proces Maestro (~3 s).
+            No results yet — click &quot;Start analysis&quot; to simulate Maestro (~3 s).
           </p>
         ) : run && !analysis ? (
-          <p className="placeholder">Analiza w toku…</p>
+          <p className="placeholder">Analysis in progress…</p>
         ) : analysis ? (
           <>
             <div className="cards-row">
               <div className="card">
-                <div className="card-label">Decyzja</div>
+                <div className="card-label">Decision</div>
                 <div className="card-value">{analysis.decision}</div>
               </div>
               <div className="card">
@@ -335,12 +407,12 @@ function ClaimDetail({
                 <div className="card-value score">{analysis.combinedScore}</div>
               </div>
               <div className="card">
-                <div className="card-label">Ryzyko</div>
+                <div className="card-label">Risk</div>
                 <div className="card-value">{analysis.riskLevel}</div>
               </div>
               <div className="card">
                 <div className="card-label">Fraud</div>
-                <div className="card-value">{analysis.fraudFlag ? 'TAK' : 'NIE'}</div>
+                <div className="card-value">{analysis.fraudFlag ? 'YES' : 'NO'}</div>
               </div>
             </div>
             <p className="fraud-note">{analysis.fleetManagerNote}</p>
@@ -354,13 +426,14 @@ function ClaimDetail({
       </div>
 
       <div className="decision-hint">
-        <p className="section-sub">Decyzja menedżera floty</p>
+        <p className="section-sub">Fleet manager decision</p>
 
         {isAwaitingDriverCorrection(record.status) && (
           <div className="driver-review-banner">
-            <strong>Oczekiwanie na kierowcę</strong>
+            <strong>Awaiting driver</strong>
             <p>
-              Status Action Required — przełącz na widok Kierowcy i popraw zgłoszenie w archiwum.
+              Status Action Required — switch to Driver view and correct the submission in the
+              archive.
             </p>
           </div>
         )}
@@ -368,40 +441,40 @@ function ClaimDetail({
         {isDriverCorrected(record.status) && (
           <div className="driver-corrected-banner">
             <strong>Driver Corrected</strong>
-            <p>Kierowca zapisał poprawkę — re-analiza uruchamia się automatycznie (symulacja).</p>
+            <p>Driver saved a correction — re-analysis starts automatically (simulation).</p>
           </div>
         )}
 
         <textarea
           className="manager-comment"
           rows={3}
-          placeholder="Komentarz do decyzji lub wiadomość do kierowcy…"
+          placeholder="Decision comment or message to driver…"
           value={managerComment}
           onChange={(e) => onCommentChange(e.target.value)}
         />
 
         <div className="action-buttons">
           <button type="button" className="btn btn-approve" disabled={busy} onClick={onApprove}>
-            Zatwierdź
+            Approve
           </button>
           <button type="button" className="btn btn-reject" disabled={busy} onClick={onReject}>
-            Odrzuć
+            Reject
           </button>
           <button
             type="button"
             className="btn btn-clarify"
             disabled={busy}
             onClick={onRequestInvoice}
-            title="Poproś o fakturę / poprawkę"
+            title="Ask for invoice / correction"
           >
-            📎 Poproś o fakturę
+            📎 Ask for invoice
           </button>
           <button type="button" className="btn btn-escalate" disabled={busy} onClick={onAnalyze}>
-            ↑ Analiza Maestro
+            ↑ Maestro analysis
           </button>
         </div>
         <p className="hint-small">
-          Akcje aktualizują lokalny stan demo (localStorage). Brak połączenia z UiPath.
+          Actions update local demo state (localStorage). No connection to UiPath.
         </p>
       </div>
     </>

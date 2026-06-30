@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ExpenseFormData } from '../types';
-import { EMPTY_FORM, SERVICE_TYPES } from '../types';
+import { SERVICE_TYPES } from '../types';
 
 interface ExpenseFormProps {
   form: ExpenseFormData;
@@ -27,17 +27,17 @@ export function ExpenseForm({
       }}
     >
       <div className="form-section">
-        <h3 className="section-title">Pojazd</h3>
+        <h3 className="section-title">Vehicle</h3>
         <div className="form-grid">
           <label className="field">
             <span className="field-label">
-              Numer rejestracyjny <span className="required">*</span>
+              Registration number <span className="required">*</span>
             </span>
             <input
               className="input"
               value={form.carRegistration}
               onChange={(e) => onChange({ carRegistration: e.target.value })}
-              placeholder="np. WA 12345"
+              placeholder="e.g. WA 12345"
               required
             />
           </label>
@@ -45,11 +45,11 @@ export function ExpenseForm({
       </div>
 
       <div className="form-section">
-        <h3 className="section-title">Kontrahent</h3>
+        <h3 className="section-title">Vendor</h3>
         <div className="form-grid two-col">
           <label className="field">
             <span className="field-label">
-              Nazwa firmy <span className="required">*</span>
+              Company name <span className="required">*</span>
             </span>
             <input
               className="input"
@@ -59,23 +59,23 @@ export function ExpenseForm({
             />
           </label>
           <label className="field">
-            <span className="field-label">NIP</span>
+            <span className="field-label">Tax ID</span>
             <input
               className="input"
               value={form.taxId}
               onChange={(e) => onChange({ taxId: e.target.value })}
-              placeholder="10 cyfr"
+              placeholder="10 digits"
             />
           </label>
         </div>
       </div>
 
       <div className="form-section">
-        <h3 className="section-title">Usługa</h3>
+        <h3 className="section-title">Service</h3>
         <div className="form-grid two-col">
           <label className="field">
             <span className="field-label">
-              Rodzaj usługi <span className="required">*</span>
+              Service type <span className="required">*</span>
             </span>
             <select
               className="input"
@@ -91,7 +91,7 @@ export function ExpenseForm({
           </label>
           <label className="field">
             <span className="field-label">
-              Kwota netto (PLN) <span className="required">*</span>
+              Net amount (PLN) <span className="required">*</span>
             </span>
             <input
               className="input"
@@ -99,13 +99,13 @@ export function ExpenseForm({
               inputMode="decimal"
               value={form.netPrice}
               onChange={(e) => onChange({ netPrice: e.target.value })}
-              placeholder="0,00"
+              placeholder="0.00"
               required
             />
           </label>
           <label className="field" style={{ gridColumn: '1 / -1' }}>
             <span className="field-label">
-              Nazwa usługi <span className="required">*</span>
+              Service name <span className="required">*</span>
             </span>
             <input
               className="input"
@@ -115,7 +115,7 @@ export function ExpenseForm({
             />
           </label>
           <label className="field" style={{ gridColumn: '1 / -1' }}>
-            <span className="field-label">Opis</span>
+            <span className="field-label">Description</span>
             <textarea
               className="input textarea"
               rows={3}
@@ -127,7 +127,7 @@ export function ExpenseForm({
       </div>
 
       <div className="form-section">
-        <h3 className="section-title">Faktura / paragon (opcjonalnie)</h3>
+        <h3 className="section-title">Invoice / receipt (optional)</h3>
         <div className="file-drop">
           <input
             type="file"
@@ -142,7 +142,7 @@ export function ExpenseForm({
             <span className="file-name">{fileLabel ?? form.invoiceFile?.name}</span>
           ) : (
             <span className="file-placeholder">
-              Przeciągnij plik PDF lub kliknij, aby wybrać (symulacja)
+              Drag a PDF file or click to select (simulation)
             </span>
           )}
         </div>
@@ -150,14 +150,12 @@ export function ExpenseForm({
 
       <div className="form-actions">
         <button type="button" className="btn btn-ghost" onClick={onReset} disabled={submitting}>
-          Wyczyść
+          Clear
         </button>
         <button type="submit" className="btn btn-primary" disabled={submitting}>
-          {submitting ? 'Zapisywanie…' : 'Wyślij zgłoszenie'}
+          {submitting ? 'Saving…' : 'Submit claim'}
         </button>
       </div>
     </form>
   );
 }
-
-export { EMPTY_FORM };

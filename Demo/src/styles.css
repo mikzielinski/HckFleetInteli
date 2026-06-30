@@ -198,6 +198,14 @@ body {
   border-bottom: 1px solid #ffe082;
 }
 
+.banner-clickable {
+  width: 100%;
+  border: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
 .banner-notification {
   background: #e3f2fd;
   color: #0d47a1;
@@ -324,14 +332,41 @@ body {
 
 .filter-row {
   margin-bottom: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .filter-input {
-  width: 100%;
+  flex: 1;
+  min-width: 180px;
   padding: 8px 12px;
   border: 1px solid #a4b1b8;
   border-radius: 6px;
   font: inherit;
+}
+
+.filter-select {
+  min-width: 160px;
+  padding: 8px 12px;
+  border: 1px solid #a4b1b8;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+.pagination-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 0 4px;
+}
+
+.pagination-meta {
+  font-size: 12px;
+  color: #666;
 }
 
 .table-wrap {
@@ -815,6 +850,16 @@ tbody tr:hover {
   cursor: pointer;
 }
 
+.submission-card--clickable:hover {
+  border-color: #b0bec5;
+  background: #fafbfc;
+}
+
+.submission-card--selected {
+  border-color: #f9a825;
+  box-shadow: 0 0 0 2px rgba(249, 168, 37, 0.2);
+}
+
 .submission-card--correction {
   border-color: #f9a825;
   animation: pulse 2s ease-in-out infinite;
@@ -936,6 +981,16 @@ tbody tr:hover {
   border: 1px solid #ffe082;
   border-radius: 8px;
   font-size: 13px;
+}
+
+.detail-grid--modal {
+  margin-bottom: 12px;
+}
+
+.analysis-summary {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e4ea;
 }
 
 /* Buttons */

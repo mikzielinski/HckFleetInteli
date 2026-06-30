@@ -78,10 +78,10 @@ function simulateAnalysis(record: ClaimRecord): AnalysisResult {
       combinedScore: 48,
       riskLevel: 'MEDIUM',
       fleetManagerNote:
-        'Brak załącznika faktury — wymagana ręczna weryfikacja (reguła biznesowa POC).',
+        'No invoice attachment — manual review required (POC business rule).',
       fraudFlag: false,
       invoiceValidated: false,
-      priceBenchmark: 'Brak faktury',
+      priceBenchmark: 'No invoice',
     };
   }
 
@@ -91,10 +91,10 @@ function simulateAnalysis(record: ClaimRecord): AnalysisResult {
       combinedScore: 91,
       riskLevel: 'HIGH',
       fleetManagerNote:
-        'Wykryto anomalie: zawyżona kwota, rozbieżność z benchmarkiem regionalnym.',
+        'Anomalies detected: inflated amount, regional benchmark mismatch.',
       fraudFlag: true,
       invoiceValidated: true,
-      priceBenchmark: 'Powyżej mediany floty o 340%',
+      priceBenchmark: '340% above fleet median',
     };
   }
 
@@ -103,10 +103,10 @@ function simulateAnalysis(record: ClaimRecord): AnalysisResult {
       decision: 'MANUAL-REVIEW',
       combinedScore: 58,
       riskLevel: 'MEDIUM',
-      fleetManagerNote: 'Kwota powyżej progu automatycznej akceptacji — weryfikacja menedżera.',
+      fleetManagerNote: 'Amount above auto-approval threshold — manager review required.',
       fraudFlag: false,
       invoiceValidated: true,
-      priceBenchmark: 'Lekko powyżej mediany',
+      priceBenchmark: 'Slightly above median',
     };
   }
 
@@ -114,10 +114,10 @@ function simulateAnalysis(record: ClaimRecord): AnalysisResult {
     decision: 'AUTO-APPROVE',
     combinedScore: 14,
     riskLevel: 'LOW',
-    fleetManagerNote: 'Analiza AI: brak istotnych anomalii. Faktura zweryfikowana.',
+    fleetManagerNote: 'AI analysis: no significant anomalies. Invoice verified.',
     fraudFlag: false,
     invoiceValidated: true,
-    priceBenchmark: 'W normie rynkowej',
+    priceBenchmark: 'Within market range',
   };
 }
 
@@ -177,13 +177,13 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
           : run,
       ),
     );
-    setStatusMsg('Analiza zakończona — zaktualizowano decyzję AI.');
+    setStatusMsg('Analysis complete — AI decision updated.');
   }, []);
 
   const startAnalysis = useCallback(
     (ids: string[]) => {
       if (ids.length === 0) return;
-      setStatusMsg(`Uruchamianie analizy Maestro (${ids.length})…`);
+      setStatusMsg(`Starting Maestro analysis (${ids.length})…`);
 
       for (const recordId of ids) {
         const instanceId = newInstanceId();
@@ -224,8 +224,8 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
     setRecords((prev) => [record, ...prev]);
     setStatusMsg(
       hasInvoice
-        ? `Zgłoszenie zapisane (${id}) — faktura załączona.`
-        : `Zgłoszenie zapisane (${id}) — bez faktury.`,
+        ? `Submission saved (${id}) — invoice attached.`
+        : `Submission saved (${id}) — no invoice.`,
     );
     return id;
   }, []);
@@ -234,10 +234,10 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
     (id: string, comment: string) => {
       updateRecord(id, {
         status: 'Approved',
-        fleetManagerNote: comment.trim() || 'Zatwierdzone przez menedżera floty.',
+        fleetManagerNote: comment.trim() || 'Approved by fleet manager.',
         driverNotificationStatus: 'Closed',
       });
-      setStatusMsg('Zapisano decyzję: Approved');
+      setStatusMsg('Decision saved: Approved');
     },
     [updateRecord],
   );
@@ -246,10 +246,10 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
     (id: string, comment: string) => {
       updateRecord(id, {
         status: 'Rejected',
-        fleetManagerNote: comment.trim() || 'Odrzucone przez menedżera floty.',
+        fleetManagerNote: comment.trim() || 'Rejected by fleet manager.',
         driverNotificationStatus: 'Closed',
       });
-      setStatusMsg('Zapisano decyzję: Rejected');
+      setStatusMsg('Decision saved: Rejected');
     },
     [updateRecord],
   );
@@ -262,7 +262,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         driverNotificationStatus: 'Open',
         correctionRequestedAt: new Date().toISOString(),
       });
-      setStatusMsg('Wysłano prośbę o poprawkę do kierowcy.');
+      setStatusMsg('Correction request sent to driver.');
     },
     [updateRecord],
   );
@@ -275,7 +275,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
         driverNotificationStatus: 'Closed',
         correctionResolvedAt: new Date().toISOString(),
       });
-      setStatusMsg('Poprawka zapisana — status: Driver Corrected. Uruchom ponowną analizę w panelu menedżera.');
+      setStatusMsg('Correction saved — status: Driver Corrected. Re-analysis started automatically.');
       window.setTimeout(() => startAnalysis([id]), 500);
     },
     [updateRecord, startAnalysis],
@@ -284,7 +284,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
   const resetDemo = useCallback(() => {
     setRecords(createSeedRecords());
     setAnalysisRuns([]);
-    setStatusMsg('Przywrócono dane demonstracyjne (33 rekordy POC).');
+    setStatusMsg('Demo data restored (33 POC records).');
     localStorage.removeItem(STORAGE_KEY);
   }, []);
 

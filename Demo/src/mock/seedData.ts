@@ -2,27 +2,27 @@ import type { ClaimRecord } from '../types';
 
 const PLATES = ['WA 12345', 'KR 98765', 'GD 55432', 'PO 77821', 'WZ 33410', 'LD 90211'];
 const COMPANIES = [
-  { name: 'Orlen Stacja 412', tax: '7740001454' },
-  { name: 'Auto Spa Warszawa', tax: '5210123456' },
+  { name: 'Orlen Station 412', tax: '7740001454' },
+  { name: 'Auto Spa Warsaw', tax: '5210123456' },
   { name: 'ParkFly', tax: '9512345678' },
-  { name: 'Opony Express', tax: '6340123987' },
+  { name: 'Tire Express', tax: '6340123987' },
   { name: 'e-TOLL', tax: '5260250274' },
-  { name: 'Auto-Klima', tax: '1132876543' },
-  { name: 'Nieznany kontrahent', tax: '0000000000' },
-  { name: 'Myjnia Express', tax: '7891234560' },
+  { name: 'Auto Climate', tax: '1132876543' },
+  { name: 'Unknown vendor', tax: '0000000000' },
+  { name: 'Express Car Wash', tax: '7891234560' },
 ];
 const SERVICES = [
-  'Paliwo ON',
-  'Myjnia samochodowa',
-  'Parking lotnisko',
-  'Wymiana opon',
-  'Opłaty drogowe',
-  'Serwis klimatyzacji',
-  'Tankowanie AdBlue',
-  'Wymiana wycieraczek',
-  'Olej silnikowy',
-  'Przegląd techniczny',
-  'Naprawa zderzaka',
+  'Diesel fuel',
+  'Car wash',
+  'Airport parking',
+  'Tire replacement',
+  'Toll fees',
+  'AC service',
+  'AdBlue refill',
+  'Wiper replacement',
+  'Engine oil',
+  'Technical inspection',
+  'Bumper repair',
 ];
 
 const STATUSES: Array<{ status: string; weight: number }> = [
@@ -65,12 +65,12 @@ export function createSeedRecords(): ClaimRecord[] {
       companyName: company.name,
       taxId: company.tax,
       serviceName: service,
-      serviceDescription: `Usługa flotowa #${i + 1}`,
-      serviceType: 'Paliwo',
+      serviceDescription: `Fleet service #${i + 1}`,
+      serviceType: 'Fuel',
       netPrice,
       status,
       hasInvoice,
-      invoiceFileName: hasInvoice ? `faktura-${id}.pdf` : undefined,
+      invoiceFileName: hasInvoice ? `invoice-${id}.pdf` : undefined,
       createTime: daysAgo(33 - i),
       fraudFlag: status === 'AUTO-REJECT' || (status === 'Rejected' && i % 3 === 0),
     };
@@ -82,19 +82,19 @@ export function createSeedRecords(): ClaimRecord[] {
         riskLevel: status === 'AUTO-REJECT' ? 'HIGH' : status === 'MANUAL-REVIEW' ? 'MEDIUM' : 'LOW',
         fleetManagerNote:
           status === 'AUTO-REJECT'
-            ? 'Wykryto rozbieżność cenową i podejrzanego kontrahenta.'
+            ? 'Price anomaly and suspicious vendor detected.'
             : status === 'MANUAL-REVIEW'
-              ? 'Wymaga weryfikacji menedżera floty.'
-              : 'Analiza AI: brak istotnych anomalii.',
+              ? 'Requires fleet manager verification.'
+              : 'AI analysis: no significant anomalies.',
         fraudFlag: status === 'AUTO-REJECT',
         invoiceValidated: hasInvoice,
-        priceBenchmark: hasInvoice ? 'W normie rynkowej' : 'Brak faktury',
+        priceBenchmark: hasInvoice ? 'Within market range' : 'No invoice',
       };
     }
 
     if (status === 'Action Required') {
       record.fleetManagerNote =
-        'Dołącz czytelny paragon z datą i numerem rejestracyjnym pojazdu.';
+        'Attach a clear receipt with date and vehicle registration number.';
       record.driverNotificationStatus = 'Open';
       record.correctionRequestedAt = daysAgo(2);
       record.updateTime = daysAgo(2);
@@ -102,12 +102,12 @@ export function createSeedRecords(): ClaimRecord[] {
 
     if (i === 31) {
       record.status = 'Driver Corrected';
-      record.fleetManagerNote = 'Poprawiono kwotę i załączono skan paragonu.';
+      record.fleetManagerNote = 'Amount corrected and receipt scan attached.';
       record.driverNotificationStatus = 'Closed';
       record.correctionResolvedAt = daysAgo(0);
       record.updateTime = daysAgo(0);
       record.hasInvoice = true;
-      record.invoiceFileName = 'paragon-poprawiony.pdf';
+      record.invoiceFileName = 'receipt-corrected.pdf';
     }
 
     records.push(record);

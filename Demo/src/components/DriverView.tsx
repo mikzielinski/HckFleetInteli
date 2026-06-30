@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react';
 import { useDemoStore } from '../store/demoStore';
 import type { ClaimRecord } from '../types';
 import { EMPTY_FORM, type ExpenseFormData } from '../types';
+import { decisionTone } from '../utils/status';
 import { CorrectionModal } from './CorrectionModal';
 import { ExpenseForm } from './ExpenseForm';
 import { SubmissionArchive } from './SubmissionArchive';
+import { SubmissionDetailModal } from './SubmissionDetailModal';
 
 export function DriverView() {
   const { records, submitExpense, saveDriverCorrection, statusMsg } = useDemoStore();
@@ -12,6 +14,7 @@ export function DriverView() {
   const [submitting, setSubmitting] = useState(false);
   const [successId, setSuccessId] = useState<string | null>(null);
   const [correctionRecord, setCorrectionRecord] = useState<ClaimRecord | null>(null);
+  const [detailRecord, setDetailRecord] = useState<ClaimRecord | null>(null);
 
   const notifications = useMemo(
     () =>
@@ -35,19 +38,45 @@ export function DriverView() {
     setSubmitting(false);
   };
 
+  const openCorrection = (record: ClaimRecord) => {
+    setDetailRecord(null);
+    setCorrectionRecord(record);
+  };
+
+  const handleArchiveClick = (record: ClaimRecord) => {
+    if (decisionTone(record.status) === 'action') {
+      openCorrection(record);
+    } else {
+      setCorrectionRecord(null);
+      setDetailRecord(record);
+    }
+  };
+
   return (
     <>
       {notifications.length > 0 && (
-        <div className="banner banner-correction">
-          Masz {notifications.length} otwartych powiadomień o wymaganej poprawce. Otwórz kartę w
-          archiwum poniżej.
-        </div>
+        <button
+          type="button"
+          className="banner banner-correction banner-clickable"
+          onClick={() => openCorrection(notifications[0])}
+        >
+          You have {notifications.length} open correction request
+          {notifications.length > 1 ? 's' : ''}. Click here or open a card in the archive below.
+        </button>
       )}
 
       {successId && (
         <div className="banner banner-success">
-          Zgłoszenie przyjęte — ID: <code>{successId}</code>. Sprawdź status w archiwum lub przełącz
-          się na widok Menedżera floty, aby uruchomić analizę AI.
+          Submission accepted — ID: <code>{successId}</code>. Check status in the archive or switch
+          to Fleet manager to run AI analysis.
+          <button
+            type="button"
+            className="banner-dismiss"
+            onClick={() => setSuccessId(null)}
+            aria-label="Dismiss"
+          >
+            ×
+          </button>
         </div>
       )}
 
@@ -59,9 +88,9 @@ export function DriverView() {
         <section className="panel form-panel">
           <div className="panel-head">
             <div>
-              <h2>Nowe zgłoszenie kosztu</h2>
+              <h2>New expense submission</h2>
               <p className="panel-sub">
-                Zgłoś wydatek flotowy — faktura opcjonalna (bez niej analiza AI zawsze kieruje do
+                Report a fleet expense — invoice optional (without it, AI analysis always routes to
                 MANUAL-REVIEW).
               </p>
             </div>
@@ -71,9 +100,9 @@ export function DriverView() {
             <div className="success-card">
               <div className="success-icon">✓</div>
               <div>
-                <strong>Zgłoszenie zapisane</strong>
+                <strong>Submission saved</strong>
                 <p>
-                  Rekord <code>{successId}</code> oczekuje na analizę w panelu menedżera.
+                  Record <code>{successId}</code> is waiting for analysis in the manager panel.
                 </p>
               </div>
             </div>
@@ -90,20 +119,20 @@ export function DriverView() {
 
         <aside className="side-column">
           <div className="info-card">
-            <h3>Wskazówki (demo)</h3>
+            <h3>Demo tips</h3>
             <ul>
-              <li>Brak konta UiPath — dane w localStorage przeglądarki.</li>
-              <li>Przełącz na Menedżera floty i kliknij „Uruchom analizę”.</li>
-              <li>Status „Action Required” — otwórz kartę w archiwum i popraw zgłoszenie.</li>
-              <li>Po poprawce status zmienia się na „Driver Corrected” i uruchamia się re-analiza.</li>
+              <li>No UiPath account — data stored in browser localStorage.</li>
+              <li>Switch to Fleet manager and click &quot;Start analysis&quot;.</li>
+              <li>Status &quot;Action Required&quot; — open a card in the archive and submit a correction.</li>
+              <li>After correction, status becomes &quot;Driver Corrected&quot; and re-analysis runs.</li>
             </ul>
           </div>
 
           <SubmissionArchive
             items={records}
             filterRegistration={form.carRegistration}
-            correctionRecordId={correctionRecord?.id}
-            onOpenCorrection={setCorrectionRecord}
+            selectedId={correctionRecord?.id ?? detailRecord?.id}
+            onSelect={handleArchiveClick}
           />
         </aside>
       </main>
@@ -113,6 +142,18 @@ export function DriverView() {
           record={correctionRecord}
           onClose={() => setCorrectionRecord(null)}
           onSave={(patch) => saveDriverCorrection(correctionRecord.id, patch)}
+        />
+      )}
+
+      {detailRecord && (
+        <SubmissionDetailModal
+          record={detailRecord}
+          onClose={() => setDetailRecord(null)}
+          onCorrect={
+            decisionTone(detailRecord.status) === 'action'
+              ? () => openCorrection(detailRecord)
+              : undefined
+          }
         />
       )}
     </>

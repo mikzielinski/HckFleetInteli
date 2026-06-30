@@ -6,22 +6,23 @@ import { StatusPill } from './StatusPill';
 interface SubmissionArchiveProps {
   items: ClaimRecord[];
   filterRegistration: string;
-  correctionRecordId?: string;
-  onOpenCorrection: (record: ClaimRecord) => void;
+  selectedId?: string;
+  onSelect: (record: ClaimRecord) => void;
 }
 
 function formatDate(iso: string): string {
   try {
-    return new Date(iso).toLocaleDateString('pl-PL');
+    return new Date(iso).toLocaleDateString('en-GB');
   } catch {
     return iso;
   }
 }
 
-function cardClass(status: string, isCorrection: boolean): string {
+function cardClass(status: string, isSelected: boolean, needsAction: boolean): string {
   const tone = decisionTone(status);
   const classes = ['submission-card', 'submission-card--clickable'];
-  if (isCorrection) classes.push('submission-card--correction');
+  if (isSelected) classes.push('submission-card--selected');
+  if (needsAction) classes.push('submission-card--correction');
   if (tone === 'approved') classes.push('submission-card--approved');
   if (tone === 'rejected') classes.push('submission-card--rejected');
   if (tone === 'flagged') classes.push('submission-card--flagged');
@@ -34,8 +35,8 @@ function cardClass(status: string, isCorrection: boolean): string {
 export function SubmissionArchive({
   items,
   filterRegistration,
-  correctionRecordId,
-  onOpenCorrection,
+  selectedId,
+  onSelect,
 }: SubmissionArchiveProps) {
   const [visible, setVisible] = useState(8);
   const reg = filterRegistration.trim().toLowerCase();
@@ -54,8 +55,8 @@ export function SubmissionArchive({
   return (
     <div className="side-panel info-card">
       <div className="panel-head">
-        <h3>Archiwum zgłoszeń</h3>
-        <span className="hint-small">{filtered.length} rekordów</span>
+        <h3>Submission archive</h3>
+        <span className="hint-small">{filtered.length} records</span>
       </div>
 
       <div className="status-legend">
@@ -71,28 +72,28 @@ export function SubmissionArchive({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="placeholder center">Brak zgłoszeń dla tego pojazdu.</p>
+        <p className="placeholder center">No submissions for this vehicle.</p>
       ) : (
         <div className="submission-list">
           {shown.map((record) => {
-            const isCorrection = record.id === correctionRecordId;
+            const isSelected = record.id === selectedId;
             const needsAction = decisionTone(record.status) === 'action';
             return (
               <article
                 key={record.id}
-                className={cardClass(record.status, isCorrection)}
-                onClick={() => needsAction && onOpenCorrection(record)}
+                className={cardClass(record.status, isSelected, needsAction)}
+                onClick={() => onSelect(record)}
                 onKeyDown={(e) => {
-                  if (needsAction && (e.key === 'Enter' || e.key === ' ')) {
+                  if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    onOpenCorrection(record);
+                    onSelect(record);
                   }
                 }}
-                role={needsAction ? 'button' : undefined}
-                tabIndex={needsAction ? 0 : undefined}
+                role="button"
+                tabIndex={0}
               >
-                {isCorrection && (
-                  <p className="submission-correction-hint">Wymagana poprawka — kliknij</p>
+                {needsAction && (
+                  <p className="submission-correction-hint">Correction required — click to fix</p>
                 )}
                 <div className="submission-card-head">
                   <span className="submission-service">{record.serviceName}</span>
@@ -100,7 +101,7 @@ export function SubmissionArchive({
                 </div>
                 <div className="submission-meta">
                   <span className="submission-amount">
-                    {record.netPrice.toLocaleString('pl-PL', {
+                    {record.netPrice.toLocaleString('en-GB', {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}{' '}
@@ -125,7 +126,7 @@ export function SubmissionArchive({
           className="btn btn-ghost btn-sm btn-load-more"
           onClick={() => setVisible((v) => v + 8)}
         >
-          Pokaż więcej ({filtered.length - visible})
+          Show more ({filtered.length - visible})
         </button>
       )}
     </div>
