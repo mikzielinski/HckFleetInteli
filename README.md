@@ -24,6 +24,15 @@
 
 **URL:** https://mikzielinski.github.io/HckFleetInteli/Demo/
 
+
+### Publikacja na GitHub Pages (jednorazowo + pierwszy deploy)
+
+1. **Settings → Pages → Build and deployment → Source:** wybierz **GitHub Actions** (nie „Deploy from a branch”).
+2. **Actions → Deploy Demo to GitHub Pages → Run workflow** (przycisk **Run workflow**, gałąź `main`). Przy pierwszym uruchomieniu zaakceptuj środowisko **github-pages**, jeśli GitHub o to poprosi.
+3. Poczekaj na zielony checkmark przy workflow, potem odśwież **Settings → Pages** — adres: **https://mikzielinski.github.io/HckFleetInteli/Demo/** (strona główna repozytorium przekierowuje do demo).
+
+Kolejne pushy do `Demo/` lub `.github/workflows/deploy-pages.yml` na `main` budują stronę automatycznie.
+
 Switch between **Kierowca** (driver) and **Menedżer floty** (fleet manager) in the header. Purple **DEMO / MOCKUP** banner and footer watermark make clear this is not the real UiPath-hosted apps.
 
 See [Demo/README.md](./Demo/README.md) for local run instructions (`cd Demo && npm install && npm run dev`).
