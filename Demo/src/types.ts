@@ -70,3 +70,37 @@ export const SERVICE_TYPES = [
   'Toll fees',
   'Other',
 ];
+
+export type FleetTab = 'dashboard' | 'claims' | 'vehicles' | 'companies' | 'insights' | 'settings';
+
+export interface DemoVehicle {
+  id: string;
+  registration: string;
+  area: string;
+  courierCompany: string;
+  healthScore: number;
+  healthGrade: 'A' | 'B' | 'C' | 'D' | 'F';
+  complianceIssues: string[];
+}
+
+export interface DemoCompany {
+  id: string;
+  name: string;
+  area: string;
+}
+
+export interface FleetCostStats {
+  totalCost: number;
+  claimCount: number;
+  avgCost: number;
+  flaggedCount: number;
+  byDecision: Array<{ label: string; count: number }>;
+  byCategory: Array<{ category: string; total: number }>;
+}
+
+export interface InsightItem {
+  id: string;
+  record: ClaimRecord;
+  riskScore: number;
+  signals: string[];
+}
