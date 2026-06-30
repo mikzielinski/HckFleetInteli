@@ -12,6 +12,24 @@
 
 ---
 
+## Live Demo (GitHub Pages) — MOCKUP, no UiPath account
+
+> **DEMO / MOCKUP only** — The [`Demo/`](./Demo/) app is a **public simulation** for judges and visitors. It does **not** use UiPath OAuth, Data Fabric, or Maestro. All data is simulated in the browser.
+
+| | Production (`driver-app/`, `fleet-manager/`) | [`Demo/`](./Demo/) mockup |
+|---|-----------------------------------------------|---------------------------|
+| Auth | UiPath OAuth required | **None** |
+| Backend | Data Fabric + Maestro | **localStorage / in-memory** |
+| Purpose | Staging / production POC | Public E2E walkthrough |
+
+**URL:** https://mikzielinski.github.io/HckFleetInteli/Demo/
+
+Switch between **Kierowca** (driver) and **Menedżer floty** (fleet manager) in the header. Purple **DEMO / MOCKUP** banner and footer watermark make clear this is not the real UiPath-hosted apps.
+
+See [Demo/README.md](./Demo/README.md) for local run instructions (`cd Demo && npm install && npm run dev`).
+
+---
+
 ## 1. Project Description
 
 ### Problem
@@ -531,6 +549,8 @@ Fleet Manager-specific troubleshooting and production migration: [fleet-manager/
 ```
 HckFleetInteli/
 ├── README.md                 # This file — main judging document
+├── Demo/                     # Public E2E MOCKUP (GitHub Pages) — no UiPath backend
+│   └── README.md
 ├── .gitignore
 ├── docs/
 │   └── ARCHITECTURE.md       # Architecture summary
